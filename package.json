@@ -1,6 +1,0 @@
-{
-  "name": "academy",
-  "scripts": {
-    "start": "npx http-server -p $PORT"
-  }
-}

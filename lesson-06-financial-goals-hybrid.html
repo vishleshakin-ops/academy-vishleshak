@@ -1,0 +1,730 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: Financial Goals | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --gold: #facc15;
+            --amber: #f59e0b;
+            --orange: #f97316;
+            --green: #10b981;
+            --blue: #0ea5e9;
+            --purple: #7c3aed;
+            --pink: #ec4899;
+            --ink: #201333;
+            --muted: #64748b;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31,41,55,.18);
+        }
+        .nav-logo { font-size: 28px; font-weight: 950; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0 !important; font-size: 20px; }
+
+        .hero-banner {
+            padding: 58px 70px 66px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 20% 12%, rgba(250,204,21,.28), transparent 25%),
+                radial-gradient(circle at 78% 8%, rgba(124,58,237,.28), transparent 26%),
+                radial-gradient(circle at 96% 92%, rgba(255,255,255,.16), transparent 33%),
+                linear-gradient(135deg, #241033 0%, #7c3aed 46%, #f59e0b 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            bottom: -120px;
+            width: 540px;
+            height: 270px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 560px;
+            gap: 46px;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.58);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 { font-size: 58px; line-height: 1.1; font-weight: 950; max-width: 900px; margin-bottom: 22px; }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.95); max-width: none; margin-bottom: 30px; white-space: nowrap; }
+        .hero-tags { display: flex; gap: 8px; flex-wrap: nowrap; max-width: 1040px; }
+        .hero-tag {
+            white-space: nowrap;
+            background: rgba(255,255,255,.12);
+            border: 2px solid rgba(255,255,255,.34);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 330px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            display: grid;
+            place-items: center;
+        }
+        .map-hero {
+            position: absolute;
+            inset: 20px 28px;
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(16,185,129,.24), transparent 20%),
+                radial-gradient(circle at 86% 18%, rgba(250,204,21,.24), transparent 24%),
+                linear-gradient(160deg, #160b2a, #4c1d95 46%, #92400e);
+            border: 5px solid rgba(255,255,255,.84);
+            color: white;
+            padding: 20px 24px 24px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 24px 42px rgba(15,23,42,.25);
+            animation: heroFloat 4.2s ease-in-out infinite;
+        }
+        .map-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: relative; z-index: 2; }
+        .map-top span { color: #fde68a; font-size: 11px; font-weight: 950; text-transform: uppercase; letter-spacing: .9px; }
+        .map-top strong { font-size: 25px; line-height: .95; font-weight: 950; white-space: nowrap; }
+        .map-route-panel {
+            position: relative;
+            z-index: 2;
+            border-radius: 24px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 18px 16px;
+            overflow: hidden;
+        }
+        .route-line {
+            position: absolute;
+            left: 34px;
+            right: 34px;
+            top: 52%;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #22c55e, #facc15, #f97316);
+            transform: rotate(-9deg);
+        }
+        .route-points { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; z-index: 2; }
+        .route-point {
+            min-height: 126px;
+            border-radius: 22px;
+            background: rgba(2,6,23,.72);
+            border: 1px solid rgba(255,255,255,.18);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 6px;
+            text-align: center;
+            padding: 12px 8px;
+            box-shadow: 0 18px 28px rgba(0,0,0,.18);
+        }
+        .route-point b { width: 36px; height: 36px; border-radius: 14px; display: grid; place-items: center; background: #facc15; color: #1b1030; font-size: 18px; }
+        .route-point strong { font-size: 14px; line-height: 1.05; color: white; }
+        .route-point span { font-size: 11px; line-height: 1.2; color: rgba(255,255,255,.78); font-weight: 850; }
+        .map-rule {
+            position: relative;
+            z-index: 2;
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 950;
+            overflow: hidden;
+        }
+        .map-rule::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: -40%;
+            width: 36%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+            animation: shine 2.8s ease-in-out infinite;
+        }
+        @keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes shine { 55%,100% { left: 110%; } }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .main-column { display: grid; gap: 36px; min-width: 0; }
+        .story-section, .comic-section, .journey-section, .reflection-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 38px 38px;
+            box-shadow: 0 26px 55px rgba(15,23,42,.09);
+            border: 1px solid rgba(148,163,184,.22);
+        }
+        .section-title { display: flex; align-items: center; gap: 14px; color: #6d28d9; font-size: 34px; line-height: 1.1; font-weight: 950; margin-bottom: 26px; }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            border-top: 6px solid #7c3aed;
+            border-left: 6px solid #facc15;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content p { font-size: 17px; color: #374151; margin-bottom: 22px; line-height: 1.9; font-weight: 500; }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #6d28d9; font-weight: 850; }
+        .story-highlight {
+            background: linear-gradient(135deg,#f5f3ff,#fffbeb);
+            border-radius: 16px;
+            padding: 20px 24px;
+            border-left: 5px solid #7c3aed;
+            margin: 24px 0;
+            font-size: 17px;
+            font-weight: 750;
+            color: #4c1d95;
+        }
+        .goal-table { width: 100%; border-collapse: collapse; margin: 24px 0 28px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+        .goal-table th { background: linear-gradient(90deg,#7c3aed,#f59e0b); color: white; padding: 14px 18px; font-size: 14px; text-align: left; }
+        .goal-table td { padding: 13px 18px; border-bottom: 2px solid #f3f4f6; color: #4b5563; font-weight: 650; }
+        .goal-table th:not(:first-child), .goal-table td:not(:first-child) { text-align: center; }
+        .visual-recap-section { border-top: 8px solid #7c3aed; border-left: 6px solid #facc15; }
+        .goal-flow { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 18px; }
+        .flow-card {
+            border-radius: 20px;
+            border: 1px solid #ddd6fe;
+            background: #f5f3ff;
+            padding: 20px 16px;
+            text-align: center;
+            min-height: 150px;
+            display: grid;
+            align-content: center;
+            gap: 8px;
+        }
+        .flow-icon { width: 54px; height: 54px; border-radius: 18px; margin: 0 auto; display: grid; place-items: center; background: linear-gradient(135deg,#7c3aed,#f59e0b); color: white; font-size: 30px; }
+        .flow-card strong { color: #1b1030; font-size: 15px; line-height: 1.15; }
+        .flow-card p { color: #64748b; font-size: 12px; line-height: 1.3; font-weight: 850; }
+        .number-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            border-radius: 22px;
+            background: #020617;
+            color: white;
+            padding: 16px;
+        }
+        .number-chip { border-radius: 16px; background: rgba(255,255,255,.1); padding: 16px 12px; text-align: center; }
+        .number-chip span { display: block; color: #fde68a; font-size: 12px; font-weight: 950; text-transform: uppercase; }
+        .number-chip strong { display: block; font-size: 22px; line-height: 1.05; margin-top: 5px; }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg,#241033,#6d28d9 55%,#f59e0b);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #fde68a; font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 18px; font-weight: 850; margin-bottom: 12px; }
+        .lens-visual { border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); padding: 22px; display: grid; gap: 14px; }
+        .lens-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; font-weight: 950; }
+        .thermo { height: 18px; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
+        .thermo span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#facc15,#22c55e); }
+        .try-section { background: linear-gradient(135deg,#f5f3ff,#fffbeb); border: 2px solid #ddd6fe; border-top: 8px solid #7c3aed; border-radius: 24px; padding: 32px 36px; box-shadow: 0 22px 46px rgba(15,23,42,.08); }
+        .try-card { display: grid; grid-template-columns: 90px minmax(0,1fr) auto; gap: 24px; align-items: center; }
+        .try-icon { width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg,#7c3aed,#f59e0b); color: white; font-size: 42px; }
+        .try-copy h2 { color: #4c1d95; font-size: 30px; line-height: 1.1; margin-bottom: 8px; font-weight: 950; }
+        .try-copy p { color: #4b5563; font-size: 18px; font-weight: 850; line-height: 1.45; }
+        .try-pill { border-radius: 999px; background: #020617; color: #fde68a; padding: 14px 20px; font-weight: 950; white-space: nowrap; }
+
+        .comic-showcase {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 38px;
+            align-items: center;
+            border-radius: 28px;
+            background: radial-gradient(circle at 94% 8%,rgba(245,158,11,.22),transparent 18%), #111827;
+            color: white;
+            padding: 34px 40px;
+            overflow: hidden;
+            border: 4px solid #7c3aed;
+            box-shadow: 0 26px 50px rgba(15,23,42,.16);
+        }
+        .comic-placeholder {
+            height: 260px;
+            border-radius: 20px;
+            border: 5px solid #f59e0b;
+            background:
+                radial-gradient(circle at 22% 18%, rgba(14,165,233,.18), transparent 24%),
+                radial-gradient(circle at 82% 12%, rgba(124,58,237,.18), transparent 22%),
+                linear-gradient(135deg,#fff7ed,#fde68a);
+            color: #4c1d95;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 22px;
+            font-weight: 950;
+            box-shadow: 0 20px 34px rgba(124,58,237,.18);
+        }
+        .comic-thumb-card {
+            width: 170px;
+            min-height: 190px;
+            border-radius: 18px;
+            background: white;
+            border: 4px solid #7c3aed;
+            box-shadow: 0 16px 28px rgba(76,29,149,.2);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 8px;
+            padding: 16px;
+        }
+        .comic-thumb-card .thumb-icon { font-size: 54px; line-height: 1; }
+        .comic-thumb-card strong { color: #1b1030; font-size: 18px; line-height: 1.1; }
+        .comic-thumb-card span { color: #6d28d9; font-size: 13px; line-height: 1.2; }
+        .comic-label { display: inline-flex; border: 2px solid #7c3aed; color: #fbbf24; border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 950; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+        .comic-showcase h3 { color: white; font-size: 36px; line-height: 1.05; margin-bottom: 14px; }
+        .comic-showcase h3 span { color: #ffed4e; display: block; }
+        .comic-showcase p { font-size: 17px; font-weight: 800; color: rgba(255,255,255,.82); max-width: 680px; }
+        .comic-note { display: inline-flex; margin-top: 24px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fde68a; padding: 13px 18px; font-weight: 950; }
+
+        .learn-grid, .resources-grid, .reflection-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+        .learn-grid { grid-template-columns: repeat(4,1fr); gap: 20px; }
+        .learn-card, .reflection-card, .resource-card { background: white; border-radius: 18px; padding: 24px 22px; text-align: center; box-shadow: 0 12px 30px rgba(15,23,42,.08); }
+        .learn-card { border-top: 5px solid #facc15; border-bottom: 5px solid #7c3aed; min-height: 220px; display: grid; align-content: center; justify-items: center; }
+        .learn-icon, .resource-icon { width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg,#7c3aed,#f59e0b); color: white; font-size: 42px; margin-bottom: 16px; }
+        .learn-card strong, .resource-card strong { color: #1b1030; font-size: 16px; line-height: 1.15; margin-bottom: 8px; }
+        .learn-card p, .resource-card p { color: #64748b; font-size: 13px; font-weight: 800; line-height: 1.45; }
+        .journey-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 10px; }
+        .day-card { background: #f5f3ff; border: 2px solid #ddd6fe; border-radius: 18px; padding: 14px 10px; min-height: 136px; }
+        .day-num { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #020617; color: #fde68a; font-weight: 950; margin-bottom: 10px; }
+        .day-card small { color: #6d28d9; font-weight: 950; text-transform: uppercase; font-size: 10px; }
+        .day-card strong { display: block; font-size: 13px; line-height: 1.08; margin: 5px 0; }
+        .day-card p { color: #64748b; font-size: 11px; font-weight: 850; line-height: 1.25; }
+        .reflection-section { background: linear-gradient(135deg,#ecfdf5,#d1fae5); border: 3px solid #6ee7b7; border-top: 6px solid #10b981; }
+        .reflection-card { text-align: left; border-left: 5px solid #10b981; }
+        .reflection-card strong { display: block; color: #1b1030; margin-bottom: 8px; }
+        .resources-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .resource-card { min-height: 250px; border-top: 6px solid #7c3aed; border-bottom: 5px solid #10b981; display: grid; justify-items: center; align-content: center; }
+        .resource-card a { margin-top: 18px; border-radius: 999px; padding: 12px 22px; color: white; background: linear-gradient(135deg,#7c3aed,#10b981); font-weight: 950; text-decoration: none; }
+        .resource-note { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; font-weight: 800; }
+        .closing-section { border-radius: 24px; padding: 44px 40px; color: white; text-align: center; background: linear-gradient(135deg,#2b174d,#7c3aed,#f59e0b); box-shadow: 0 26px 55px rgba(15,23,42,.13); }
+        .closing-section small { display: block; font-weight: 950; margin-bottom: 12px; font-size: 18px; }
+        .closing-section .tagline { font-size: 30px; line-height: 1.15; color: #ffed4e; font-weight: 950; }
+        footer { background: rgba(15,36,56,0.97); color: rgba(255,255,255,.85); padding: 28px 64px; font-size: 15px; font-weight: 650; }
+
+        .tracker-wrap { position: sticky; top: 90px; align-self: start; }
+        .map-widget {
+            background: linear-gradient(160deg,#f5f3ff,#fde68a);
+            border-radius: 24px;
+            padding: 22px 30px 10px;
+            box-shadow: 0 20px 60px rgba(124,58,237,.25);
+            border: 4px solid #7c3aed;
+            color: #4c1d95;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .map-widget::-webkit-scrollbar { width: 8px; }
+        .map-widget::-webkit-scrollbar-track { background: rgba(255,255,255,.42); border-radius: 999px; }
+        .map-widget::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 999px; }
+        .map-widget h3 { text-align: center; font-size: 21px; font-weight: 950; text-transform: uppercase; margin-bottom: 7px; }
+        .widget-sub { text-align: center; color: #6d28d9; font-size: 13px; font-weight: 850; margin-bottom: 12px; }
+        .treasure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .treasure-chip {
+            border: 2px solid #ddd6fe;
+            background: white;
+            color: #1b1030;
+            border-radius: 14px;
+            padding: 10px 8px;
+            font-weight: 950;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+        }
+        .treasure-chip span { display: block; color: #64748b; font-size: 11px; margin-top: 2px; }
+        .treasure-chip.active { border-color: #7c3aed; background: #ede9fe; }
+        .input-group { margin-bottom: 9px; }
+        .input-group label { display: block; font-size: 12px; color: #6d28d9; font-weight: 950; text-transform: uppercase; margin-bottom: 6px; letter-spacing: .5px; }
+        .input-wrap { position: relative; }
+        .input-wrap input {
+            width: 100%;
+            border: 2px solid #7c3aed;
+            border-radius: 14px;
+            padding: 11px 54px 11px 16px;
+            font-size: 19px;
+            font-weight: 950;
+            color: #1b1030;
+            background: white;
+        }
+        .input-wrap input:focus { outline: 3px solid rgba(124,58,237,.18); }
+        .suffix { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #6d28d9; font-weight: 950; }
+        .stepper { display: grid; grid-template-columns: 42px 1fr 42px; gap: 8px; align-items: center; margin-top: 6px; }
+        .stepper button { border: 0; border-radius: 12px; background: #020617; color: #fde68a; font-size: 18px; font-weight: 950; height: 32px; cursor: pointer; }
+        .stepper span { text-align: center; color: #6d28d9; font-size: 12px; font-weight: 950; }
+        .saved-moves { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 8px 0 10px; }
+        .saved-moves button { border: 0; border-radius: 12px; background: white; color: #4c1d95; padding: 9px 6px; font-weight: 950; cursor: pointer; border: 2px solid #ddd6fe; }
+        .result-box { margin-top: 10px; border-radius: 20px; background: linear-gradient(135deg,#7c3aed,#f97316); color: white; padding: 14px 20px 12px; text-align: center; box-shadow: 0 14px 30px rgba(124,58,237,.25); }
+        .result-label { font-size: 11px; font-weight: 950; text-transform: uppercase; letter-spacing: 1px; opacity: .9; }
+        .result-main { font-size: 36px; font-weight: 950; line-height: 1.05; margin: 4px 0; text-shadow: 0 4px 10px rgba(0,0,0,.18); }
+        .result-sub { font-size: 13px; font-weight: 850; opacity: .9; }
+        .mini-plan { display: grid; gap: 6px; margin-top: 8px; }
+        .mini-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; font-size: 12px; font-weight: 950; }
+        .mini-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+        .mini-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg,#facc15,#10b981); transition: width .2s ease; }
+        .route-copy { margin-top: 10px; font-size: 12px; color: #5b21b6; font-weight: 850; text-align: center; line-height: 1.35; }
+        @media(max-width:1180px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .hero-sub { white-space: normal; }
+            .tracker-wrap { position: static; }
+            .learn-grid { grid-template-columns: repeat(2,1fr); }
+            .journey-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media(max-width:768px) {
+            nav { padding: 14px 18px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-tags { flex-wrap: wrap; }
+            .hero-visual { min-height: 390px; }
+            .route-points, .goal-flow, .number-strip, .comic-showcase, .learn-grid, .journey-grid, .reflection-grid, .resources-grid, .real-lens, .try-card { grid-template-columns: 1fr; }
+            .page-grid { padding: 28px 18px; }
+            .story-content { padding: 28px 22px; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div>
+        <div class="nav-logo">Vishleshak Academy</div>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-04-weekly-money-reset-hybrid.html">←</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-07-bank-account-basics-hybrid.html">→</a>
+    </div>
+</nav>
+
+<header class="hero-banner">
+    <div class="hero-content">
+        <div>
+            <div class="week-badge">🎯 Week 6 - Financial Goals</div>
+            <h1>Financial Goals:<br><span>The Treasure Map</span></h1>
+            <p class="hero-sub">Vir learns that a wish becomes powerful when it gets a number, a date, and a money route.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">🎯 Why Goals Matter</span>
+                <span class="hero-tag">⏳ Short vs Long Term</span>
+                <span class="hero-tag">✅ SMART Goals</span>
+                <span class="hero-tag">₹ Numbers To Dreams</span>
+                <span class="hero-tag">📈 Track Progress</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Animated treasure map goal planner">
+            <div class="map-hero">
+                <div class="map-top"><span>Vir's bat map</span><strong>Rs.4,800 goal</strong></div>
+                <div class="map-route-panel">
+                    <div class="route-line"></div>
+                    <div class="route-points">
+                        <div class="route-point"><b>1</b><strong>Dream</strong><span>cricket bat</span></div>
+                        <div class="route-point"><b>2</b><strong>Price</strong><span>Rs.4,800</span></div>
+                        <div class="route-point"><b>3</b><strong>Date</strong><span>3 months</span></div>
+                        <div class="route-point"><b>4</b><strong>Move</strong><span>Rs.400/week</span></div>
+                    </div>
+                </div>
+                <div class="map-rule">A goal is a dream with directions.</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page-grid">
+    <div class="main-column">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title">📚 The Full Story</h2>
+            <div class="story-content">
+                <p><strong>Vir found the cricket bat first.</strong> Clean white grip. Smooth wooden face. A sound like confidence when the shopkeeper tapped it. Price: Rs.4,800. His pocket had Rs.420 and one old metro card.</p>
+                <p>Riya wanted a second-hand camera lens for Rs.3,500. Arjun wanted a coding workshop for Rs.6,000. Meera wanted a giant building-block set for Rs.1,200 and announced it like a finance minister.</p>
+                <p>Gulloo unrolled a blank map and smiled. "A real money map does not begin with the road. It begins with the treasure."</p>
+                <div class="story-highlight">🗺️ A dream becomes a goal when it has a treasure, a price, a date, and a route for the money to follow.</div>
+                <p>Arjun drew two columns: Near and Far. The cricket bat could be a three-month goal. Riya's lens could be five months. Arjun's workshop could be six months because he did not want to empty all his savings at once.</p>
+                <p>Maa looked at the notebook and asked the adult question: "What is the date?" She explained that a goal without a date becomes a forever-later plan. If Vir only said, "I want a bat someday," his money would keep escaping to snacks, games, and random treats.</p>
+                <p>Gulloo placed the red X at the top-right corner of the blank map. Then he drew a dotted route from the bottom-left. "Treasure at the end. First move at the start. Route in between."</p>
+                <table class="goal-table">
+                    <thead><tr><th>Person</th><th>Goal</th><th>Cost</th><th>Timeline</th><th>Route</th></tr></thead>
+                    <tbody>
+                        <tr><td>Vir</td><td>Cricket bat</td><td>Rs.4,800</td><td>3 months</td><td>Rs.1,600/mo</td></tr>
+                        <tr><td>Riya</td><td>Camera lens</td><td>Rs.3,500</td><td>5 months</td><td>Rs.700/mo</td></tr>
+                        <tr><td>Arjun</td><td>Coding workshop</td><td>Rs.6,000</td><td>6 months</td><td>Rs.1,000/mo</td></tr>
+                        <tr><td>Meera</td><td>Block set</td><td>Rs.1,200</td><td>4 months</td><td>Rs.300/mo</td></tr>
+                    </tbody>
+                </table>
+                <p>Gulloo wrote five letters on the map: S M A R T. Specific: cricket bat, not "sports stuff." Measurable: Rs.4,800. Achievable: Rs.1,600 per month from pocket money, snack cuts, and skipped game recharges. Relevant: it mattered to Vir. Time-bound: three months.</p>
+                <p>Vir wrote it properly: I will save Rs.4,800 for the cricket bat in 3 months by saving Rs.1,600 per month from pocket money, snacks, and game recharges.</p>
+                <p>Two days later, Vir's friends ordered loaded fries after coaching. The fries cost Rs.140. A new game tournament also wanted a recharge. Vir had Rs.500 in his wallet. His old habit was simple: spend now, explain later.</p>
+                <p>This time, he opened his phone note: Bat Map. Treasure: Rs.4,800. Route: Rs.1,600 x 3 months. Saved so far: Rs.500. He still bought a Rs.30 lemonade, because a money goal should not turn life into punishment. But he skipped the fries and sent Rs.300 to a separate savings pocket named Bat Map.</p>
+                <p><strong>He expected to feel left out. Instead, he felt control.</strong> A financial goal was no longer a boring promise. It was a treasure map for money. The bat was still there, but now it waited at the end of a route.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title">🧭 Story Visual Recap</h2>
+            <div class="goal-flow">
+                <div class="flow-card"><div class="flow-icon">🎯</div><strong>Pick treasure</strong><p>Name one goal you actually care about.</p></div>
+                <div class="flow-card"><div class="flow-icon">🏷️</div><strong>Find cost</strong><p>Make the dream a real rupee number.</p></div>
+                <div class="flow-card"><div class="flow-icon">📅</div><strong>Choose date</strong><p>Near or far, give the goal a deadline.</p></div>
+                <div class="flow-card"><div class="flow-icon">📍</div><strong>First move</strong><p>Move the first amount into a separate pocket.</p></div>
+            </div>
+            <div class="number-strip">
+                <div class="number-chip"><span>Vir</span><strong>Rs.1,600/mo</strong></div>
+                <div class="number-chip"><span>Riya</span><strong>Rs.700/mo</strong></div>
+                <div class="number-chip"><span>Arjun</span><strong>Rs.1,000/mo</strong></div>
+                <div class="number-chip"><span>Meera</span><strong>Rs.300/mo</strong></div>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>A visible goal protects your money</h3>
+                    <p>Small spends become easier to judge when a goal is visible. The question changes from "Can I buy this?" to "Does this delay my map?"</p>
+                    <p>Goal math is simple: cost divided by months left. The hard part is making the first move.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-row"><span>Dream</span><div class="thermo"><span style="width:90%"></span></div></div>
+                    <div class="lens-row"><span>Number</span><div class="thermo"><span style="width:72%"></span></div></div>
+                    <div class="lens-row"><span>First move</span><div class="thermo"><span style="width:44%"></span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today</h2>
+                    <p>Pick one goal, write the exact cost, choose a deadline, and move your first Rs.50 or Rs.100.</p>
+                </div>
+                <div class="try-pill">Treasure → Route → Move</div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <h2 class="section-title">🎨 This Week's Comic</h2>
+            <div class="comic-showcase">
+                <div class="comic-placeholder">
+                    <div class="comic-thumb-card">
+                        <div class="thumb-icon">🗺️</div>
+                        <strong>Treasure Map</strong>
+                        <span>dream → cost → date → first move</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="comic-label">📖 Week 6 Comic</div>
+                    <h3>Financial Goals <span>Comic Version Coming Soon</span></h3>
+                    <p>A quick visual recap is coming here: Vir, Riya, Arjun, Meera, and Gulloo turn wishes into money maps.</p>
+                    <div class="comic-note">Coming soon: 7-page comic recap</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">🎯</div><strong>Why Goals Matter</strong><p>A goal gives your money a direction.</p></div>
+                <div class="learn-card"><div class="learn-icon">⏳</div><strong>Near vs Far</strong><p>Short and long goals need different routes.</p></div>
+                <div class="learn-card"><div class="learn-icon">✅</div><strong>SMART Goals</strong><p>Make the goal specific and measurable.</p></div>
+                <div class="learn-card"><div class="learn-icon">📈</div><strong>Track Progress</strong><p>Watch the map move every week.</p></div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h2 class="section-title">🗓️ 7-Day Money Challenge</h2>
+            <div class="journey-grid">
+                <div class="day-card"><div class="day-num">1</div><small>Why</small><strong>Goals Matter</strong><p>See why a dream needs direction.</p></div>
+                <div class="day-card"><div class="day-num">2</div><small>Time</small><strong>Near vs Far</strong><p>Mark the time distance.</p></div>
+                <div class="day-card"><div class="day-num">3</div><small>SMART</small><strong>Clear Goal</strong><p>Make it specific enough to follow.</p></div>
+                <div class="day-card"><div class="day-num">4</div><small>Math</small><strong>Add Numbers</strong><p>Cost, deadline, and route.</p></div>
+                <div class="day-card"><div class="day-num">5</div><small>Track</small><strong>Progress</strong><p>Watch the map move.</p></div>
+                <div class="day-card"><div class="day-num">6</div><small>Move</small><strong>First Amount</strong><p>Separate money today.</p></div>
+                <div class="day-card"><div class="day-num">7</div><small>Review</small><strong>Adjust Route</strong><p>Make the plan realistic.</p></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title">💭 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card"><strong>What goal matters?</strong>Name one treasure you actually care about.</div>
+                <div class="reflection-card"><strong>What is the cost?</strong>Write the exact rupee number.</div>
+                <div class="reflection-card"><strong>What is the deadline?</strong>Choose a realistic date.</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title">🧰 Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">🗺️</div><strong>Goal Map Sheet</strong><p>Write treasure, cost, deadline, and monthly route.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool coming soon</span></div>
+                <div class="resource-card"><div class="resource-icon">🎯</div><strong>SMART Check</strong><p>Test whether your dream is specific enough.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool coming soon</span></div>
+                <div class="resource-card"><div class="resource-icon">💰</div><strong>First Move Plan</strong><p>Choose the first Rs.50, Rs.100, or Rs.300 move.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool coming soon</span></div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="tracker-wrap">
+        <div class="map-widget">
+            <h3>🗺️ Treasure Map Move</h3>
+            <p class="widget-sub">Pick a goal, set months, and choose your first move.</p>
+            <div class="treasure-grid">
+                <button class="treasure-chip active" data-cost="4800" data-name="Cricket Bat">🏏 Bat<span>Rs.4,800</span></button>
+                <button class="treasure-chip" data-cost="3500" data-name="Camera Lens">📷 Lens<span>Rs.3,500</span></button>
+                <button class="treasure-chip" data-cost="6000" data-name="Workshop">💻 Workshop<span>Rs.6,000</span></button>
+                <button class="treasure-chip" data-cost="1200" data-name="Block Set">🧱 Blocks<span>Rs.1,200</span></button>
+            </div>
+            <div class="input-group">
+                <label for="goalCost">Goal Cost</label>
+                <div class="input-wrap"><input id="goalCost" type="number" value="4800" min="100" step="100" oninput="calcGoal()"><span class="suffix">Rs.</span></div>
+            </div>
+            <div class="input-group">
+                <label for="monthsLeft">Months</label>
+                <div class="input-wrap"><input id="monthsLeft" type="number" value="3" min="1" max="36" step="1" oninput="calcGoal()"><span class="suffix">mo</span></div>
+                <div class="stepper"><button onclick="stepMonths(-1)">−</button><span>deadline</span><button onclick="stepMonths(1)">+</button></div>
+            </div>
+            <div class="input-group">
+                <label for="savedNow">Saved Already</label>
+                <div class="input-wrap"><input id="savedNow" type="number" value="0" min="0" step="100" oninput="calcGoal()"><span class="suffix">Rs.</span></div>
+                <div class="saved-moves"><button onclick="setSaved(0)">Start</button><button onclick="setSaved(500)">+500</button><button onclick="setSaved(1000)">+1k</button></div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">Save per month</div>
+                <div class="result-main" id="monthlyAmt">Rs.1,600</div>
+                <div class="result-sub" id="weeklyAmt">about Rs.400 per week</div>
+                <div class="mini-plan">
+                    <div class="mini-row"><span>Progress</span><div class="mini-track"><div class="mini-fill" id="progressFill" style="width:0%"></div></div></div>
+                    <div class="mini-row"><span>Route</span><div class="mini-track"><div class="mini-fill" id="routeFill" style="width:58%"></div></div></div>
+                </div>
+            </div>
+            <div class="route-copy" id="routeCopy">Strong route. This feels like Vir's bat map: steady, not panic.</div>
+        </div>
+    </aside>
+
+    <section class="closing-section">
+        <small>🗺️ Week 6 Complete!</small>
+        <div class="tagline">A dream is where you want to go. A goal is the map that starts moving you there.</div>
+    </section>
+</main>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+function money(n) {
+    return 'Rs.' + Math.max(0, Math.round(n)).toLocaleString('en-IN');
+}
+function calcGoal() {
+    const costInput = document.getElementById('goalCost');
+    const monthsInput = document.getElementById('monthsLeft');
+    const savedInput = document.getElementById('savedNow');
+    const cost = Math.max(100, Number(costInput.value) || 0);
+    const months = Math.max(1, Number(monthsInput.value) || 1);
+    const saved = Math.min(cost, Math.max(0, Number(savedInput.value) || 0));
+    const needed = Math.max(0, cost - saved);
+    const monthly = needed / months;
+    const weekly = monthly / 4;
+    const progress = cost ? Math.round((saved / cost) * 100) : 0;
+    const routeEase = Math.max(12, Math.min(100, 100 - Math.round(monthly / 35)));
+    document.getElementById('monthlyAmt').textContent = money(monthly);
+    document.getElementById('weeklyAmt').textContent = 'about ' + money(weekly) + ' per week';
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('routeFill').style.width = routeEase + '%';
+    let copy = 'Strong route. This feels like Vir\\'s bat map: steady, not panic.';
+    if (needed === 0) copy = 'Treasure reached. Celebrate wisely, then choose the next map.';
+    else if (monthly <= 500) copy = 'Easy route. Separate this amount before random spending starts.';
+    else if (monthly > 2500) copy = 'Heavy route. Add months, lower the cost, or split the goal.';
+    else if (monthly > 1600) copy = 'Stretch route. Possible, but it needs trade-offs.';
+    document.getElementById('routeCopy').textContent = copy;
+}
+function stepMonths(delta) {
+    const input = document.getElementById('monthsLeft');
+    input.value = Math.max(1, Math.min(36, (Number(input.value) || 1) + delta));
+    calcGoal();
+}
+function setSaved(amount) {
+    const input = document.getElementById('savedNow');
+    const cost = Math.max(100, Number(document.getElementById('goalCost').value) || 0);
+    input.value = Math.max(0, Math.min(cost, amount));
+    calcGoal();
+}
+document.querySelectorAll('.treasure-chip').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.treasure-chip').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById('goalCost').value = button.dataset.cost;
+        document.getElementById('savedNow').value = 0;
+        calcGoal();
+    });
+});
+calcGoal();
+</script>
+</body>
+</html>

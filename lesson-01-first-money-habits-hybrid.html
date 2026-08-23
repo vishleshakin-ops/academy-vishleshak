@@ -1,0 +1,1706 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: First Money Habits | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --brown: #7c2d12;
+            --orange: #f97316;
+            --amber: #f59e0b;
+            --gold: #facc15;
+            --cream: #fff7ed;
+            --green: #16a34a;
+            --blue: #2563eb;
+            --ink: #201333;
+            --muted: #64748b;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31,41,55,.18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; line-height: 1.1; letter-spacing: -0.3px; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            padding: 0 !important;
+            font-size: 20px;
+        }
+        .hero-banner {
+            padding: 58px 70px 66px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 30% 12%, rgba(250,204,21,.24), transparent 24%),
+                radial-gradient(circle at 82% 24%, rgba(34,197,94,.24), transparent 22%),
+                radial-gradient(circle at 100% 94%, rgba(255,255,255,.18), transparent 34%),
+                linear-gradient(135deg, #3f160a 0%, #a34112 50%, #f59e0b 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -115px;
+            width: 520px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.13);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px;
+            gap: 54px;
+            align-items: center;
+            max-width: 1680px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.62);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            letter-spacing: 0;
+            font-weight: 950;
+            max-width: 900px;
+            margin-bottom: 22px;
+        }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub {
+            font-size: 17px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.95);
+            max-width: none;
+            margin-bottom: 30px;
+            white-space: nowrap;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow: visible;
+            max-width: 1030px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.09);
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            backdrop-filter: blur(8px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.08);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 290px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            padding: 28px 34px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .wallet-phone {
+            position: absolute;
+            inset: 22px 58px;
+            border-radius: 34px;
+            border: 5px solid rgba(255,255,255,.86);
+            background: linear-gradient(160deg, #07111f, #12213b 48%, #0f172a);
+            color: white;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 22px 40px rgba(15,23,42,.28);
+            padding: 22px;
+            display: grid;
+            gap: 12px;
+            animation: phoneFloat 4.5s ease-in-out infinite;
+        }
+        .wallet-phone::before {
+            content: '';
+            position: absolute;
+            inset: -70px -40px auto auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(250,204,21,.18);
+        }
+        .phone-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: start;
+        }
+        .phone-title small {
+            color: #93c5fd;
+            font-size: 10px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .phone-title strong {
+            display: block;
+            color: white;
+            font-size: 20px;
+            line-height: 1.05;
+            margin-top: 3px;
+        }
+        .balance-pill {
+            border-radius: 18px;
+            background: linear-gradient(135deg, #dcfce7, #86efac);
+            color: #14532d;
+            border: 3px solid white;
+            padding: 10px 14px;
+            text-align: center;
+            box-shadow: 0 16px 24px rgba(0,0,0,.18);
+            animation: balancePop 2.8s ease-in-out infinite;
+        }
+        .balance-pill small {
+            display: block;
+            font-size: 9px;
+            font-weight: 950;
+            text-transform: uppercase;
+        }
+        .balance-pill strong {
+            display: block;
+            font-size: 22px;
+            line-height: 1;
+            margin-top: 3px;
+        }
+        .wallet-bars {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            gap: 10px;
+        }
+        .wallet-row {
+            border-radius: 18px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.16);
+            padding: 11px 13px;
+            display: grid;
+            gap: 8px;
+        }
+        .wallet-row-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 950;
+        }
+        .wallet-row-head span { color: rgba(255,255,255,.78); }
+        .wallet-amount {
+            color: white;
+            transition: transform .25s ease, color .25s ease;
+        }
+        .wallet-amount.counting {
+            color: #fde68a;
+            transform: scale(1.08);
+        }
+        .wallet-track {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.14);
+            overflow: hidden;
+        }
+        .wallet-fill {
+            height: 100%;
+            border-radius: inherit;
+            width: var(--fill);
+            transform-origin: left center;
+            animation: breatheBar 2.6s ease-in-out infinite;
+        }
+        .fill-save { background: linear-gradient(90deg, #7c3aed, #38bdf8); --fill: 20%; animation-delay: 0s; }
+        .fill-need { background: linear-gradient(90deg, #16a34a, #86efac); --fill: 48%; animation-delay: .28s; }
+        .fill-want { background: linear-gradient(90deg, #f97316, #facc15); --fill: 32%; animation-delay: .56s; }
+        .wallet-alert {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            border-radius: 18px;
+            background: rgba(249,115,22,.18);
+            border: 1px solid rgba(251,146,60,.5);
+            color: #ffedd5;
+            padding: 12px 14px;
+            font-size: 11px;
+            font-weight: 950;
+            animation: alertGlow 1.9s ease-in-out infinite;
+        }
+        .wallet-alert b {
+            color: #facc15;
+            animation: pulseChip 1.8s ease-in-out infinite;
+        }
+        .wallet-rule {
+            position: relative;
+            z-index: 2;
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 9px 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 950;
+            overflow: hidden;
+        }
+        .wallet-rule::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -40%;
+            width: 36%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+            animation: shine 2.8s ease-in-out infinite;
+        }
+        .wallet-rule::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 0 rgba(34,197,94,.45);
+            animation: tapDot 1.6s ease-in-out infinite;
+        }
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0); box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 22px 40px rgba(15,23,42,.28); }
+            50% { transform: translateY(-5px); box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), 0 30px 52px rgba(15,23,42,.34); }
+        }
+        @keyframes balancePop {
+            0%, 100% { transform: rotate(-1deg) scale(1); }
+            50% { transform: rotate(1deg) scale(1.04); }
+        }
+        @keyframes breatheBar {
+            0%, 100% { transform: scaleX(.84); filter: saturate(.92); }
+            50% { transform: scaleX(1); filter: saturate(1.15); }
+        }
+        @keyframes alertGlow {
+            0%, 100% { border-color: rgba(251,146,60,.38); background: rgba(249,115,22,.15); }
+            50% { border-color: rgba(250,204,21,.82); background: rgba(249,115,22,.26); }
+        }
+        @keyframes pulseChip { 50% { transform: scale(1.12); } }
+        @keyframes tapDot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,.45); opacity: .75; }
+            50% { box-shadow: 0 0 0 9px rgba(34,197,94,0); opacity: 1; }
+        }
+        @keyframes shine { 55%, 100% { left: 110%; } }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            align-items: start;
+        }
+        .main-column { display: grid; gap: 36px; min-width: 0; }
+        .story-section, .comic-section, .journey-section, .recap-section, .reflection-section, .resources-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 38px 38px;
+            box-shadow: 0 26px 55px rgba(15,23,42,.09);
+            border: 1px solid rgba(148,163,184,.22);
+        }
+        .story-section {
+            border-top: 8px solid #f97316;
+            border-left: 6px solid #facc15;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #8f1d17;
+            font-size: 34px;
+            line-height: 1.1;
+            font-weight: 950;
+            margin-bottom: 26px;
+            letter-spacing: 0;
+        }
+        .story-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #2b174d, #991b1b 72%, #dc2626);
+            color: white;
+            padding: 24px 30px;
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 22px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .story-card h2 { font-size: 25px; line-height: 1.12; margin-bottom: 8px; }
+        .story-card p { color: rgba(255,255,255,.92); font-weight: 800; }
+        .life-rule {
+            background: #fff7ed;
+            color: #8f1d17;
+            border: 3px solid #facc15;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 950;
+            line-height: 1.2;
+        }
+        .story-flow {
+            display: grid;
+            gap: 18px;
+            font-size: 17px;
+            color: #172033;
+            font-weight: 650;
+        }
+        .story-flow h3 {
+            color: #1b1030;
+            font-size: 24px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .story-beat {
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            border-left: 7px solid #f97316;
+            border-radius: 20px;
+            padding: 26px 28px;
+            box-shadow: 0 8px 24px rgba(15,23,42,.06);
+        }
+        .story-beat p {
+            color: #4b5563;
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+        .story-beat p:last-child {
+            margin-bottom: 0;
+        }
+        .money-check {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 2px 0;
+            border-radius: 20px;
+            padding: 22px;
+            background: linear-gradient(135deg, #fff7ed, #fffbeb);
+            border: 1px solid #fed7aa;
+        }
+        .storyboard-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+            gap: 18px;
+            align-items: start;
+        }
+        .story-pulse {
+            border-radius: 22px;
+            border: 1px solid #fed7aa;
+            background: #ffffff;
+            padding: 24px;
+            box-shadow: 0 10px 24px rgba(15,23,42,.06);
+        }
+        .story-pulse h3, .visual-board h3, .real-lens h3 {
+            color: #1b1030;
+            font-size: 24px;
+            line-height: 1.18;
+            margin-bottom: 12px;
+        }
+        .story-pulse p, .real-lens p {
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+        .story-pulse p:last-child, .real-lens p:last-child { margin-bottom: 0; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fff7ed, #fffbeb);
+            border: 2px solid #fed7aa;
+            padding: 20px;
+            display: grid;
+            gap: 14px;
+            align-content: start;
+        }
+        .choice-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .choice-tile {
+            min-height: 122px;
+            border-radius: 18px;
+            padding: 14px;
+            color: white;
+            display: grid;
+            align-content: space-between;
+            box-shadow: 0 14px 24px rgba(15,23,42,.12);
+        }
+        .choice-tile small {
+            font-weight: 950;
+            text-transform: uppercase;
+            font-size: 11px;
+            opacity: .9;
+        }
+        .choice-tile strong { font-size: 25px; line-height: 1; }
+        .choice-tile span { font-size: 12px; font-weight: 850; line-height: 1.22; }
+        .tile-need { background: linear-gradient(145deg, #15803d, #22c55e); }
+        .tile-save { background: linear-gradient(145deg, #1d4ed8, #7c3aed); }
+        .tile-want { background: linear-gradient(145deg, #c2410c, #f97316); }
+        .micro-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .micro-step {
+            border-radius: 14px;
+            background: white;
+            border: 1px solid #fed7aa;
+            padding: 10px 8px;
+            text-align: center;
+            color: #7c2d12;
+            font-size: 12px;
+            font-weight: 950;
+            line-height: 1.15;
+        }
+        .question-banner {
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2b174d, #991b1b);
+            color: #ffed4e;
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 950;
+            box-shadow: 0 14px 24px rgba(43,23,77,.16);
+        }
+        .money-path {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding-top: 8px;
+        }
+        .money-path::before {
+            content: '';
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            top: 34px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #22c55e, #facc15, #f97316, #7c3aed);
+            opacity: .35;
+        }
+        .path-step {
+            position: relative;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #fed7aa;
+            padding: 14px 12px;
+            text-align: center;
+            min-height: 132px;
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+        .path-dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+            background: #020617;
+            color: #fde68a;
+            font-weight: 950;
+            z-index: 1;
+        }
+        .path-step strong { color: #1b1030; font-size: 15px; line-height: 1.1; }
+        .path-step p { color: #64748b; font-size: 12px; line-height: 1.25; margin: 0; font-weight: 850; }
+        .number-reveal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .number-card {
+            border-radius: 20px;
+            padding: 20px;
+            background: #020617;
+            color: white;
+            min-height: 116px;
+            display: grid;
+            align-content: center;
+            text-align: center;
+            border: 3px solid #facc15;
+        }
+        .number-card strong { font-size: 34px; color: #fde68a; line-height: 1; }
+        .number-card span { font-size: 13px; font-weight: 850; color: rgba(255,255,255,.84); }
+        .review-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .review-step {
+            border-radius: 16px;
+            border: 2px solid #fed7aa;
+            background: #fff7ed;
+            padding: 14px 10px;
+            text-align: center;
+            min-height: 88px;
+            display: grid;
+            align-content: center;
+        }
+        .review-step strong {
+            color: #1b1030;
+            font-size: 16px;
+            line-height: 1.05;
+        }
+        .review-step span {
+            color: #7c2d12;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-top: 5px;
+        }
+        .real-lens {
+            border-radius: 22px;
+            padding: 24px;
+            background: linear-gradient(135deg, #052e2b, #047857);
+            color: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 20px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #bbf7d0; }
+        .real-lens p { color: rgba(255,255,255,.9); font-weight: 800; }
+        .lens-visual {
+            border-radius: 20px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.24);
+            padding: 18px;
+            display: grid;
+            gap: 10px;
+        }
+        .lens-bar {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            gap: 10px;
+            align-items: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 950;
+        }
+        .bar-track {
+            height: 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.18);
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #facc15, #22c55e);
+        }
+        .money-cell {
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            background: #fff7ed;
+            padding: 14px;
+            text-align: center;
+            font-weight: 950;
+            color: #7c2d12;
+        }
+        .money-cell strong { display: block; font-size: 22px; color: #1b1030; }
+        .calc-sticky {
+            position: sticky;
+            top: 88px;
+            align-self: start;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+            border: 4px solid #059669;
+            box-shadow: 0 26px 55px rgba(5,150,105,.2);
+            color: #064e3b;
+            max-height: calc(100vh - 116px);
+            overflow-y: auto;
+        }
+        .tool-head { padding: 26px 28px 14px; text-align: center; }
+        .tool-head h2 { color: #064e3b; font-size: 24px; line-height: 1.1; margin-bottom: 10px; letter-spacing: .8px; text-transform: uppercase; }
+        .tool-head p { font-size: 13px; font-weight: 850; color: #047857; line-height: 1.35; }
+        .tool-body { color: var(--ink); padding: 18px 28px 26px; display: grid; gap: 16px; }
+        .wallet-total {
+            border-radius: 20px;
+            background: #020617;
+            color: #fde68a;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 950;
+        }
+        .wallet-total strong { font-size: 32px; color: white; }
+        .widget-field {
+            display: grid;
+            gap: 8px;
+        }
+        .widget-field label {
+            color: #047857;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+        .widget-field input[type="number"] {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid #34d399;
+            padding: 15px 16px;
+            font: inherit;
+            font-weight: 900;
+            color: #1b1030;
+            background: white;
+        }
+        .widget-field input[type="range"] { width: 100%; accent-color: #059669; }
+        .split-grid { display: grid; gap: 12px; }
+        .split-pill {
+            border-radius: 18px;
+            padding: 16px 18px;
+            text-align: left;
+            font-weight: 950;
+            min-height: 92px;
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            align-items: center;
+            gap: 3px;
+            border: 2px solid currentColor;
+        }
+        .split-pill::before {
+            content: '';
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #fff, currentColor 70%);
+            opacity: .85;
+        }
+        .split-pill small { font-size: 12px; text-transform: uppercase; opacity: .9; display: block; grid-column: 2; }
+        .split-pill strong { font-size: 25px; line-height: 1.05; display: block; grid-column: 2; }
+        .choice-buttons { display: grid; gap: 10px; }
+        .choice-button {
+            border: 3px solid #fed7aa;
+            border-radius: 18px;
+            background: #fff7ed;
+            padding: 13px;
+            display: grid;
+            grid-template-columns: 54px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            color: #1b1030;
+        }
+        .choice-button.active { border-color: #facc15; background: #fffbeb; box-shadow: 0 0 0 3px rgba(250,204,21,.22); }
+        .choice-coin {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 950;
+            font-size: 13px;
+        }
+        .choice-button strong { font-size: 18px; display: block; }
+        .choice-button small { font-size: 12px; color: #64748b; font-weight: 850; }
+        .choice-button b { color: #991b1b; }
+        .need { background: linear-gradient(145deg, #15803d, #22c55e); }
+        .want { background: linear-gradient(145deg, #c2410c, #f97316); }
+        .save { background: linear-gradient(145deg, #1d4ed8, #7c3aed); }
+        .tool-result {
+            border-radius: 18px;
+            border: 0;
+            background: linear-gradient(135deg, #f43f5e, #fb7185);
+            padding: 20px;
+            color: white;
+            font-weight: 900;
+            min-height: 114px;
+            box-shadow: 0 18px 32px rgba(244,63,94,.18);
+        }
+        .tool-result h3 { color: white; font-size: 19px; line-height: 1.1; margin-bottom: 8px; }
+        .comic-showcase {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 38px;
+            align-items: center;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 95% 8%, rgba(249,115,22,.18), transparent 18%),
+                radial-gradient(circle at 28% 95%, rgba(124,58,237,.28), transparent 22%),
+                #11172f;
+            color: white;
+            padding: 34px 40px;
+            overflow: hidden;
+            border: 4px solid #f97316;
+            box-shadow: 0 26px 50px rgba(15,23,42,.16);
+        }
+        .comic-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #f97316;
+            color: #fb923c;
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .comic-showcase h3 { color: white; font-size: 36px; line-height: 1.05; margin-bottom: 14px; }
+        .comic-showcase h3 span { color: #ffed4e; display: block; }
+        .comic-showcase p { font-size: 17px; font-weight: 800; color: rgba(255,255,255,.82); max-width: 680px; }
+        .comic-dots { display: flex; align-items: center; gap: 9px; margin: 22px 0 28px; color: rgba(255,255,255,.65); font-weight: 950; }
+        .comic-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.32); }
+        .comic-dot.active { width: 30px; border-radius: 999px; background: #f97316; }
+        .comic-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            border-radius: 999px;
+            padding: 17px 30px;
+            color: white;
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            font: inherit;
+            font-size: 18px;
+            font-weight: 950;
+            box-shadow: 0 18px 32px rgba(249,115,22,.28);
+        }
+        .comic-frame {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 5px solid #f97316;
+            background: #fff;
+            box-shadow: 0 20px 34px rgba(249,115,22,.18);
+        }
+        .comic-frame img { width: 100%; display: block; }
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 10px;
+            position: relative;
+        }
+        .day-card {
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 18px;
+            padding: 14px 10px;
+            min-height: 124px;
+            box-shadow: 0 16px 26px rgba(15,23,42,.05);
+        }
+        .day-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #020617;
+            color: #fde68a;
+            font-weight: 950;
+            margin-bottom: 10px;
+        }
+        .day-card small { color: #991b1b; font-weight: 950; text-transform: uppercase; font-size: 10px; }
+        .day-card strong { display: block; font-size: 14px; line-height: 1.08; margin: 5px 0; color: #1b1030; }
+        .day-card p { color: #64748b; font-size: 11px; font-weight: 850; line-height: 1.25; }
+        .recap-grid, .reflection-grid, .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .recap-card, .reflection-card, .resource-card {
+            border-radius: 18px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            padding: 22px;
+            font-weight: 750;
+            color: #4b5563;
+        }
+        .resource-card {
+            background: white;
+            border: 0;
+            border-top: 6px solid #0ea5e9;
+            border-bottom: 5px solid #7c3aed;
+            min-height: 220px;
+            text-align: center;
+            display: grid;
+            justify-items: center;
+            align-content: center;
+            box-shadow: 0 18px 36px rgba(15,23,42,.08);
+        }
+        .recap-card strong, .reflection-card strong, .resource-card strong {
+            display: block;
+            color: #1b1030;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        .resource-icon {
+            width: 112px;
+            height: 98px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #ffedd5, #ede9fe);
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+        .resource-card button {
+            margin-top: 18px;
+            border: 0;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-weight: 950;
+            color: white;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            cursor: pointer;
+        }
+        .closing-section {
+            grid-column: auto;
+            border-radius: 24px;
+            padding: 44px 40px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, #2b174d, #991b1b, #f59e0b);
+            box-shadow: 0 26px 55px rgba(15,23,42,.13);
+        }
+        .closing-section small { display: block; color: #ffffff; font-weight: 950; margin-bottom: 12px; font-size: 18px; }
+        .closing-section .tagline { font-size: 30px; line-height: 1.15; color: #ffed4e; font-weight: 950; }
+        footer {
+            background: rgba(15,36,56,0.97);
+            color: rgba(255,255,255,.85);
+            padding: 28px 64px;
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        /* Claude story and widget borrowed for hybrid */
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid #0ea5e9;
+            border-left: 6px solid #ffed4e;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content::before {
+            content: '📖';
+            position: absolute; top: -10px; right: 30px;
+            font-size: 120px; opacity: 0.05;
+        }
+        .story-content p {
+            font-size: 17px; color: #374151;
+            margin-bottom: 22px; line-height: 1.9;
+            font-weight: 500;
+        }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #f97316; font-weight: 800; }
+        .story-highlight {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-radius: 16px; padding: 20px 24px;
+            border-left: 5px solid #fbbf24;
+            margin: 24px 0; font-size: 17px;
+            font-weight: 600; color: #92400e;
+        }
+        .claude-story-section {
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        .claude-widget-wrap {
+            background: transparent; border: 0; box-shadow: none;
+            border-radius: 0; overflow: visible; max-height: none; color: inherit;
+            position: sticky;
+            top: 90px;
+            align-self: start;
+        }
+        .calculator-widget {
+            background: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 24px;
+            padding: 30px 30px 14px 30px;
+            box-shadow: 0 20px 60px rgba(16,185,129,0.3);
+            border: 4px solid #10b981;
+        }
+        .calculator-widget h3 {
+            color: #065f46; font-size: 17px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 24px; text-align: center;
+        }
+        .calc-input-group { margin-bottom: 18px; }
+        .calc-input-group label {
+            display: block; font-size: 12px; color: #047857;
+            font-weight: 800; margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .calc-input-wrapper { position: relative; }
+        .calc-input-wrapper input {
+            width: 100%; padding: 13px 16px;
+            border: 2.5px solid #6ee7b7; border-radius: 12px;
+            font-size: 18px; font-family: inherit;
+            background: white; font-weight: 700; color: #064e3b;
+            transition: border-color 0.2s;
+        }
+        .calc-input-wrapper input::-webkit-outer-spin-button,
+        .calc-input-wrapper input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .calc-input-wrapper input[type="number"] {
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+        .calc-input-wrapper input:focus { outline: none; border-color: #10b981; }
+        .calc-input-wrapper.has-stepper input {
+            padding-right: 112px;
+        }
+        .calc-suffix {
+            position: absolute; right: 14px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px; font-weight: 800; color: #047857;
+        }
+        .calc-input-wrapper.has-stepper .calc-suffix {
+            right: 78px;
+        }
+        .calc-stepper {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        .calc-stepper button {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #f97316, #10b981);
+            color: white;
+            font-family: inherit;
+            font-size: 18px;
+            line-height: 1;
+            font-weight: 950;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(16,185,129,.22);
+            transition: transform .16s ease, box-shadow .16s ease;
+        }
+        .calc-stepper button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 9px 18px rgba(249,115,22,.24);
+        }
+        .calc-stepper button:active {
+            transform: translateY(1px) scale(.96);
+        }
+        .calc-result-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 18px; padding: 8px 20px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(245,87,108,0.4);
+            transition: all 0.3s;
+        }
+        .calc-result-box:hover { transform: scale(1.02); }
+        .calc-result-label {
+            font-size: 12px; color: rgba(255,255,255,0.9);
+            font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 10px;
+        }
+        .calc-result-value {
+            font-size: 44px; color: #fff; font-weight: 900;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        .calc-sticky.claude-widget-wrap {
+            position: sticky;
+            top: 90px;
+            align-self: start;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            overflow: visible !important;
+            overflow-y: visible !important;
+            max-height: none !important;
+            padding: 0 !important;
+            color: inherit !important;
+        }
+        .calc-sticky.claude-widget-wrap .calculator-widget {
+            width: 100%;
+            background: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 24px;
+            padding: 30px 30px 14px 30px;
+            box-shadow: 0 20px 60px rgba(16,185,129,0.3);
+            border: 4px solid #10b981;
+        }
+
+
+        /* Hybrid page additions: Claude presentation + Codex-safe content */
+        .hybrid-learn-section {
+            background: transparent;
+            padding: 0;
+        }
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .learn-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #facc15;
+            border-bottom: 5px solid #f59e0b;
+            min-height: 235px;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+        }
+        .learn-icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            color: white;
+            font-size: 42px;
+            margin-bottom: 18px;
+            box-shadow: 0 14px 28px rgba(249,115,22,.24);
+        }
+        .learn-card strong {
+            display: block;
+            color: #1b1030;
+            font-size: 18px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        .learn-card p {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.45;
+        }
+        .reflection-section.hybrid-reflection {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 3px solid #6ee7b7;
+            border-top: 6px solid #10b981;
+        }
+        .reflection-section.hybrid-reflection .section-title {
+            color: #065f46;
+        }
+        .reflection-section.hybrid-reflection .reflection-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .reflection-section.hybrid-reflection .reflection-card {
+            background: white;
+            border: 0;
+            border-left: 5px solid #10b981;
+            border-radius: 16px;
+            padding: 24px 26px;
+            box-shadow: 0 8px 20px rgba(16,185,129,.08);
+        }
+        .resources-section.hybrid-resources {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .resources-section.hybrid-resources .section-title {
+            color: #8f1d17;
+        }
+        .resources-section.hybrid-resources .resource-card {
+            min-height: 255px;
+            padding: 32px 28px;
+            border-top: 6px solid #f97316;
+            border-bottom: 5px solid #10b981;
+        }
+        .resources-section.hybrid-resources .resource-icon {
+            width: 118px;
+            height: 108px;
+            font-size: 52px;
+            background: linear-gradient(135deg, #ffedd5, #dcfce7);
+        }
+        .resources-section.hybrid-resources .resource-card a,
+        .comic-cta {
+            text-decoration: none;
+        }
+        .resources-section.hybrid-resources .resource-card a {
+            margin-top: 18px;
+            border-radius: 999px;
+            padding: 12px 22px;
+            color: white;
+            background: linear-gradient(135deg, #f97316, #10b981);
+            font-weight: 950;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .resources-section.hybrid-resources .resource-note {
+            display: block;
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .try-section {
+            background: linear-gradient(135deg, #fff7ed, #fffbeb);
+            border: 2px solid #fed7aa;
+            border-top: 8px solid #f97316;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+        }
+        .try-icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white;
+            font-size: 42px;
+            box-shadow: 0 16px 30px rgba(249,115,22,.26);
+        }
+        .try-copy h2 {
+            color: #8f1d17;
+            font-size: 30px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            font-weight: 950;
+        }
+        .try-copy p {
+            color: #4b5563;
+            font-size: 18px;
+            font-weight: 850;
+            line-height: 1.45;
+        }
+        .try-pill {
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            padding: 14px 20px;
+            font-weight: 950;
+            white-space: nowrap;
+        }
+        .real-money-section {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .real-money-section .section-title {
+            color: #065f46;
+        }
+        .comic-page-dot {
+            width: 11px;
+            height: 11px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.32);
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .comic-page-dot.active {
+            width: 30px;
+            border-radius: 999px;
+            background: #f97316;
+        }
+        @media (max-width: 1180px) {
+            .learn-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .learn-grid,
+            .reflection-section.hybrid-reflection .reflection-grid { grid-template-columns: 1fr; }
+            .try-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+        }
+
+        @media (max-width: 1180px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .hero-sub { white-space: normal; }
+            .calc-sticky { position: static; max-height: none; }
+            .journey-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-tags { flex-wrap: wrap; }
+            .hero-visual { min-height: 285px; padding: 24px 18px; }
+            .habit-stage { inset: 20px; }
+            .money-note { width: 94px; height: 54px; font-size: 16px; }
+            .choice-card { width: 82px; height: 100px; bottom: 70px; border-radius: 20px; }
+            .choice-card strong { font-size: 18px; }
+            .choice-card small { font-size: 9px; }
+            .need-card { left: 18px; }
+            .want-card { right: 18px; }
+            .save-card { width: 88px; height: 112px; bottom: 62px; }
+            .hero-rule { left: 24px; right: 24px; bottom: 18px; font-size: 9px; }
+            .page-grid { padding: 28px 18px; }
+            .story-section, .comic-section, .journey-section, .recap-section, .reflection-section, .resources-section { padding: 24px; }
+            .story-card, .comic-showcase, .recap-grid, .reflection-grid, .resources-grid, .storyboard-panel, .real-lens { grid-template-columns: 1fr; }
+            .money-check { grid-template-columns: 1fr; }
+            .choice-map, .money-path, .number-reveal { grid-template-columns: 1fr; }
+            .tile-save { transform: none; }
+            .journey-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="#">←</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-02-5-money-mistakes.html">→</a>
+    </div>
+</nav>
+
+<header class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-copy">
+            <div class="week-badge">🪙 Week 1 - First Money Habits</div>
+            <h1>Every Rupee:<br><span>Is a Choice</span></h1>
+            <p class="hero-sub">Arjun's first Rs.500 teaches him to pause, save first, and review before money disappears.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">💸 Pocket Money Reality</span>
+                <span class="hero-tag">🧾 The First Allowance</span>
+                <span class="hero-tag">🚪 Needs vs Wants</span>
+                <span class="hero-tag">🏦 Saving First</span>
+                <span class="hero-tag">📒 Daily Spending Awareness</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="First money habits visual with Rs.500 and three choices">
+            <div class="wallet-phone">
+                <div class="phone-top">
+                    <div class="phone-title">
+                        <small>Arjun's Pocket Wallet</small>
+                        <strong>First Rs.500</strong>
+                    </div>
+                    <div class="balance-pill">
+                        <small>Balance</small>
+                        <strong class="wallet-amount" data-target="500">Rs.0</strong>
+                    </div>
+                </div>
+                <div class="wallet-bars">
+                    <div class="wallet-row">
+                        <div class="wallet-row-head"><span>Save First</span><strong class="wallet-amount" data-target="100">Rs.0</strong></div>
+                        <div class="wallet-track"><div class="wallet-fill fill-save"></div></div>
+                    </div>
+                    <div class="wallet-row">
+                        <div class="wallet-row-head"><span>Needs</span><strong class="wallet-amount" data-target="240">Rs.0</strong></div>
+                        <div class="wallet-track"><div class="wallet-fill fill-need"></div></div>
+                    </div>
+                    <div class="wallet-row">
+                        <div class="wallet-row-head"><span>Wants</span><strong class="wallet-amount" data-target="160">Rs.0</strong></div>
+                        <div class="wallet-track"><div class="wallet-fill fill-want"></div></div>
+                    </div>
+                </div>
+                <div class="wallet-alert"><span>Day 10 alert</span><b>Only Rs.50 left</b></div>
+                <div class="wallet-rule">Pause before wants. Save before spending.</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page-grid">
+    <div class="main-column">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title" style="color:#8f1d17;">📚 The Full Story</h2>
+            <div class="story-content">
+                <p><strong>Monday evening, Mumbai. 14-year-old Arjun sits at the dinner table looking miserable.</strong> His father notices and asks what's wrong. Arjun sighs deeply: "Papa, I'm out of money. Again. You gave me Rs.500 pocket money last week, and it's completely gone."</p>
+                <p>His father isn't angry. Instead, he's curious. "Arjun, I want to understand. Where did Rs.500 go in just 7 days?"</p>
+                <p>Arjun tries to remember: "Well... I went to the food court with friends and had a burger and coke. That was Rs.150. Then I bought a new mobile game—Rs.200. I had chai with my friends after tuition almost every day—that's Rs.70. I bought a USB cable from the local shop—Rs.80. And... I'm not sure where the rest went."</p>
+                <p>"Rs.500 in 7 days," his father repeats slowly. "That's Rs.71 every single day. Tell me—of all those things you bought, which ones did you absolutely need to survive this week?"</p>
+                <p>Arjun thinks hard. "Well... I needed to eat something. And maybe the USB cable since my phone battery was dying."</p>
+                <p>"So roughly Rs.100-150 was for things you truly needed," his father says. "The rest—Rs.350—was for things you wanted. Do you feel happy now that you've spent Rs.350 on wants? Or do you regret it?"</p>
+                <p>Arjun is quiet. He doesn't feel happy. He feels empty. "I... I didn't even realize I was spending this much, Papa."</p>
+                <div class="story-highlight">💡 "That's the first lesson. Most people spend money without knowing where it goes. It's like water leaking from a bucket. You fill it, but you never see the holes."</div>
+                <p>That night, Papa teaches Arjun something life-changing: <strong>NEEDS vs WANTS</strong>. NEEDS are essentials—food, school supplies, transport. WANTS are everything else—games, snacks, entertainment. Both are fine, but most teenagers never understand the difference. They spend blindly, then wonder why they're always broke.</p>
+                <p>"Starting tomorrow," his father says, "track every rupee. Put an 'N' for NEED or 'W' for WANT. We'll see the pattern after one week. I'm not asking you to stop spending on wants—just be conscious about it."</p>
+                <p>Arjun tracks for a week. By Friday night, he's shocked: out of Rs.400 spent, only Rs.130 was on NEEDS. Rs.270 was pure WANTS—70% gone on things he won't even remember in 3 months.</p>
+                <p>Arjun asks: "Papa, what if I save Rs.100 every day? That's just one chai. I can skip one, right?"</p>
+                <p>His father smiles. <strong>"Rs.100 a day—one chai. Let me show you the magic of that number."</strong></p>
+
+                <table style="width:100%;border-collapse:collapse;margin:28px 0;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+                    <thead>
+                        <tr style="background:linear-gradient(90deg,#f97316,#ea580c);color:white;">
+                            <th style="padding:16px 18px;text-align:left;font-weight:800;font-size:15px;">⏱️ Time Period</th>
+                            <th style="padding:16px;text-align:center;font-weight:800;font-size:15px;">📊 Total Saved</th>
+                            <th style="padding:16px 18px;text-align:right;font-weight:800;font-size:15px;">✨ With 12% Interest</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#fff;border-bottom:2px solid #f3f4f6;">
+                            <td style="padding:15px 18px;font-weight:600;">1 Month</td>
+                            <td style="padding:15px;text-align:center;color:#6b7280;font-weight:600;">Rs.3,000</td>
+                            <td style="padding:15px 18px;text-align:right;color:#059669;font-weight:800;">Rs.3,100</td>
+                        </tr>
+                        <tr style="background:#fff;border-bottom:2px solid #f3f4f6;">
+                            <td style="padding:15px 18px;font-weight:600;">1 Year</td>
+                            <td style="padding:15px;text-align:center;color:#6b7280;font-weight:600;">Rs.36,000</td>
+                            <td style="padding:15px 18px;text-align:right;color:#059669;font-weight:800;">Rs.37,800</td>
+                        </tr>
+                        <tr style="background:#fafafa;border-bottom:2px solid #f3f4f6;">
+                            <td style="padding:15px 18px;font-weight:600;">5 Years</td>
+                            <td style="padding:15px;text-align:center;color:#6b7280;font-weight:600;">Rs.1,80,000</td>
+                            <td style="padding:15px 18px;text-align:right;color:#059669;font-weight:800;font-size:17px;">Rs.2,50,000+ 🔥</td>
+                        </tr>
+                        <tr style="background:linear-gradient(90deg,#d1fae5,#a7f3d0);">
+                            <td style="padding:15px 18px;color:#065f46;font-weight:900;">10 Years</td>
+                            <td style="padding:15px;text-align:center;color:#065f46;font-weight:900;">Rs.3,60,000</td>
+                            <td style="padding:15px 18px;text-align:right;color:#065f46;font-weight:900;font-size:18px;">Rs.7,00,000+ 🚀</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Over months, Arjun becomes disciplined—not deprived. He still watches movies (monthly), still buys what he wants—but thoughtfully. Before spending, he asks: "NEED or WANT? Worth skipping my chai?" By year 1: Rs.3,700. By year 3: Rs.12,000. By age 18: Rs.45,000 in his account.</p>
+                <p><strong>Money isn't about restriction. It's about power—power to build your future, say yes to opportunities, handle emergencies without panic.</strong></p>
+                <p>Today at 25, Arjun's Rs.45,000 has grown to Rs.2,50,000 through saving + smart investing. Laptop. Trips. Helping his parents. His own business. All because he learned at 14 what most adults never will.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title">🧭 Story Visual Recap</h2>
+            <div class="story-flow">
+                <div class="money-path">
+                    <div class="path-step"><div class="path-dot">1</div><strong>Rs.500 arrives</strong><p>Arjun feels rich and powerful.</p></div>
+                    <div class="path-step"><div class="path-dot">2</div><strong>Small spends happen</strong><p>Snacks, canteen, toy, game coins.</p></div>
+                    <div class="path-step"><div class="path-dot">3</div><strong>Only Rs.50 left</strong><p>Day 10 shows the quiet leak.</p></div>
+                    <div class="path-step"><div class="path-dot">4</div><strong>Save first begins</strong><p>Rs.100 goes to future Arjun.</p></div>
+                </div>
+
+                <div class="visual-board">
+                    <h3>The one-question pause</h3>
+                    <div class="question-banner">Do I need this?</div>
+                    <div class="number-reveal">
+                        <div class="number-card"><strong>Rs.50</strong><span>left after ten days without a plan</span></div>
+                        <div class="number-card"><strong>Rs.2,000</strong><span>saved after six months of small weekly habits</span></div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title">🔎 Real Money Lens</h2>
+                <div class="real-lens">
+                    <div>
+                        <h3>Tiny taps add up</h3>
+                        <p>India now sees billions of UPI transactions every month. Money often leaves in small taps, not one big moment.</p>
+                        <p>Arjun's fix is simple: track one day, circle one want, and make invisible spending visible again.</p>
+                    </div>
+                    <div class="lens-visual" aria-label="UPI money lens visual">
+                        <div class="lens-bar"><span>Cash feel</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div></div>
+                        <div class="lens-bar"><span>UPI speed</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+                        <div class="lens-bar"><span>Tracking</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div></div>
+                    </div>
+                </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today</h2>
+                    <p>Track your next 5 spends. Mark each one Need, Want, or Save. Then pause one Want.</p>
+                </div>
+                <div class="try-pill">5 spends. 1 pause.</div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <h2 class="section-title">🎨 This Week's Comic</h2>
+            <div class="comic-showcase">
+                <div class="comic-frame">
+                    <img id="comic-cover-img" src="../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_1.jpg" alt="First Money Habits comic page preview">
+                </div>
+                <div>
+                    <div class="comic-label">📖 Week 1 Comic</div>
+                    <h3>First Money Habits <span>The Comic Version!</span></h3>
+                    <p>Same story. Same lesson. Arjun, Papa, and Gullo bring the Rs.500 choice to life in 7 illustrated pages. Perfect for a quick visual recap.</p>
+                    <div class="comic-dots" aria-label="Comic pages indicator">
+                        <button class="comic-page-dot active" onclick="showComicPage(0)" aria-label="Show comic page 1"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(1)" aria-label="Show comic page 2"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(2)" aria-label="Show comic page 3"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(3)" aria-label="Show comic page 4"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(4)" aria-label="Show comic page 5"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(5)" aria-label="Show comic page 6"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(6)" aria-label="Show comic page 7"></button>
+                        <span id="comic-page-label">Page 1 of 7</span>
+                    </div>
+                    <a class="comic-cta" href="../Comics/Comic1 First Money Habits/COMIC01_FirstMoneyHabits.pdf" target="_blank">📖 Read Full Comic →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="hybrid-learn-section">
+            <h2 class="section-title" style="color:#f97316;">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">💰</div><strong>First Allowance Reality</strong><p>See how Rs.500 can disappear when every small spend feels harmless.</p></div>
+                <div class="learn-card"><div class="learn-icon">🚪</div><strong>Needs vs Wants</strong><p>Tell the difference between what keeps your day going and what is just extra fun.</p></div>
+                <div class="learn-card"><div class="learn-icon">📊</div><strong>Track Every Rupee</strong><p>Notice where small spends disappear before they become a mystery.</p></div>
+                <div class="learn-card"><div class="learn-icon">🏦</div><strong>Save First Habit</strong><p>Keep Rs.50 or Rs.100 aside before spending starts, then review the week.</p></div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h2 class="section-title">🗓️ 7-Day Money Challenge</h2>
+            <div class="journey-grid">
+                <div class="day-card"><div class="day-num">1</div><small>Notice</small><strong>Pocket Money Reality</strong><p>Spot where small spends move.</p></div>
+                <div class="day-card"><div class="day-num">2</div><small>Practice</small><strong>The First Allowance</strong><p>Treat allowance like training.</p></div>
+                <div class="day-card"><div class="day-num">3</div><small>Sort</small><strong>Needs vs Wants</strong><p>Sort one real shopping list.</p></div>
+                <div class="day-card"><div class="day-num">4</div><small>Save</small><strong>Saving First</strong><p>Keep money before spending.</p></div>
+                <div class="day-card"><div class="day-num">5</div><small>Track</small><strong>Daily Spending Awareness</strong><p>Track every rupee for one day.</p></div>
+                <div class="day-card"><div class="day-num">6</div><small>Challenge</small><strong>Small Savings Habit</strong><p>Pause one want this week.</p></div>
+                <div class="day-card"><div class="day-num">7</div><small>Review</small><strong>Weekly Money Review</strong><p>Choose next week's save-first amount.</p></div>
+            </div>
+        </section>
+
+        <section class="reflection-section hybrid-reflection">
+            <h2 class="section-title">💭 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card"><strong>What disappeared?</strong>Name one small spend you usually forget.</div>
+                <div class="reflection-card"><strong>What is worth it?</strong>Name one want you truly enjoy and can plan for.</div>
+                <div class="reflection-card"><strong>What can start?</strong>Choose one save-first amount for your next allowance.</div>
+            </div>
+        </section>
+
+        <section class="resources-section hybrid-resources">
+            <h2 class="section-title">🧰 Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">📋</div><strong>One-Day Spending Tracker</strong><p>Track every rupee for one day. Mark NEED or WANT. See your pattern clearly.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">💡</div><strong>Needs vs Wants Checklist</strong><p>Sort real teen spends before your next market or canteen decision.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">🎯</div><strong>Save-First Slip</strong><p>Pick Rs.50 or Rs.100 before spending starts. Keep it visible this week.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="calc-sticky claude-widget-wrap">
+        <div class="calculator-widget">
+            <h3>💰 Your Savings Calculator</h3>
+
+            <div class="calc-input-group">
+                <label>💵 Save per day</label>
+                <div class="calc-input-wrapper">
+                    <input type="number" id="dailySave" value="100" min="1" step="10">
+                    <span class="calc-suffix">Rs.</span>
+                </div>
+            </div>
+
+            <div class="calc-input-group">
+                <label>📅 For how many years</label>
+                <div class="calc-input-wrapper has-stepper">
+                    <input type="number" id="yearsInput" value="5" min="1" max="50" step="1">
+                    <span class="calc-suffix">yrs</span>
+                    <span class="calc-stepper" aria-label="Change years">
+                        <button type="button" data-step-target="yearsInput" data-step="-1" aria-label="Reduce years">-</button>
+                        <button type="button" data-step-target="yearsInput" data-step="1" aria-label="Increase years">+</button>
+                    </span>
+                </div>
+            </div>
+
+            <div class="calc-input-group">
+                <label>📈 Annual interest rate</label>
+                <div class="calc-input-wrapper has-stepper">
+                    <input type="number" id="interestRate" value="12" min="0" max="50" step="0.5">
+                    <span class="calc-suffix">%</span>
+                    <span class="calc-stepper" aria-label="Change interest rate">
+                        <button type="button" data-step-target="interestRate" data-step="-0.5" aria-label="Reduce interest rate">-</button>
+                        <button type="button" data-step-target="interestRate" data-step="0.5" aria-label="Increase interest rate">+</button>
+                    </span>
+                </div>
+            </div>
+
+            <div class="calc-result-box">
+                <div class="calc-result-label">💰 Total in Your Account</div>
+                <div class="calc-result-value" id="finalAmount">Rs.2,50,000</div>
+            </div>
+        </div>
+    </aside>
+
+    <section class="closing-section">
+        <small>💰 Week 1 Complete!</small>
+        <div class="tagline">Every rupee saved today is freedom tomorrow. Keep going! 🚀</div>
+    </section>
+</main>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+    function animateHeroWallet() {
+        document.querySelectorAll('.wallet-amount').forEach((item, index) => {
+            const target = Number(item.dataset.target) || 0;
+            const duration = 900;
+            const delay = 160 * index;
+            const startTime = performance.now() + delay;
+            item.classList.add('counting');
+
+            function tick(now) {
+                const progress = Math.min(Math.max((now - startTime) / duration, 0), 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                item.textContent = `Rs.${Math.round(target * eased).toLocaleString('en-IN')}`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    item.textContent = `Rs.${target.toLocaleString('en-IN')}`;
+                    setTimeout(() => item.classList.remove('counting'), 220);
+                }
+            }
+
+            requestAnimationFrame(tick);
+        });
+    }
+
+
+    const comicPages = [
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_1.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_2.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_3.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_4.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_5.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_6.jpg',
+        '../Comics/Comic1 First Money Habits/COMIC01_carousel/slide_7.jpg'
+    ];
+
+    function showComicPage(index) {
+        const img = document.getElementById('comic-cover-img');
+        const dots = document.querySelectorAll('.comic-page-dot');
+        const label = document.getElementById('comic-page-label');
+        if (!img || !dots.length || !comicPages[index]) return;
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = comicPages[index];
+            img.style.opacity = '1';
+        }, 160);
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        if (label) label.textContent = `Page ${index + 1} of 7`;
+    }
+
+
+    function updateCalculator() {
+        const dailySave = parseFloat(document.getElementById('dailySave').value) || 100;
+        const years = parseFloat(document.getElementById('yearsInput').value) || 5;
+        const annualRate = parseFloat(document.getElementById('interestRate').value) || 12;
+        const days = years * 365;
+        const dailyRate = annualRate / 100 / 365;
+        let total = 0;
+        for (let day = 1; day <= days; day++) {
+            total += dailySave;
+            total *= (1 + dailyRate);
+        }
+        document.getElementById('finalAmount').textContent = 'Rs.' + Math.floor(total).toLocaleString('en-IN');
+    }
+
+    ['dailySave', 'yearsInput', 'interestRate'].forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) input.addEventListener('input', updateCalculator);
+    });
+    document.querySelectorAll('[data-step-target]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.stepTarget);
+            if (!input) return;
+            const step = parseFloat(button.dataset.step) || 1;
+            const min = input.min === '' ? -Infinity : parseFloat(input.min);
+            const max = input.max === '' ? Infinity : parseFloat(input.max);
+            const next = Math.min(max, Math.max(min, (parseFloat(input.value) || 0) + step));
+            input.value = Number.isInteger(next) ? String(next) : next.toFixed(1);
+            updateCalculator();
+        });
+    });
+    animateHeroWallet();
+    updateCalculator();
+</script>
+</body>
+</html>

@@ -1,0 +1,1350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2: 5 Money Mistakes | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #180817;
+            --plum: #2b174d;
+            --wine: #5f0f1a;
+            --red: #dc2626;
+            --red-dark: #991b1b;
+            --orange: #f97316;
+            --gold: #facc15;
+            --cream: #fff7ed;
+            --green: #10b981;
+            --ink: #201333;
+            --muted: #64748b;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31,41,55,.18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; line-height: 1.1; letter-spacing: 0; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            padding: 0 !important;
+            font-size: 20px;
+        }
+        .hero-banner {
+            padding: 58px 70px 66px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 28% 8%, rgba(250,204,21,.24), transparent 24%),
+                radial-gradient(circle at 82% 20%, rgba(239,68,68,.24), transparent 24%),
+                radial-gradient(circle at 102% 94%, rgba(255,255,255,.16), transparent 34%),
+                repeating-linear-gradient(-45deg, rgba(0,0,0,.08) 0 18px, transparent 18px 38px),
+                linear-gradient(135deg, #28060b 0%, #7f1d1d 45%, #dc2626 72%, #f97316 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            bottom: -120px;
+            width: 540px;
+            height: 270px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px;
+            gap: 70px;
+            align-items: center;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(24,8,23,.66);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 {
+            font-size: 58px;
+            line-height: .98;
+            letter-spacing: 0;
+            font-weight: 950;
+            max-width: 900px;
+            margin-bottom: 22px;
+        }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub {
+            font-size: 18px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.95);
+            max-width: 850px;
+            margin-bottom: 30px;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow: visible;
+            max-width: 1040px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.09);
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            backdrop-filter: blur(8px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.08);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 315px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.24);
+            padding: 26px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .money-alert {
+            position: absolute;
+            inset: 20px 34px;
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 82% 14%, rgba(250,204,21,.22), transparent 24%),
+                linear-gradient(160deg, #080713, #25101a 46%, #5f0f1a);
+            border: 5px solid rgba(255,255,255,.84);
+            color: white;
+            padding: 22px 24px 20px;
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 24px 42px rgba(15,23,42,.28);
+            animation: boardFloat 4.2s ease-in-out infinite;
+        }
+        .money-alert::after {
+            content: '';
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: -72px;
+            bottom: -92px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+        }
+        .alert-top {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 126px 1fr;
+            align-items: center;
+            gap: 14px;
+        }
+        .alert-top span {
+            color: #fca5a5;
+            font-size: 11px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .9px;
+        }
+        .alert-top strong {
+            color: white;
+            font-size: 27px;
+            line-height: .95;
+            font-weight: 950;
+        }
+        .alert-top b {
+            color: #facc15;
+            font-size: 30px;
+        }
+        .leak-meter {
+            position: relative;
+            z-index: 2;
+            border-radius: 22px;
+            padding: 13px 16px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            display: grid;
+            gap: 8px;
+        }
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,.72);
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+        }
+        .meter-track {
+            height: 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.18);
+            overflow: hidden;
+        }
+        .meter-fill {
+            width: 92%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #22c55e, #facc15 42%, #ef4444 78%);
+            animation: leakFill 3s ease-in-out infinite;
+        }
+        .trap-chip-row {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            align-items: stretch;
+        }
+        .trap-chip {
+            border-radius: 16px;
+            background: rgba(255,255,255,.11);
+            border: 1px solid rgba(255,255,255,.19);
+            padding: 8px 6px;
+            text-align: center;
+            display: grid;
+            align-content: center;
+            gap: 6px;
+            min-height: 58px;
+            animation: chipPulse 2.8s ease-in-out infinite;
+        }
+        .trap-chip:nth-child(2) { animation-delay: .14s; }
+        .trap-chip:nth-child(3) { animation-delay: .28s; }
+        .trap-chip:nth-child(4) { animation-delay: .42s; }
+        .trap-chip:nth-child(5) { animation-delay: .56s; }
+        .trap-chip b {
+            width: 26px;
+            height: 26px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+            background: rgba(239,68,68,.34);
+            color: #fde68a;
+            font-size: 14px;
+            font-weight: 950;
+        }
+        .trap-chip span {
+            color: white;
+            font-size: 10px;
+            line-height: 1.05;
+            font-weight: 950;
+        }
+        @keyframes leakFill {
+            0%, 100% { transform: translateX(-22%) scaleX(.7); filter: saturate(.92); }
+            50% { transform: translateX(0) scaleX(1); filter: saturate(1.14); }
+        }
+        @keyframes chipPulse {
+            0%, 100% { border-color: rgba(255,255,255,.19); transform: translateY(0); }
+            50% { border-color: rgba(250,204,21,.62); transform: translateY(-3px); }
+        }
+        .trap-poster {
+            position: absolute;
+            inset: 18px 34px;
+            border-radius: 34px;
+            background:
+                radial-gradient(circle at 78% 16%, rgba(250,204,21,.24), transparent 24%),
+                radial-gradient(circle at 18% 86%, rgba(124,58,237,.22), transparent 26%),
+                linear-gradient(160deg, #090713, #2f1018 45%, #5f0f1a);
+            border: 5px solid rgba(255,255,255,.82);
+            color: white;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr 150px 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 24px 42px rgba(15,23,42,.28);
+            animation: boardFloat 4.2s ease-in-out infinite;
+        }
+        .trap-poster::before {
+            content: '';
+            position: absolute;
+            inset: auto -70px -90px auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+        }
+        .trap-center {
+            position: relative;
+            z-index: 2;
+            grid-column: 2;
+            grid-row: 1 / 4;
+            align-self: center;
+            justify-self: center;
+            width: 150px;
+            height: 190px;
+            border-radius: 34px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: linear-gradient(160deg, #fef2f2, #fca5a5);
+            color: #7f1d1d;
+            border: 5px solid white;
+            box-shadow: 0 26px 34px rgba(0,0,0,.24);
+            animation: riskPop 2.6s ease-in-out infinite;
+        }
+        .trap-center strong {
+            display: block;
+            font-size: 86px;
+            line-height: .82;
+            font-weight: 950;
+        }
+        .trap-center span {
+            display: block;
+            font-size: 15px;
+            line-height: 1.05;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+        .poster-trap {
+            position: relative;
+            z-index: 2;
+            min-height: 70px;
+            border-radius: 18px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 11px 12px;
+            display: grid;
+            grid-template-columns: 38px 1fr;
+            gap: 9px;
+            align-items: center;
+            box-shadow: 0 14px 24px rgba(0,0,0,.12);
+            animation: trapPulse 2.8s ease-in-out infinite;
+        }
+        .poster-trap:nth-child(3) { animation-delay: .16s; }
+        .poster-trap:nth-child(4) { animation-delay: .32s; }
+        .poster-trap:nth-child(5) { animation-delay: .48s; }
+        .poster-trap:nth-child(6) { animation-delay: .64s; }
+        .poster-trap i {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(239,68,68,.26);
+            color: #fde68a;
+            font-style: normal;
+            font-size: 20px;
+            font-weight: 950;
+        }
+        .poster-trap strong {
+            display: block;
+            color: white;
+            font-size: 14px;
+            line-height: 1.08;
+            font-weight: 950;
+        }
+        .poster-trap span {
+            color: rgba(255,255,255,.72);
+            font-size: 10px;
+            line-height: 1.15;
+            font-weight: 850;
+        }
+        .poster-save { grid-column: 1; grid-row: 1; }
+        .poster-copy { grid-column: 1; grid-row: 2; }
+        .poster-small { grid-column: 1; grid-row: 3; }
+        .poster-buffer { grid-column: 3; grid-row: 1; }
+        .poster-now { grid-column: 3; grid-row: 2; }
+        .poster-rule {
+            position: relative;
+            z-index: 2;
+            grid-column: 3;
+            grid-row: 3;
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 950;
+            overflow: hidden;
+            align-self: center;
+        }
+        .poster-rule::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -40%;
+            width: 36%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+            animation: shine 2.8s ease-in-out infinite;
+        }
+        @keyframes boardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes riskPop {
+            0%, 100% { transform: rotate(-1deg) scale(1); }
+            50% { transform: rotate(1deg) scale(1.05); }
+        }
+        @keyframes trapPulse {
+            0%, 100% { border-color: rgba(255,255,255,.16); transform: translateX(0); }
+            50% { border-color: rgba(250,204,21,.55); transform: translateX(3px); }
+        }
+        @keyframes shine { 55%, 100% { left: 110%; } }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            align-items: start;
+        }
+        .main-column { display: grid; gap: 36px; min-width: 0; }
+        .story-section, .comic-section, .journey-section, .reflection-section, .resources-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 38px 38px;
+            box-shadow: 0 26px 55px rgba(15,23,42,.09);
+            border: 1px solid rgba(148,163,184,.22);
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #8f1d17;
+            font-size: 34px;
+            line-height: 1.1;
+            font-weight: 950;
+            margin-bottom: 26px;
+            letter-spacing: 0;
+        }
+        .claude-story-section {
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid #dc2626;
+            border-left: 6px solid #facc15;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content::before {
+            content: '!';
+            position: absolute;
+            top: -30px;
+            right: 36px;
+            font-size: 180px;
+            opacity: .045;
+            color: #dc2626;
+            font-weight: 950;
+        }
+        .story-content p {
+            font-size: 17px;
+            color: #374151;
+            margin-bottom: 22px;
+            line-height: 1.9;
+            font-weight: 500;
+        }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #dc2626; font-weight: 800; }
+        .story-highlight {
+            background: linear-gradient(135deg, #fff7ed, #fef3c7);
+            border-radius: 16px;
+            padding: 20px 24px;
+            border-left: 5px solid #fbbf24;
+            margin: 24px 0;
+            font-size: 17px;
+            font-weight: 750;
+            color: #92400e;
+        }
+        .mistake-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+            box-shadow: 0 8px 18px rgba(220,38,38,.18);
+        }
+        .spend-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 28px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        }
+        .spend-table th {
+            background: linear-gradient(90deg,#dc2626,#991b1b);
+            color: white;
+            padding: 14px 18px;
+            font-size: 14px;
+            text-align: left;
+        }
+        .spend-table td {
+            padding: 13px 18px;
+            border-bottom: 2px solid #f3f4f6;
+            color: #4b5563;
+            font-weight: 650;
+        }
+        .spend-table th:not(:first-child), .spend-table td:not(:first-child) { text-align: center; }
+        .spend-table th:last-child, .spend-table td:last-child { text-align: right; color: #dc2626; font-weight: 900; }
+        .spend-table .total-row td {
+            background: linear-gradient(90deg,#fef2f2,#fee2e2);
+            color: #991b1b;
+            font-weight: 950;
+        }
+        .visual-recap-section {
+            border-top: 8px solid #dc2626;
+            border-left: 6px solid #facc15;
+        }
+        .story-flow { display: grid; gap: 18px; }
+        .trap-path {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding-top: 8px;
+        }
+        .trap-path::before {
+            content: '';
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            top: 33px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #dc2626, #f97316, #facc15, #991b1b, #10b981);
+            opacity: .3;
+        }
+        .path-step {
+            position: relative;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #fecaca;
+            padding: 14px 10px;
+            text-align: center;
+            min-height: 132px;
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+        .path-dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+            background: #020617;
+            color: #fde68a;
+            font-weight: 950;
+            z-index: 1;
+        }
+        .path-step strong { color: #1b1030; font-size: 14px; line-height: 1.1; }
+        .path-step p { color: #64748b; font-size: 12px; line-height: 1.25; margin: 0; font-weight: 850; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fff7ed, #fffbeb);
+            border: 2px solid #fecaca;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+            align-content: start;
+        }
+        .visual-board h3 {
+            color: #1b1030;
+            font-size: 25px;
+            line-height: 1.18;
+        }
+        .rule-banner {
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2b174d, #991b1b);
+            color: #ffed4e;
+            padding: 16px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 950;
+            box-shadow: 0 14px 24px rgba(43,23,77,.16);
+        }
+        .number-reveal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .number-card {
+            border-radius: 18px;
+            background: #020617;
+            border: 3px solid #facc15;
+            color: white;
+            text-align: center;
+            padding: 18px 14px;
+            min-height: 112px;
+            display: grid;
+            align-content: center;
+        }
+        .number-card strong {
+            display: block;
+            color: #fde68a;
+            font-size: 30px;
+            line-height: 1;
+            margin-bottom: 7px;
+        }
+        .number-card span { color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.28; font-weight: 850; }
+        .real-money-section {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #3b0609, #7f1d1d 48%, #0f766e);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 {
+            color: #bbf7d0;
+            font-size: 28px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+        .real-lens p {
+            color: rgba(255,255,255,.92);
+            font-size: 18px;
+            font-weight: 850;
+            margin-bottom: 12px;
+        }
+        .lens-visual {
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.12);
+            padding: 22px;
+            display: grid;
+            gap: 14px;
+        }
+        .lens-bar { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; }
+        .lens-bar span { font-weight: 950; color: white; font-size: 13px; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #facc15, #22c55e); }
+        .try-section {
+            background: linear-gradient(135deg, #fff7ed, #fffbeb);
+            border: 2px solid #fecaca;
+            border-top: 8px solid #dc2626;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+        }
+        .try-icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #dc2626, #f97316);
+            color: white;
+            font-size: 42px;
+            box-shadow: 0 16px 30px rgba(220,38,38,.22);
+        }
+        .try-copy h2 {
+            color: #8f1d17;
+            font-size: 30px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            font-weight: 950;
+        }
+        .try-copy p {
+            color: #4b5563;
+            font-size: 18px;
+            font-weight: 850;
+            line-height: 1.45;
+        }
+        .try-pill {
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            padding: 14px 20px;
+            font-weight: 950;
+            white-space: nowrap;
+        }
+        .comic-showcase {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 38px;
+            align-items: center;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 94% 8%, rgba(239,68,68,.18), transparent 18%),
+                radial-gradient(circle at 28% 95%, rgba(124,58,237,.28), transparent 22%),
+                #11172f;
+            color: white;
+            padding: 34px 40px;
+            overflow: hidden;
+            border: 4px solid #ef4444;
+            box-shadow: 0 26px 50px rgba(15,23,42,.16);
+        }
+        .comic-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #ef4444;
+            color: #fca5a5;
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .comic-showcase h3 { color: white; font-size: 36px; line-height: 1.05; margin-bottom: 14px; }
+        .comic-showcase h3 span { color: #ffed4e; display: block; }
+        .comic-showcase p { font-size: 17px; font-weight: 800; color: rgba(255,255,255,.82); max-width: 680px; }
+        .comic-dots { display: flex; align-items: center; gap: 9px; margin: 22px 0 28px; color: rgba(255,255,255,.65); font-weight: 950; }
+        .comic-page-dot {
+            width: 11px;
+            height: 11px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.32);
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .comic-page-dot.active { width: 30px; border-radius: 999px; background: #ef4444; }
+        .comic-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            border-radius: 999px;
+            padding: 17px 30px;
+            color: white;
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            font: inherit;
+            font-size: 18px;
+            font-weight: 950;
+            text-decoration: none;
+            box-shadow: 0 18px 32px rgba(239,68,68,.28);
+        }
+        .comic-frame {
+            height: 260px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 5px solid #ef4444;
+            background: #fff;
+            box-shadow: 0 20px 34px rgba(239,68,68,.18);
+        }
+        .comic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .18s ease; }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .learn-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #facc15;
+            border-bottom: 5px solid #dc2626;
+            min-height: 235px;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+        }
+        .learn-icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            color: white;
+            font-size: 42px;
+            margin-bottom: 18px;
+            box-shadow: 0 14px 28px rgba(239,68,68,.22);
+        }
+        .learn-card strong { display: block; color: #1b1030; font-size: 18px; line-height: 1.15; margin-bottom: 10px; }
+        .learn-card p { color: #64748b; font-size: 14px; font-weight: 750; line-height: 1.45; }
+        .journey-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+        .day-card {
+            background: #fff7ed;
+            border: 2px solid #fecaca;
+            border-radius: 18px;
+            padding: 14px 10px;
+            min-height: 136px;
+            box-shadow: 0 16px 26px rgba(15,23,42,.05);
+        }
+        .day-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #020617;
+            color: #fde68a;
+            font-weight: 950;
+            margin-bottom: 10px;
+        }
+        .day-card small { color: #991b1b; font-weight: 950; text-transform: uppercase; font-size: 10px; }
+        .day-card strong { display: block; font-size: 13px; line-height: 1.08; margin: 5px 0; color: #1b1030; }
+        .day-card p { color: #64748b; font-size: 11px; font-weight: 850; line-height: 1.25; }
+        .reflection-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 3px solid #6ee7b7;
+            border-top: 6px solid #10b981;
+        }
+        .reflection-section .section-title { color: #065f46; }
+        .reflection-grid, .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .reflection-card, .resource-card {
+            border-radius: 18px;
+            background: white;
+            padding: 24px 26px;
+            font-weight: 750;
+            color: #4b5563;
+            box-shadow: 0 8px 20px rgba(16,185,129,.08);
+        }
+        .reflection-card { border-left: 5px solid #10b981; }
+        .reflection-card strong, .resource-card strong {
+            display: block;
+            color: #1b1030;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        .resources-section {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .resources-section .section-title { color: #8f1d17; }
+        .resource-card {
+            border-top: 6px solid #dc2626;
+            border-bottom: 5px solid #10b981;
+            min-height: 255px;
+            text-align: center;
+            display: grid;
+            justify-items: center;
+            align-content: center;
+            box-shadow: 0 18px 36px rgba(15,23,42,.08);
+        }
+        .resource-icon {
+            width: 118px;
+            height: 108px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #fee2e2, #dcfce7);
+            font-size: 52px;
+            margin-bottom: 16px;
+        }
+        .resource-card a {
+            margin-top: 18px;
+            border-radius: 999px;
+            padding: 12px 22px;
+            color: white;
+            background: linear-gradient(135deg, #dc2626, #10b981);
+            font-weight: 950;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .resource-note {
+            display: block;
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .closing-section {
+            grid-column: auto;
+            border-radius: 24px;
+            padding: 44px 40px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, #2b174d, #991b1b, #f97316);
+            box-shadow: 0 26px 55px rgba(15,23,42,.13);
+        }
+        .closing-section small { display: block; color: #ffffff; font-weight: 950; margin-bottom: 12px; font-size: 18px; }
+        .closing-section .tagline { font-size: 30px; line-height: 1.15; color: #ffed4e; font-weight: 950; }
+        footer {
+            background: rgba(15,36,56,0.97);
+            color: rgba(255,255,255,.85);
+            padding: 28px 64px;
+            font-size: 15px;
+            font-weight: 650;
+        }
+        .tracker-wrap {
+            position: sticky;
+            top: 90px;
+            align-self: start;
+        }
+        .tracker-widget {
+            background: linear-gradient(160deg, #1a0505 0%, #450a0a 40%, #7f1d1d 100%);
+            border-radius: 24px;
+            padding: 26px 30px 10px;
+            box-shadow: 0 20px 60px rgba(220,38,38,.34);
+            border: 4px solid #ef4444;
+            color: white;
+        }
+        .tracker-widget h3 {
+            color: #fff;
+            font-size: 21px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+            text-align: center;
+        }
+        .tracker-sub {
+            color: rgba(255,255,255,.7);
+            font-size: 13px;
+            font-weight: 850;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .mistake-list { display: grid; gap: 8px; margin-bottom: 12px; }
+        .mistake-item {
+            display: grid;
+            grid-template-columns: 38px 1fr 28px;
+            gap: 12px;
+            align-items: center;
+            background: rgba(255,255,255,.08);
+            border: 2px solid rgba(239,68,68,.34);
+            border-radius: 16px;
+            padding: 9px 14px;
+            cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+        .mistake-item:hover {
+            transform: translateX(4px);
+            background: rgba(255,255,255,.13);
+            border-color: rgba(239,68,68,.72);
+        }
+        .mistake-item.ticked {
+            background: rgba(16,185,129,.18);
+            border-color: #10b981;
+        }
+        .m-icon { font-size: 25px; display: grid; place-items: center; }
+        .m-num {
+            font-size: 10px;
+            color: rgba(255,255,255,.48);
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .m-label { font-size: 14px; font-weight: 900; color: white; line-height: 1.2; }
+        .m-tick { font-size: 18px; opacity: 0; transition: opacity .2s ease; }
+        .mistake-item.ticked .m-tick { opacity: 1; }
+        .score-box {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+            border-radius: 18px;
+            padding: 9px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(239,68,68,.42), inset 0 1px 0 rgba(255,255,255,.1);
+        }
+        .score-label {
+            color: rgba(255,255,255,.86);
+            font-size: 11px;
+            font-weight: 950;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .score-value { font-size: 38px; color: white; font-weight: 950; line-height: 1; text-shadow: 0 3px 8px rgba(0,0,0,.28); }
+        .score-total { font-size: 22px; color: rgba(255,255,255,.65); font-weight: 800; }
+        .score-msg { color: rgba(255,255,255,.88); font-size: 11px; font-weight: 850; margin-top: 5px; line-height: 1.3; }
+        @media (max-width: 1180px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .tracker-wrap { position: static; }
+            .learn-grid { grid-template-columns: repeat(2, 1fr); }
+            .journey-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-tags { flex-wrap: wrap; }
+            .hero-visual { min-height: 355px; padding: 24px 18px; }
+            .money-alert { inset: 20px; }
+            .alert-top { display: grid; }
+            .alert-top strong { font-size: 22px; }
+            .trap-chip-row { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; }
+            .trap-chip { min-height: 68px; }
+            .trap-poster { inset: 20px; grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
+            .trap-center, .poster-trap, .poster-save, .poster-copy, .poster-small, .poster-buffer, .poster-now, .poster-rule { grid-column: auto; grid-row: auto; }
+            .trap-center { width: 100%; height: 120px; }
+            .trap-center strong { font-size: 54px; }
+            .page-grid { padding: 28px 18px; }
+            .story-content { padding: 28px 22px; }
+            .story-section, .comic-section, .journey-section, .reflection-section { padding: 24px; }
+            .trap-path, .number-reveal, .comic-showcase, .learn-grid, .journey-grid, .reflection-grid, .resources-grid, .real-lens, .try-card { grid-template-columns: 1fr; }
+            .try-card { text-align: center; justify-items: center; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-01-first-money-habits-hybrid.html">←</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-03-budget-basics.html">→</a>
+    </div>
+</nav>
+
+<header class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-copy">
+            <div class="week-badge">⚠️ Week 2 - 5 Money Mistakes</div>
+            <h1>5 Money Mistakes:<br><span>Every Teenager Makes</span></h1>
+            <p class="hero-sub">Vir made all five. You do not have to. Learn the traps before they eat your pocket money quietly.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">💸 Spend it all instantly</span>
+                <span class="hero-tag">👟 Copying friends</span>
+                <span class="hero-tag">☕ Small spends add up</span>
+                <span class="hero-tag">🆘 No emergency buffer</span>
+                <span class="hero-tag">📱 Wanting it all NOW</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Animated 5 money mistakes alert">
+            <div class="money-alert">
+                <div class="alert-top">
+                    <span>Vir's money alert - fix one trap this week</span>
+                    <strong>Rs.1,000 <b>→</b> Rs.0</strong>
+                </div>
+                <div class="leak-meter">
+                    <div class="meter-label"><span>Money leak speed</span><span>Day 10: empty</span></div>
+                    <div class="meter-track"><div class="meter-fill"></div></div>
+                </div>
+                <div class="trap-chip-row">
+                    <div class="trap-chip"><b>1</b><span>Spend first</span></div>
+                    <div class="trap-chip"><b>2</b><span>Copy friends</span></div>
+                    <div class="trap-chip"><b>3</b><span>Tiny leaks</span></div>
+                    <div class="trap-chip"><b>4</b><span>No buffer</span></div>
+                    <div class="trap-chip"><b>5</b><span>Buy now</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page-grid">
+    <div class="main-column">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title">📚 The Full Story</h2>
+            <div class="story-content">
+                <p><strong>15-year-old Vir is the coolest guy in class.</strong> Blue jacket, styled hair, always the first to try new things. When his parents give him Rs.1,000 pocket money at the start of the month, he feels like a king. By Day 10? It is all gone. Every. Single. Month.</p>
+                <p>His friend Arjun watches this happen month after month. One Sunday, he finally sits Vir down. "Bhai, you keep saying you are broke. But you get the same pocket money as me. Where does it go?" Vir shrugs. "I do not know. It just disappears."</p>
+                <p>Gulloo, their flying pig friend, floats in with a knowing smile. <strong>"Vir, you are not unlucky. You are making 5 mistakes. Every teenager makes them. Most adults still do. Want to know what they are?"</strong></p>
+                <div class="story-highlight">💡 "These 5 mistakes will cost you lakhs over your lifetime. But fix them now, at 15, and you will be ahead of 95% of adults."</div>
+
+                <div class="mistake-badge">🚫 Mistake 1 - Spend it all instantly</div>
+                <p>The moment Vir gets Rs.1,000, it burns a hole in his pocket. Game Zone with friends - Rs.200. Pizza - Rs.180. New phone case - Rs.150. By evening, half is gone and he has not thought about saving even once. Gulloo explains: <strong>"Most teenagers spend first and save whatever is left. But whatever is left is always zero. The rule? Save before you spend. Even Rs.50 first."</strong></p>
+
+                <div class="mistake-badge">🚫 Mistake 2 - Copying friends</div>
+                <p>Vir spots his friend wearing new Nike sneakers - Rs.4,999. "Everyone has them," he thinks. He begs his parents, spends everything, and buys them. Next day at school? Riya still has her Rs.500 in her pocket. Arjun says it plainly: <strong>"His parents earn Rs.50,000/month. Yours earn Rs.25,000. His budget is not your budget. Copy goals, not spending."</strong></p>
+
+                <div class="mistake-badge">🚫 Mistake 3 - Small spends add up</div>
+                <p>Vir never worries about small amounts. Chips - Rs.20. Cold drink - Rs.40. Recharge - Rs.49. In-game coins - Rs.99. "These are tiny amounts!" he laughs. Until Dadaji shows him the monthly total: <strong>Rs.3,000 gone on tiny things.</strong> Rs.100/day = Rs.3,000/month = Rs.36,000/year. That is a new laptop every year, wasted on snacks and games.</p>
+
+                <table class="spend-table">
+                    <thead>
+                        <tr><th>Small Spend</th><th>Per Day</th><th>Per Month</th><th>Per Year</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Chips + snacks</td><td>Rs.20</td><td>Rs.600</td><td>Rs.7,200</td></tr>
+                        <tr><td>Cold drinks</td><td>Rs.40</td><td>Rs.1,200</td><td>Rs.14,400</td></tr>
+                        <tr><td>Recharge + apps</td><td>Rs.49</td><td>Rs.1,470</td><td>Rs.17,640</td></tr>
+                        <tr class="total-row"><td>Total leak</td><td>Rs.109</td><td>Rs.3,270</td><td>Rs.39,240</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="mistake-badge">🚫 Mistake 4 - Always borrowing</div>
+                <p>One Tuesday, Vir's phone screen cracks. Repair: Rs.800. He has zero savings. He calls everyone - Arjun, Riya, even little Meera. "Sorry, cannot help." Stuck for a week with a broken phone. Later, Maa shows him her emergency jar - Rs.1,000, untouched. <strong>"Always keep a safety net, beta. Emergencies do not send invitations."</strong> Start with just Rs.50/week. Even Rs.500 saved changes everything.</p>
+
+                <div class="mistake-badge">🚫 Mistake 5 - Wanting it all NOW</div>
+                <p>New headphones drop - Rs.1,999. Vir immediately taps "Buy Now." Smartwatch - Rs.3,500. New shoes - Rs.2,200. Every want feels urgent. Every delay feels like suffering. Gulloo taps him: <strong>"The things you buy on impulse today are the savings you will cry about tomorrow. Wait 48 hours before buying anything above Rs.500. If you still want it, then buy it."</strong></p>
+
+                <p>By the end of that Sunday, Vir sits quietly. He recognises every single mistake. Making all 5, every month, without realising. <strong>"The good news," Gulloo says, "is that knowing is half the battle. Fix even one this week and you are already ahead of most adults. Fix all 5? You will be unstoppable."</strong></p>
+                <p>Vir starts that evening. Rs.50 into a savings envelope. One want skipped. One small win. The coolest thing about money? It rewards those who respect it, at any age.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title">🧭 Story Visual Recap</h2>
+            <div class="story-flow">
+                <div class="trap-path">
+                    <div class="path-step"><div class="path-dot">1</div><strong>Money arrives</strong><p>Vir feels rich and spends fast.</p></div>
+                    <div class="path-step"><div class="path-dot">2</div><strong>Friends pull</strong><p>Shoes and status look urgent.</p></div>
+                    <div class="path-step"><div class="path-dot">3</div><strong>Tiny leaks</strong><p>Rs.20 and Rs.40 become huge.</p></div>
+                    <div class="path-step"><div class="path-dot">4</div><strong>No buffer</strong><p>One cracked screen becomes stress.</p></div>
+                    <div class="path-step"><div class="path-dot">5</div><strong>Fix begins</strong><p>Rs.50 saved first starts control.</p></div>
+                </div>
+                <div class="visual-board">
+                    <h3>The anti-mistake rule</h3>
+                    <div class="rule-banner">Pause. Save first. Wait 48 hours.</div>
+                    <div class="number-reveal">
+                        <div class="number-card"><strong>Rs.0</strong><span>left when saving happens last</span></div>
+                        <div class="number-card"><strong>Rs.3,270</strong><span>Rs.109/day leak for 30 days</span></div>
+                        <div class="number-card"><strong>Rs.500</strong><span>first emergency buffer target</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>Small mistakes compound too</h3>
+                    <p>In India, digital payments make tiny spends easy to ignore. A snack, a recharge, and an app purchase can feel harmless alone.</p>
+                    <p>Vir's fix is simple: make the invisible leak visible, then protect one small amount before the month starts.</p>
+                </div>
+                <div class="lens-visual" aria-label="Small money mistake comparison">
+                    <div class="lens-bar"><span>Impulse</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div></div>
+                    <div class="lens-bar"><span>Tracking</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div></div>
+                    <div class="lens-bar"><span>Buffer</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today</h2>
+                    <p>Tap the mistakes you make in the tracker. Pick one. Fix only that one this week.</p>
+                </div>
+                <div class="try-pill">1 mistake. 1 fix.</div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <h2 class="section-title">🎨 This Week's Comic</h2>
+            <div class="comic-showcase">
+                <div class="comic-frame">
+                    <img id="comic-cover-img" src="../Comics/Comic 2 Five Money Mistakes/COMIC02_p0.png.png" alt="5 Money Mistakes comic page preview">
+                </div>
+                <div>
+                    <div class="comic-label">📖 Week 2 Comic</div>
+                    <h3>5 Money Mistakes <span>Vir's Hard Lessons!</span></h3>
+                    <p>Same story. Same warning. Vir makes the traps visible in 8 comic pages so teens can spot them before they fall in.</p>
+                    <div class="comic-dots" aria-label="Comic pages indicator">
+                        <button class="comic-page-dot active" onclick="showComicPage(0)" aria-label="Show comic page 1"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(1)" aria-label="Show comic page 2"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(2)" aria-label="Show comic page 3"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(3)" aria-label="Show comic page 4"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(4)" aria-label="Show comic page 5"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(5)" aria-label="Show comic page 6"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(6)" aria-label="Show comic page 7"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(7)" aria-label="Show comic page 8"></button>
+                        <span id="comic-page-label">Page 1 of 8</span>
+                    </div>
+                    <a class="comic-cta" href="../Comics/Comic 2 Five Money Mistakes/COMIC02_FiveMoneyMistakes.pdf" target="_blank">📖 Read Full Comic →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title" style="color:#dc2626;">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">🚫</div><strong>Spot the Traps</strong><p>Identify all 5 money mistakes before they become your monthly pattern.</p></div>
+                <div class="learn-card"><div class="learn-icon">💰</div><strong>Save First Rule</strong><p>Why saving before spending, even Rs.50, changes everything.</p></div>
+                <div class="learn-card"><div class="learn-icon">🛡️</div><strong>Build a Buffer</strong><p>Start an emergency fund so life's surprises do not leave you stuck.</p></div>
+                <div class="learn-card"><div class="learn-icon">⏳</div><strong>Patience Power</strong><p>Use the 48-hour rule before big wants take control.</p></div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h2 class="section-title">🗓️ 7-Day Money Challenge</h2>
+            <div class="journey-grid">
+                <div class="day-card"><div class="day-num">1</div><small>Map</small><strong>The 5 Mistake Map</strong><p>See the whole minefield before stepping in.</p></div>
+                <div class="day-card"><div class="day-num">2</div><small>Save</small><strong>No Savings Habit</strong><p>Save Rs.50 before spending starts.</p></div>
+                <div class="day-card"><div class="day-num">3</div><small>Compare</small><strong>Copying Friends</strong><p>Copy goals, not another person's budget.</p></div>
+                <div class="day-card"><div class="day-num">4</div><small>Track</small><strong>Small Spends Add Up</strong><p>Track every small spend for one day.</p></div>
+                <div class="day-card"><div class="day-num">5</div><small>Buffer</small><strong>No Emergency Buffer</strong><p>Start the first Rs.500 safety net.</p></div>
+                <div class="day-card"><div class="day-num">6</div><small>Pause</small><strong>Wanting It Now</strong><p>Use the 48-hour rule for one want.</p></div>
+                <div class="day-card"><div class="day-num">7</div><small>Review</small><strong>Fix-It Review</strong><p>Choose one mistake to fix next week.</p></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title">💭 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card"><strong>Which trap is yours?</strong>Name the one mistake you make most often.</div>
+                <div class="reflection-card"><strong>What did it cost?</strong>Add up one week of snacks, apps, or impulse buys.</div>
+                <div class="reflection-card"><strong>What can change?</strong>Pick one save-first amount or one 48-hour pause.</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title">🧰 Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">🚫</div><strong>Mistake Checker</strong><p>Rate yourself on all 5 mistakes and find the one to fix first.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">🛡️</div><strong>Emergency Fund Starter</strong><p>Rs.50/week plan. In 10 weeks, you have your first Rs.500 safety net.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">📊</div><strong>Small Spends Tracker</strong><p>Track every tiny spend for 7 days and see the monthly total.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="tracker-wrap">
+        <div class="tracker-widget">
+            <h3>🚫 Mistake Tracker</h3>
+            <p class="tracker-sub">Tap each mistake you make</p>
+            <div class="mistake-list">
+                <div class="mistake-item" id="m1" onclick="toggleMistake(1)"><span class="m-icon">💸</span><div><div class="m-num">Mistake 1</div><div class="m-label">Spend before saving</div></div><span class="m-tick">✅</span></div>
+                <div class="mistake-item" id="m2" onclick="toggleMistake(2)"><span class="m-icon">👟</span><div><div class="m-num">Mistake 2</div><div class="m-label">Copy friends' spending</div></div><span class="m-tick">✅</span></div>
+                <div class="mistake-item" id="m3" onclick="toggleMistake(3)"><span class="m-icon">☕</span><div><div class="m-num">Mistake 3</div><div class="m-label">Ignore small spends</div></div><span class="m-tick">✅</span></div>
+                <div class="mistake-item" id="m4" onclick="toggleMistake(4)"><span class="m-icon">🆘</span><div><div class="m-num">Mistake 4</div><div class="m-label">No emergency buffer</div></div><span class="m-tick">✅</span></div>
+                <div class="mistake-item" id="m5" onclick="toggleMistake(5)"><span class="m-icon">📱</span><div><div class="m-num">Mistake 5</div><div class="m-label">Want everything NOW</div></div><span class="m-tick">✅</span></div>
+            </div>
+            <div class="score-box">
+                <div class="score-label">⚠️ Mistakes I Make</div>
+                <div><span class="score-value" id="mistake-score">0</span><span class="score-total"> / 5</span></div>
+                <div class="score-msg" id="mistake-msg">Tap the mistakes you make above</div>
+            </div>
+        </div>
+    </aside>
+
+    <section class="closing-section">
+        <small>🚫 Week 2 Complete!</small>
+        <div class="tagline">Awareness is the first step. You spotted the traps. Now fix one.</div>
+    </section>
+</main>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+    const comicPages = [
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p0.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p1.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p2.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p3.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p4.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p5.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p6.png.png',
+        '../Comics/Comic 2 Five Money Mistakes/COMIC02_p7.png.png'
+    ];
+
+    function showComicPage(index) {
+        const img = document.getElementById('comic-cover-img');
+        const dots = document.querySelectorAll('.comic-page-dot');
+        const label = document.getElementById('comic-page-label');
+        if (!img || !dots.length || !comicPages[index]) return;
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = comicPages[index];
+            img.style.opacity = '1';
+        }, 160);
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        if (label) label.textContent = `Page ${index + 1} of ${comicPages.length}`;
+    }
+
+    const messages = [
+        'Clean start. Tap honestly.',
+        '1 found. Fix it this week.',
+        '2 to fix. Awareness is working.',
+        '3 traps spotted. Pick one first.',
+        'Almost Vir. Time to change.',
+        'You found all 5. Now choose one fix.'
+    ];
+
+    function toggleMistake(n) {
+        const item = document.getElementById(`m${n}`);
+        if (!item) return;
+        item.classList.toggle('ticked');
+        const count = document.querySelectorAll('.mistake-item.ticked').length;
+        document.getElementById('mistake-score').textContent = count;
+        document.getElementById('mistake-msg').textContent = messages[count];
+    }
+</script>
+</body>
+</html>

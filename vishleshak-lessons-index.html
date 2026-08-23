@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Money School | Lessons Index</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0f2438;
+            --panel: #1a3a52;
+            --panel2: #234d6e;
+            --gold: #FFD700;
+            --gold2: #e6c200;
+            --ink: #ffffff;
+            --muted: #94b8cc;
+            --orange: #f97316;
+            --green: #10b981;
+            --red: #ef4444;
+        }
+        body {
+            font-family: 'Poppins', Inter, system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15,36,56,0.97);
+            backdrop-filter: blur(10px);
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+        .nav-logo { font-size: 22px; font-weight: 800; color: var(--gold); letter-spacing: -0.5px; text-decoration: none; }
+        .nav-logo span { color: white; font-weight: 300; }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: var(--gold) !important;
+            color: #0f2438 !important;
+            padding: 8px 22px;
+            border-radius: 25px;
+            font-weight: 700 !important;
+        }
+        .nav-cta:hover { background: white !important; }
+        .hero {
+            padding: 60px 60px 50px;
+            color: white;
+            background: linear-gradient(135deg, #0f2438 0%, #1a3a52 50%, #1e4d6b 100%);
+            border-bottom: 3px solid rgba(255,215,0,.2);
+        }
+        .hero-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; }
+        .kicker {
+            display: inline-flex;
+            background: rgba(255,215,0,.15);
+            border: 1px solid rgba(255,215,0,.4);
+            color: var(--gold);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 20px;
+        }
+        .hero h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; font-weight: 800; margin-bottom: 16px; }
+        .hero h2 span { color: var(--gold); }
+        .hero-copy { font-size: 16px; color: rgba(255,255,255,.7); max-width: 600px; line-height: 1.7; }
+        .hero-board {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,215,0,.25);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+        }
+        .hero-board strong { display: block; font-size: 64px; line-height: 1; color: var(--gold); font-weight: 800; }
+        .hero-board span { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.8); margin-top: 8px; font-size: 13px; }
+        .hero-board p { color: rgba(255,255,255,.5); margin-top: 12px; font-size: 13px; line-height: 1.5; }
+        main { max-width: 1400px; margin: 0 auto; padding: 36px 60px 70px; }
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(80px, 1fr));
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+        .tab {
+            border: 1px solid rgba(255,215,0,.2);
+            background: rgba(255,255,255,.05);
+            color: rgba(255,255,255,.7);
+            border-radius: 12px;
+            padding: 12px 8px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .tab:hover { background: rgba(255,215,0,.1); border-color: rgba(255,215,0,.4); color: white; }
+        .tab span { display: block; color: rgba(255,255,255,.4); font-size: 10px; font-weight: 600; margin-top: 3px; }
+        .tab.active {
+            background: var(--gold);
+            color: #0f2438;
+            border-color: transparent;
+            font-weight: 800;
+        }
+        .tab.active span { color: rgba(15,36,56,.7); }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: end;
+            margin: 24px 0 18px;
+        }
+        .section-head h3 { font-size: 28px; font-weight: 800; line-height: 1.2; color: white; }
+        .section-head p { color: var(--muted); font-size: 13px; max-width: 500px; }
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .lesson-card {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            border-top: 4px solid var(--accent, var(--gold));
+            border-radius: 16px;
+            min-height: 210px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: .2s;
+        }
+        .lesson-card:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+        .lesson-card::after {
+            content: '';
+            position: absolute;
+            right: -30px; top: -30px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,.08), transparent);
+            pointer-events: none;
+        }
+        .week-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; position: relative; z-index: 1; }
+        .week-no {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: grid; place-items: center;
+            background: var(--gold);
+            color: #0f2438;
+            font-weight: 800; font-size: 15px;
+        }
+        .status {
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            font-weight: 700;
+            color: #065f46;
+            background: rgba(16,185,129,.15);
+            border: 1px solid rgba(16,185,129,.3);
+            color: #34d399;
+        }
+        .status.soon { color: #fbbf24; background: rgba(255,215,0,.1); border-color: rgba(255,215,0,.3); }
+        .status.blank { color: #f87171; background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.3); }
+        .lesson-card h4 { font-size: 15px; line-height: 1.3; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 1; color: white; }
+        .meta { color: var(--muted); font-size: 12px; position: relative; z-index: 1; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; margin-bottom: 18px; position: relative; z-index: 1; }
+        .tag {
+            border-radius: 999px;
+            border: 1px solid rgba(255,215,0,.2);
+            padding: 3px 9px;
+            color: rgba(255,255,255,.5);
+            background: rgba(255,215,0,.06);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .lesson-link {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            width: fit-content;
+            min-width: 140px;
+            align-self: center;
+            padding: 0 24px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: #0f2438;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+            transition: .2s;
+        }
+        .lesson-link:hover { background: white; }
+        .lesson-card.disabled .lesson-link {
+            background: rgba(255,255,255,.08);
+            color: rgba(255,255,255,.3);
+            pointer-events: none;
+        }
+        .hidden { display: none; }
+        footer {
+            background: rgba(10,20,36,.95);
+            color: rgba(255,255,255,.35);
+            padding: 20px 60px;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,215,0,.1);
+            text-align: center;
+        }
+        @media (max-width: 1200px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .tabs { grid-template-columns: repeat(5, 1fr); }
+            .lesson-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 820px) {
+            nav { padding: 15px 20px; }
+            .hero { padding: 44px 22px; }
+            main { padding: 28px 18px 52px; }
+            .tabs { grid-template-columns: repeat(2, 1fr); }
+            .lesson-grid { grid-template-columns: 1fr; }
+            .section-head { display: block; }
+            .section-head p { margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a class="nav-logo" href="academy_v2.html">
+        <div>Vishleshak <span>Academy</span></div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="academy_v2.html">Home</a></li>
+        <li><a href="vishleshak-lessons-index.html">Modules</a></li>
+        <li><a href="#">Comics</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="lesson-01-first-money-habits-hybrid.html" class="nav-cta">Start Learning →</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="kicker">44-week teen money journey</div>
+            <h2>The Money School:<br><span>All Lessons</span></h2>
+            <p class="hero-copy">Use the tabs to browse the full course. Finished lessons open directly. Parked and future lessons stay visible so the complete map is never lost.</p>
+        </div>
+        <div class="hero-board">
+            <strong>44</strong>
+            <span>weeks mapped</span>
+            <p>Ready lessons are linked wherever pages are complete. Week 5 is intentionally blank for later build.</p>
+        </div>
+    </div>
+</section>
+
+<main>
+    <div class="tabs" role="tablist" aria-label="Money School modules">
+        <button class="tab active" data-module="L1">L1<span>1-6</span></button>
+        <button class="tab" data-module="L2">L2<span>7-10</span></button>
+        <button class="tab" data-module="L3">L3<span>11-15</span></button>
+        <button class="tab" data-module="L4">L4<span>16-21</span></button>
+        <button class="tab" data-module="L5">L5<span>22-23</span></button>
+        <button class="tab" data-module="L6">L6<span>24-29</span></button>
+        <button class="tab" data-module="L7">L7<span>30-35</span></button>
+        <button class="tab" data-module="L8">L8<span>36-37</span></button>
+        <button class="tab" data-module="L9">L9<span>38-42</span></button>
+        <button class="tab" data-module="L10">L10<span>43-44</span></button>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <h3 id="moduleTitle">L1 - Money Awareness & Habits</h3>
+            <p id="moduleCopy">Start with habits, mistakes, budgets, weekly resets, the parked Month 5 slot, and goals.</p>
+        </div>
+        <p>Green means the lesson page is ready. Yellow means visible in the course map but coming soon.</p>
+    </div>
+
+    <section class="lesson-grid" id="lessonGrid" aria-live="polite"></section>
+</main>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+const lessons = [
+  {w:1,m:'L1',t:'First Money Habits',v:'Warm/Everyday',met:'Two Doors',lead:'Papa',href:'lesson-01-first-money-habits-hybrid.html',status:'ready'},
+  {w:2,m:'L1',t:'5 Money Mistakes',v:'Cautionary',met:'The Minefield',lead:'Vir',href:'lesson-02-5-money-mistakes-hybrid.html',status:'ready'},
+  {w:3,m:'L1',t:'Budget Basics 50-30-20',v:'Warm/Everyday',met:'Three Buckets',lead:'Maa',href:'lesson-03-budget-basics-hybrid.html',status:'ready'},
+  {w:4,m:'L1',t:'Weekly Money Reset',v:'Warm/Everyday',met:'Sunday Pit-Stop',lead:'Arjun',href:'lesson-04-weekly-money-reset-hybrid.html',status:'ready'},
+  {w:5,m:'L1',t:'Monthly Money Reset',v:'Parked for later',met:'Month-End Control Room',lead:'Maa + Arjun',href:'',status:'blank'},
+  {w:6,m:'L1',t:'Financial Goals',v:'Aspirational',met:'Treasure Map',lead:'All teens',href:'lesson-06-financial-goals-hybrid.html',status:'ready'},
+  {w:7,m:'L2',t:'Bank Account Basics',v:'Banking Basics',met:'The Bank Building',lead:'Arjun + Banker',href:'lesson-07-bank-account-basics-hybrid.html',status:'ready'},
+  {w:8,m:'L2',t:'UPI Safety',v:'Scam Safety',met:'Scam City',lead:'Vir + Lord Phishing',href:'lesson-08-upi-safety-hybrid.html',status:'ready'},
+  {w:9,m:'L2',t:'Debit, Credit & Subscriptions',v:'Cautionary',met:'Card Kingdom',lead:'Riya + Didi',href:'lesson-09-debit-credit-subscriptions-hybrid.html',status:'ready'},
+  {w:10,m:'L2',t:'Subscription Audit',v:'Cautionary',met:'Subscription Vampires',lead:'Vir + Subscription Vampire',href:'lesson-10-subscription-audit-hybrid.html',status:'ready'},
+  {w:11,m:'L3',t:'First Salary System',v:'Aspirational',met:'The Salary Machine',lead:'Didi + Papa',href:'lesson-10-first-salary-system-hybrid.html',status:'ready'},
+  {w:12,m:'L3',t:'Flexible Money Rules',v:'Warm/Everyday',met:'The Bending Bridge',lead:'Riya + Maa',href:'lesson-12-flexible-money-rules-hybrid.html',status:'ready'},
+  {w:13,m:'L3',t:'Emergency Fund',v:'Calm/Reassuring',met:'The Safety Fort',lead:'Vir + Maa',href:'lesson-13-emergency-fund-hybrid.html',status:'ready'},
+  {w:14,m:'L3',t:'Lifestyle Inflation',v:'Cautionary',met:'The Inflating Balloon',lead:'Vir + Didi',href:'lesson-14-lifestyle-inflation-hybrid.html',status:'ready'},
+  {w:15,m:'L3',t:'Inflation: Silent Thief',v:'Dark/Tense',met:'The Silent Thief',lead:'Arjun + Mr. Inflation',href:'lesson-15-inflation-silent-thief-hybrid.html',status:'ready'},
+  {w:16,m:'L4',t:'Good Debt vs Bad Debt',v:'Curious/Learning',met:'Two Roads',lead:'Vir + Arjun',href:'',status:'soon'},
+  {w:17,m:'L4',t:'EMI Decisions',v:'Cautionary',met:'The EMI Chain',lead:'Vir + Papa',href:'',status:'soon'},
+  {w:18,m:'L4',t:'Credit Card Bills',v:'Dark/Tense',met:'Minimum-Due Quicksand',lead:'Vir + Min-Due Devil',href:'',status:'soon'},
+  {w:19,m:'L4',t:'Buy Now Pay Later',v:'Dark/Tense',met:'The BNPL Hook',lead:'Vir + BNPL Genie',href:'',status:'soon'},
+  {w:20,m:'L4',t:'Loan App Caution',v:'Dark/Tense',met:'Loan App Monsters',lead:'Vir + Loan Shark',href:'',status:'soon'},
+  {w:21,m:'L4',t:'Credit Score',v:'Curious/Learning',met:'The Reputation Meter',lead:'Arjun + Banker',href:'',status:'soon'},
+  {w:22,m:'L5',t:'Trading Scam Awareness',v:'Dark/Tense',met:'The Rigged Casino',lead:'Vir + Fake Guru',href:'',status:'soon'},
+  {w:23,m:'L5',t:'Scam Checklist',v:'Dark/Tense',met:'Scam Shield Academy',lead:'All teens',href:'',status:'soon'},
+  {w:24,m:'L6',t:'Investing Readiness',v:'Curious/Learning',met:'The Starting Gate',lead:'Arjun + Financial Planner',href:'',status:'soon'},
+  {w:25,m:'L6',t:'Saving vs Investing',v:'Curious/Learning',met:'Two Rivers',lead:'Riya + Dadaji',href:'',status:'soon'},
+  {w:26,m:'L6',t:'Compound Interest',v:'Adventurous',met:'Snowball Mountain',lead:'Meera + Dadaji',href:'',status:'soon'},
+  {w:27,m:'L6',t:'Cost of Waiting: 15 vs 25',v:'Curious/Learning',met:'The Time Race',lead:'Arjun + Dadaji',href:'',status:'soon'},
+  {w:28,m:'L6',t:'Understanding Risk',v:'Calm/Reassuring',met:'Risk Roller-Coaster',lead:'Vir + Financial Planner',href:'',status:'soon'},
+  {w:29,m:'L6',t:'Start Investing with Rs.500',v:'Aspirational',met:'The Rs.500 Seed',lead:'Riya + Arjun',href:'',status:'soon'},
+  {w:30,m:'L7',t:'SIP: Most Powerful Trick',v:'Adventurous',met:'The Drip Machine',lead:'Riya + Fund Manager',href:'',status:'soon'},
+  {w:31,m:'L7',t:'Mutual Funds',v:'Curious/Learning',met:'Pizza Fund',lead:'All teens',href:'',status:'soon'},
+  {w:32,m:'L7',t:'Index Funds vs Stocks',v:'Adventurous',met:'The Racetrack',lead:'Arjun + Stock Broker',href:'',status:'soon'},
+  {w:33,m:'L7',t:'Stock Market Basics',v:'Adventurous',met:'Bull vs Bear Arena',lead:'Vir + Stock Broker',href:'',status:'soon'},
+  {w:34,m:'L7',t:'Gold: Smart or Trap?',v:'Curious/Learning',met:'The Gold Temple',lead:'Dadaji + Dadi',href:'',status:'soon'},
+  {w:35,m:'L7',t:'Real Estate vs Stocks',v:'Curious/Learning',met:'The Great Showdown',lead:'Papa + Property Dealer',href:'',status:'soon'},
+  {w:36,m:'L8',t:'Insurance',v:'Calm/Reassuring',met:'Shield Guardians',lead:'Papa + Insurance Agent',href:'',status:'soon'},
+  {w:37,m:'L8',t:'Tax Saving',v:'Calm/Reassuring',met:'The Tax Maze',lead:'Didi + CA Uncle',href:'',status:'soon'},
+  {w:38,m:'L9',t:'Side Income',v:'Adventurous',met:'The Hustle Workshop',lead:'Didi + Arjun',href:'',status:'soon'},
+  {w:39,m:'L9',t:'Passive Income',v:'Adventurous',met:'Money Machine While You Sleep',lead:'Riya + Dadaji',href:'',status:'soon'},
+  {w:40,m:'L9',t:'Retirement Planning',v:'Aspirational',met:'Retirement Island',lead:'Arjun + Dadaji',href:'',status:'soon'},
+  {w:41,m:'L9',t:'FIRE: Financial Independence',v:'Adventurous',met:'Freedom Island',lead:'TBD',href:'',status:'soon'},
+  {w:42,m:'L9',t:'Teach Your Kids About Money',v:'Warm/Everyday',met:'Piggy Bank Academy',lead:'TBD',href:'',status:'soon'},
+  {w:43,m:'L10',t:'Season Recap & Guides',v:'Celebratory',met:'The Journey Map',lead:'All cast',href:'',status:'soon'},
+  {w:44,m:'L10',t:'6-Month Transformation',v:'Celebratory',met:'Graduation Stage',lead:'All cast',href:'',status:'soon'}
+];
+
+const modules = {
+  L1: ['L1 - Money Awareness & Habits', 'Start with habits, mistakes, budgets, weekly resets, the parked Month 5 slot, and goals.'],
+  L2: ['L2 - Banking & Digital Money', 'Bank accounts, UPI safety, cards, subscriptions, and digital money choices.'],
+  L3: ['L3 - Earning & Managing Income', 'Salary, flexible rules, emergency funds, lifestyle inflation, and inflation awareness.'],
+  L4: ['L4 - Debt & Credit', 'Debt decisions, EMI traps, credit bills, BNPL, loan apps, and credit score basics.'],
+  L5: ['L5 - Scams & Safety', 'Trading scams and scam checklist habits for safer teen decisions.'],
+  L6: ['L6 - Investing Foundations', 'Readiness, saving vs investing, compounding, waiting cost, risk, and the first Rs.500 seed.'],
+  L7: ['L7 - Investment Products', 'SIP, mutual funds, index funds, stocks, gold, and real estate comparisons.'],
+  L8: ['L8 - Protection & Tax', 'Insurance and tax-saving basics.'],
+  L9: ['L9 - Wealth Building Advanced', 'Side income, passive income, retirement, FIRE, and teaching money.'],
+  L10: ['L10 - Review', 'Season recap, guides, and the 6-month transformation finish.']
+};
+
+const accents = {
+  'Warm/Everyday': '#f59e0b',
+  'Cautionary': '#dc2626',
+  'Aspirational': '#7c3aed',
+  'Curious/Learning': '#0ea5e9',
+  'Dark/Tense': '#7f1d1d',
+  'Calm/Reassuring': '#10b981',
+  'Adventurous': '#f97316',
+  'Celebratory': '#ec4899',
+  'Parked for later': '#94a3b8'
+};
+
+function statusLabel(status) {
+  if (status === 'ready') return 'Ready';
+  if (status === 'blank') return 'Blank';
+  return 'Coming Soon';
+}
+
+function render(moduleId) {
+  const grid = document.getElementById('lessonGrid');
+  const [title, copy] = modules[moduleId];
+  document.getElementById('moduleTitle').textContent = title;
+  document.getElementById('moduleCopy').textContent = copy;
+  grid.innerHTML = lessons.filter(l => l.m === moduleId).map(l => {
+    const disabled = l.status !== 'ready';
+    const style = `--accent:${accents[l.v] || '#f97316'}`;
+    const linkText = l.status === 'ready' ? 'Open Lesson' : (l.status === 'blank' ? 'Blank For Later' : 'Coming Soon');
+    const href = l.href || '#';
+    return `
+      <article class="lesson-card ${disabled ? 'disabled' : ''}" style="${style}">
+        <div class="week-row">
+          <div class="week-no">${l.w}</div>
+          <div class="status ${l.status === 'soon' ? 'soon' : l.status === 'blank' ? 'blank' : ''}">${statusLabel(l.status)}</div>
+        </div>
+        <h4>${l.t}</h4>
+        <div class="meta">${l.v} | ${l.met}</div>
+        <div class="tags"><span class="tag">${l.lead}</span><span class="tag">Week ${l.w}</span></div>
+        <a class="lesson-link" href="${href}">${linkText}</a>
+      </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    render(tab.dataset.module);
+  });
+});
+render('L1');
+</script>
+</body>
+</html>

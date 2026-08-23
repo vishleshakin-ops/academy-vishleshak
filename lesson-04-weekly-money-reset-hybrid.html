@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4: Weekly Money Reset | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --deep:#1b1030; --amber:#d97706; --orange:#f97316; --gold:#facc15; --green:#10b981; --purple:#7c3aed; --ink:#201333; --muted:#64748b; --bg:#f1f5f9; }
+        body { font-family:Poppins,Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+        nav { background: rgba(15,36,56,0.97); color:white; padding:18px 64px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; backdrop-filter:blur(10px); z-index:20; box-shadow:0 10px 28px rgba(31,41,55,.18); }
+        .nav-logo { font-size:28px; font-weight:950; line-height:1.1; }
+        .nav-sub { color:rgba(255,255,255,.72); font-size:14px; font-weight:800; margin-top:4px; }
+        .nav-right { display:flex; gap:12px; align-items:center; }
+        .nav-right a { color:white; text-decoration:none; font-weight:900; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:10px 16px; border-radius:999px; }
+        .arrow-link { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; padding:0!important; font-size:20px; }
+        .hero-banner { padding:58px 70px 66px; border-bottom:8px solid #1b1030; background:radial-gradient(circle at 24% 10%,rgba(250,204,21,.25),transparent 24%),radial-gradient(circle at 84% 22%,rgba(249,115,22,.25),transparent 24%),linear-gradient(135deg,#451a03 0%,#92400e 46%,#d97706 74%,#f59e0b 100%); color:white; overflow:hidden; position:relative; }
+        .hero-banner::after { content:''; position:absolute; right:-60px; bottom:-120px; width:540px; height:270px; border-radius:50%; background:rgba(255,255,255,.13); }
+        .hero-content { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) 470px; gap:70px; align-items:center; max-width:1500px; margin:0 auto; }
+        .week-badge { display:inline-flex; gap:8px; padding:9px 15px; border-radius:999px; background:rgba(27,16,48,.58); color:#ffed4e; font-size:14px; font-weight:950; text-transform:uppercase; letter-spacing:.5px; margin-bottom:28px; }
+        .hero-banner h1 { font-size:58px; line-height:.98; font-weight:950; max-width:900px; margin-bottom:22px; }
+        .hero-banner h1 span { color:#facc15; }
+        .hero-sub { font-size:18px; line-height:1.55; color:rgba(255,255,255,.95); max-width:850px; margin-bottom:30px; }
+        .hero-tags { display:flex; gap:8px; flex-wrap:nowrap; max-width:1040px; }
+        .hero-tag { white-space:nowrap; background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.3); border-radius:999px; padding:7px 11px; color:white; font-weight:950; font-size:11px; }
+        .hero-visual { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26); border-radius:30px; min-height:315px; position:relative; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.2); display:grid; place-items:center; }
+        .pit-hero { position:absolute; inset:20px 34px; border-radius:32px; background:radial-gradient(circle at 86% 12%,rgba(250,204,21,.22),transparent 24%),linear-gradient(160deg,#180f08,#451a03 50%,#78350f); border:5px solid rgba(255,255,255,.84); color:white; padding:22px 24px 20px; display:grid; grid-template-rows:auto 1fr auto; gap:14px; overflow:hidden; animation:floaty 4.2s ease-in-out infinite; }
+        .pit-top { display:flex; justify-content:space-between; align-items:center; gap:16px; position:relative; z-index:2; }
+        .pit-top span { color:#fde68a; font-size:11px; font-weight:950; text-transform:uppercase; letter-spacing:.9px; }
+        .pit-top strong { font-size:28px; line-height:.95; font-weight:950; }
+        .pit-steps { position:relative; z-index:2; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; align-items:stretch; }
+        .pit-step { border-radius:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding:11px 8px; display:grid; align-content:center; gap:7px; text-align:center; min-height:112px; animation:lift 3s ease-in-out infinite; }
+        .pit-step:nth-child(2){animation-delay:.15s}.pit-step:nth-child(3){animation-delay:.3s}.pit-step:nth-child(4){animation-delay:.45s}.pit-step:nth-child(5){animation-delay:.6s}
+        .pit-step b { width:34px; height:34px; border-radius:12px; display:grid; place-items:center; margin:0 auto; background:rgba(217,119,6,.45); color:#fde68a; font-size:18px; }
+        .pit-step span { color:white; font-size:11px; line-height:1.05; font-weight:950; }
+        .pit-rule { position:relative; z-index:2; border-radius:999px; background:#020617; color:#fde68a; padding:10px 14px; text-align:center; font-size:13px; font-weight:950; }
+        @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+        @keyframes lift { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+        .page-grid { display:grid; grid-template-columns:1fr 400px; gap:30px; max-width:1600px; padding:45px 40px; margin:0 auto; align-items:start; }
+        .main-column { display:grid; gap:36px; min-width:0; }
+        .story-section,.comic-section,.journey-section,.reflection-section { background:white; border-radius:24px; padding:34px 38px 38px; box-shadow:0 26px 55px rgba(15,23,42,.09); border:1px solid rgba(148,163,184,.22); }
+        .section-title { display:flex; align-items:center; gap:14px; color:#b45309; font-size:34px; line-height:1.1; font-weight:950; margin-bottom:26px; }
+        .claude-story-section { background:transparent!important; border:0!important; box-shadow:none!important; padding:0!important; }
+        .story-content { background:white; border-radius:24px; padding:48px; box-shadow:0 8px 30px rgba(0,0,0,.08); border-top:6px solid #d97706; border-left:6px solid #facc15; position:relative; overflow:hidden; }
+        .story-content p { font-size:17px; color:#374151; margin-bottom:22px; line-height:1.9; font-weight:500; }
+        .story-content strong { color:#b45309; font-weight:850; }
+        .story-highlight { background:linear-gradient(135deg,#fff7ed,#fef3c7); border-radius:16px; padding:20px 24px; border-left:5px solid #d97706; margin:24px 0; font-size:17px; font-weight:750; color:#92400e; }
+        .step-badge { display:inline-flex; align-items:center; gap:8px; color:white; padding:8px 18px; border-radius:999px; background:linear-gradient(135deg,#d97706,#92400e); font-size:13px; font-weight:950; text-transform:uppercase; letter-spacing:.5px; margin:8px 0 12px; }
+        .reset-table { width:100%; border-collapse:collapse; margin:24px 0 28px; border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.08); }
+        .reset-table th { background:linear-gradient(90deg,#d97706,#92400e); color:white; padding:14px 18px; font-size:14px; text-align:left; }
+        .reset-table td { padding:13px 18px; border-bottom:2px solid #f3f4f6; color:#4b5563; font-weight:650; }
+        .reset-table th:not(:first-child),.reset-table td:not(:first-child){text-align:center}.reset-table th:last-child,.reset-table td:last-child{text-align:right}
+        .visual-recap-section { border-top:8px solid #d97706; border-left:6px solid #facc15; }
+        .pit-path { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+        .path-step { border-radius:18px; background:white; border:1px solid #fed7aa; padding:16px 10px; text-align:center; min-height:132px; display:grid; align-content:center; gap:8px; }
+        .path-dot { width:40px; height:40px; border-radius:14px; display:grid; place-items:center; margin:0 auto; background:#020617; color:#fde68a; font-weight:950; }
+        .path-step strong { color:#1b1030; font-size:14px; line-height:1.1; }
+        .path-step p { color:#64748b; font-size:12px; line-height:1.25; font-weight:850; }
+        .real-lens { border-radius:26px; background:linear-gradient(135deg,#451a03,#92400e 52%,#7c3aed); color:white; padding:32px 36px; display:grid; grid-template-columns:1fr 330px; gap:34px; align-items:center; }
+        .real-lens h3 { color:#fde68a; font-size:28px; line-height:1.15; margin-bottom:14px; }
+        .real-lens p { color:rgba(255,255,255,.92); font-size:18px; font-weight:850; margin-bottom:12px; }
+        .lens-visual { border-radius:20px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); padding:22px; display:grid; gap:14px; }
+        .lens-bar { display:grid; grid-template-columns:92px 1fr; align-items:center; gap:10px; }
+        .bar-track { height:18px; border-radius:999px; background:rgba(255,255,255,.2); overflow:hidden; }
+        .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#facc15,#22c55e); }
+        .try-section { background:linear-gradient(135deg,#fff7ed,#fffbeb); border:2px solid #fed7aa; border-top:8px solid #d97706; border-radius:24px; padding:32px 36px; box-shadow:0 22px 46px rgba(15,23,42,.08); }
+        .try-card { display:grid; grid-template-columns:90px minmax(0,1fr) auto; gap:24px; align-items:center; }
+        .try-icon { width:86px; height:86px; border-radius:24px; display:grid; place-items:center; background:linear-gradient(135deg,#d97706,#f97316); color:white; font-size:42px; }
+        .try-copy h2 { color:#92400e; font-size:30px; line-height:1.1; margin-bottom:8px; font-weight:950; }
+        .try-copy p { color:#4b5563; font-size:18px; font-weight:850; line-height:1.45; }
+        .try-pill { border-radius:999px; background:#020617; color:#fde68a; padding:14px 20px; font-weight:950; white-space:nowrap; }
+        .comic-showcase { display:grid; grid-template-columns:260px 1fr; gap:38px; align-items:center; border-radius:28px; background:radial-gradient(circle at 94% 8%,rgba(217,119,6,.2),transparent 18%),#1f1729; color:white; padding:34px 40px; overflow:hidden; border:4px solid #d97706; box-shadow:0 26px 50px rgba(15,23,42,.16); }
+        .comic-frame { height:260px; overflow:hidden; border-radius:20px; border:5px solid #d97706; background:#fff; }
+        .comic-frame img { width:100%; height:100%; object-fit:cover; display:block; transition:opacity .18s ease; }
+        .comic-label { display:inline-flex; border:2px solid #d97706; color:#fbbf24; border-radius:999px; padding:7px 16px; font-size:12px; font-weight:950; text-transform:uppercase; letter-spacing:2px; margin-bottom:16px; }
+        .comic-showcase h3 { color:white; font-size:36px; line-height:1.05; margin-bottom:14px; }
+        .comic-showcase h3 span { color:#ffed4e; display:block; }
+        .comic-showcase p { font-size:17px; font-weight:800; color:rgba(255,255,255,.82); max-width:680px; }
+        .comic-dots { display:flex; align-items:center; gap:9px; margin:22px 0 28px; color:rgba(255,255,255,.65); font-weight:950; }
+        .comic-page-dot { width:11px; height:11px; border:0; border-radius:50%; background:rgba(255,255,255,.32); cursor:pointer; transition:all .2s ease; }
+        .comic-page-dot.active { width:30px; border-radius:999px; background:#d97706; }
+        .comic-cta { display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:17px 30px; color:white; background:linear-gradient(135deg,#d97706,#92400e); font-size:18px; font-weight:950; text-decoration:none; }
+        .learn-grid,.resources-grid,.reflection-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .learn-grid { grid-template-columns:repeat(4,1fr); gap:20px; }
+        .learn-card,.reflection-card,.resource-card { background:white; border-radius:18px; padding:24px 22px; text-align:center; box-shadow:0 12px 30px rgba(15,23,42,.08); }
+        .learn-card { border-top:5px solid #facc15; border-bottom:5px solid #d97706; min-height:220px; display:grid; align-content:center; justify-items:center; }
+        .learn-icon,.resource-icon { width:86px; height:86px; border-radius:24px; display:grid; place-items:center; background:linear-gradient(135deg,#d97706,#f59e0b); color:white; font-size:42px; margin-bottom:16px; }
+        .journey-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; }
+        .day-card { background:#fff7ed; border:2px solid #fed7aa; border-radius:18px; padding:14px 10px; min-height:136px; }
+        .day-num { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:#020617; color:#fde68a; font-weight:950; margin-bottom:10px; }
+        .day-card small { color:#92400e; font-weight:950; text-transform:uppercase; font-size:10px; }
+        .day-card strong { display:block; font-size:13px; line-height:1.08; margin:5px 0; }
+        .day-card p { color:#64748b; font-size:11px; font-weight:850; line-height:1.25; }
+        .reflection-section { background:linear-gradient(135deg,#ecfdf5,#d1fae5); border:3px solid #6ee7b7; border-top:6px solid #10b981; }
+        .reflection-card { text-align:left; border-left:5px solid #10b981; }
+        .resources-section { background:transparent; border:0; box-shadow:none; padding:0; }
+        .resource-card { min-height:250px; border-top:6px solid #d97706; border-bottom:5px solid #10b981; display:grid; justify-items:center; align-content:center; }
+        .resource-card a { margin-top:18px; border-radius:999px; padding:12px 22px; color:white; background:linear-gradient(135deg,#d97706,#10b981); font-weight:950; text-decoration:none; }
+        .resource-note { display:block; margin-top:8px; color:#94a3b8; font-size:11px; font-weight:800; }
+        .closing-section { border-radius:24px; padding:44px 40px; color:white; text-align:center; background:linear-gradient(135deg,#2b174d,#92400e,#f59e0b); box-shadow:0 26px 55px rgba(15,23,42,.13); }
+        .closing-section small { display:block; font-weight:950; margin-bottom:12px; font-size:18px; }
+        .closing-section .tagline { font-size:30px; line-height:1.15; color:#ffed4e; font-weight:950; }
+        footer { background: rgba(15,36,56,0.97); color:rgba(255,255,255,.85); padding:28px 64px; font-size:15px; font-weight:650; }
+        .tracker-wrap { position:sticky; top:90px; align-self:start; }
+        .reset-widget { background:linear-gradient(160deg,#451a03,#78350f 55%,#92400e); border-radius:24px; padding:26px 30px 14px; box-shadow:0 20px 60px rgba(217,119,6,.3); border:4px solid #d97706; color:white; }
+        .reset-widget h3 { text-align:center; font-size:21px; font-weight:950; text-transform:uppercase; margin-bottom:7px; }
+        .widget-sub { text-align:center; color:rgba(255,255,255,.72); font-size:13px; font-weight:850; margin-bottom:16px; }
+        .check-list { display:grid; gap:9px; margin-bottom:12px; }
+        .check-item { display:grid; grid-template-columns:38px 1fr 28px; gap:12px; align-items:center; background:rgba(255,255,255,.1); border:2px solid rgba(251,191,36,.3); border-radius:16px; padding:10px 14px; cursor:pointer; }
+        .check-item.ticked { background:rgba(16,185,129,.18); border-color:#10b981; }
+        .c-icon { font-size:24px; }
+        .c-num { font-size:10px; color:rgba(255,255,255,.52); font-weight:950; text-transform:uppercase; }
+        .c-label { font-size:14px; font-weight:900; line-height:1.2; }
+        .c-tick { opacity:0; }
+        .check-item.ticked .c-tick { opacity:1; }
+        .score-box { background:linear-gradient(135deg,#f59e0b,#d97706,#92400e); border-radius:18px; padding:12px 20px; text-align:center; }
+        .score-value { font-size:40px; font-weight:950; line-height:1; }
+        .score-total { color:rgba(255,255,255,.7); font-weight:850; }
+        .score-msg { font-size:12px; font-weight:850; margin-top:6px; }
+        @media(max-width:1180px){.hero-content,.page-grid{grid-template-columns:1fr}.tracker-wrap{position:static}.learn-grid{grid-template-columns:repeat(2,1fr)}.journey-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:768px){nav{padding:14px 18px}.hero-banner{padding:42px 22px}.hero-banner h1{font-size:36px}.hero-tags{flex-wrap:wrap}.hero-visual{min-height:390px}.pit-steps,.pit-path,.comic-showcase,.learn-grid,.journey-grid,.reflection-grid,.resources-grid,.real-lens,.try-card{grid-template-columns:1fr}.page-grid{padding:28px 18px}.story-content{padding:28px 22px}}
+    </style>
+</head>
+<body>
+<nav><div><div class="nav-logo">Vishleshak Academy</div><div class="nav-sub">The Money School</div></div><div class="nav-right"><a class="arrow-link" href="lesson-03-budget-basics-hybrid.html">←</a><a href="vishleshak-lessons-index.html">All Lessons</a><a class="arrow-link" href="lesson-06-financial-goals-hybrid.html">→</a></div></nav>
+<header class="hero-banner"><div class="hero-content"><div><div class="week-badge">🏎️ Week 4 - Weekly Money Reset</div><h1>Weekly Money Reset:<br><span>The Sunday Pit-Stop</span></h1><p class="hero-sub">Arjun learns that 15 minutes every Sunday can keep the whole money race on track.</p><div class="hero-tags"><span class="hero-tag">📅 Weekly Reset</span><span class="hero-tag">🔍 Review Spending</span><span class="hero-tag">📊 Compare Buckets</span><span class="hero-tag">🔧 Fix Leaks</span><span class="hero-tag">🏁 Plan Next Week</span></div></div><div class="hero-visual"><div class="pit-hero"><div class="pit-top"><span>Sunday pit-stop</span><strong>15 min reset</strong></div><div class="pit-steps"><div class="pit-step"><b>1</b><span>Collect</span></div><div class="pit-step"><b>2</b><span>Sort</span></div><div class="pit-step"><b>3</b><span>Compare</span></div><div class="pit-step"><b>4</b><span>Fix</span></div><div class="pit-step"><b>5</b><span>Plan</span></div></div><div class="pit-rule">Small check-in. Big control.</div></div></div></div></header>
+<main class="page-grid"><div class="main-column">
+<section class="story-section claude-story-section"><h2 class="section-title">📚 The Full Story</h2><div class="story-content">
+<p><strong>Sunday evening. 6 PM. Arjun is watching cricket highlights when Papa walks in and places a small notebook on his desk.</strong> "Pit-stop time," Papa says. Arjun sighs. "Papa, it is Sunday. Can I not just relax?" Papa smiles. "The best Formula 1 drivers do not skip pit-stops because they are tired. The pit-stop is what keeps them winning."</p>
+<p>Arjun used to think the Sunday money reset was boring. But after missing it for two weeks last month and running out of money by the 20th, he is starting to understand why Papa takes it seriously.</p>
+<div class="story-highlight">🏎️ "A racing car never skips its pit-stop. It is not a pause from the race. It powers the rest of the race. Your weekly money reset is the same thing."</div>
+<div class="step-badge">🔍 Step 1 - Collect & Write</div><p>Arjun writes down everything he spent: chips Rs.50, phone recharge Rs.49, movie with Vir Rs.100, school notebook Rs.30, bus pass Rs.60, samosa Rs.20. <strong>Everything counts. No amount is too small.</strong> Total: Rs.309 spent in seven days.</p>
+<div class="step-badge">📊 Step 2 - Sort Into Buckets</div><p>Now he sorts: needs Rs.240, wants Rs.180, savings Rs.110. Then he compares against his 50-30-20 target.</p>
+<table class="reset-table"><thead><tr><th>Bucket</th><th>Plan</th><th>Actual</th><th>Status</th></tr></thead><tbody><tr><td>Needs</td><td>Rs.250</td><td>Rs.240</td><td>Rs.10 under</td></tr><tr><td>Wants</td><td>Rs.150</td><td>Rs.180</td><td>Rs.30 over</td></tr><tr><td>Savings</td><td>Rs.100</td><td>Rs.110</td><td>Rs.10 extra</td></tr></tbody></table>
+<div class="step-badge">🔧 Step 3 - Fix What Went Wrong</div><p>The problem is clear: wants are over by Rs.30. Riya suggests splitting wants into smaller limits: movies Rs.50, treats Rs.50, other wants Rs.50. That way, Arjun knows what is left before spending.</p>
+<div class="step-badge">📅 Step 4 - Plan Next Week</div><p>Arjun writes next week's plan and decides to save Rs.120 instead of Rs.100. <strong>Small adjustments every Sunday equal big control all year.</strong></p>
+<div class="step-badge">🏆 Step 5 - Celebrate What Worked</div><p>Papa points to the savings row. "You tracked every rupee. You found the problem yourself. That is progress." Arjun sets a phone reminder: every Sunday at 7 PM - PIT-STOP CHECK.</p>
+</div></section>
+<section class="story-section visual-recap-section"><h2 class="section-title">🧭 Story Visual Recap</h2><div class="pit-path"><div class="path-step"><div class="path-dot">1</div><strong>Collect</strong><p>Write every spend.</p></div><div class="path-step"><div class="path-dot">2</div><strong>Sort</strong><p>Needs, wants, savings.</p></div><div class="path-step"><div class="path-dot">3</div><strong>Compare</strong><p>Plan vs actual.</p></div><div class="path-step"><div class="path-dot">4</div><strong>Fix</strong><p>Spot one leak.</p></div><div class="path-step"><div class="path-dot">5</div><strong>Plan</strong><p>Set next week.</p></div></div></section>
+<section class="real-money-section"><h2 class="section-title">🔎 Real Money Lens</h2><div class="real-lens"><div><h3>Reviews beat regret</h3><p>Most money mistakes are not huge. They are small spends that nobody reviews. A weekly reset catches them before they become a pattern.</p><p>Fifteen minutes on Sunday can save stress for the whole week.</p></div><div class="lens-visual"><div class="lens-bar"><span>Needs</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div></div><div class="lens-bar"><span>Wants</span><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div></div><div class="lens-bar"><span>Savings</span><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></div></div></div></section>
+<section class="try-section"><div class="try-card"><div class="try-icon">⚡</div><div class="try-copy"><h2>Try It Today</h2><p>Set a Sunday 7 PM reminder. Write down your last 5 spends and sort them into buckets.</p></div><div class="try-pill">15 min. 5 steps.</div></div></section>
+<section class="comic-section"><h2 class="section-title">🎨 This Week's Comic</h2><div class="comic-showcase"><div class="comic-frame"><img id="comic-cover-img" src="../Comics/Comic 4 Weekly Money Reset/COMIC04_p1.png.png" alt="Weekly Money Reset comic preview"></div><div><div class="comic-label">📖 Week 4 Comic</div><h3>Weekly Money Reset <span>Sunday Pit-Stop Wins!</span></h3><p>Same lesson, visual recap. Arjun learns collect, sort, compare, fix, and plan in seven illustrated pages.</p><div class="comic-dots"><button class="comic-page-dot active" onclick="showComicPage(0)"></button><button class="comic-page-dot" onclick="showComicPage(1)"></button><button class="comic-page-dot" onclick="showComicPage(2)"></button><button class="comic-page-dot" onclick="showComicPage(3)"></button><button class="comic-page-dot" onclick="showComicPage(4)"></button><button class="comic-page-dot" onclick="showComicPage(5)"></button><button class="comic-page-dot" onclick="showComicPage(6)"></button><span id="comic-page-label">Page 1 of 7</span></div><a class="comic-cta" href="../Comics/Comic 4 Weekly Money Reset/COMIC04_WeeklyMoneyReset.pdf" target="_blank">📖 Read Full Comic →</a></div></div></section>
+<section class="learn-section"><h2 class="section-title">🎯 What You'll Learn This Week</h2><div class="learn-grid"><div class="learn-card"><div class="learn-icon">🏎️</div><strong>Pit-Stop Habit</strong><p>Use a weekly check-in to keep money on track.</p></div><div class="learn-card"><div class="learn-icon">🔍</div><strong>Spot Leaks</strong><p>Find what went over before it repeats.</p></div><div class="learn-card"><div class="learn-icon">📊</div><strong>Compare Buckets</strong><p>Plan vs actual shows the truth.</p></div><div class="learn-card"><div class="learn-icon">📅</div><strong>Plan Smarter</strong><p>Adjust next week with specific limits.</p></div></div></section>
+<section class="journey-section"><h2 class="section-title">🗓️ 7-Day Money Challenge</h2><div class="journey-grid"><div class="day-card"><div class="day-num">1</div><small>Map</small><strong>Weekly Reset</strong><p>Learn the pit-stop habit.</p></div><div class="day-card"><div class="day-num">2</div><small>Write</small><strong>Review Week</strong><p>Write each spend.</p></div><div class="day-card"><div class="day-num">3</div><small>Sort</small><strong>Sort Buckets</strong><p>Needs, wants, savings.</p></div><div class="day-card"><div class="day-num">4</div><small>Fix</small><strong>Spot Leaks</strong><p>Find one over-spend.</p></div><div class="day-card"><div class="day-num">5</div><small>Ritual</small><strong>Sunday Reminder</strong><p>Set your pit-stop time.</p></div><div class="day-card"><div class="day-num">6</div><small>Challenge</small><strong>Do Reset</strong><p>Complete all 5 steps.</p></div><div class="day-card"><div class="day-num">7</div><small>Review</small><strong>Plan Next Week</strong><p>Choose your fix.</p></div></div></section>
+<section class="reflection-section"><h2 class="section-title">💭 Reflection</h2><div class="reflection-grid"><div class="reflection-card"><strong>What leaked?</strong>Name one spend that quietly grew.</div><div class="reflection-card"><strong>What worked?</strong>Name one bucket you handled well.</div><div class="reflection-card"><strong>What is next?</strong>Set your Sunday reset time.</div></div></section>
+<section class="resources-section"><h2 class="section-title">🧰 Resources & Tools</h2><div class="resources-grid"><div class="resource-card"><div class="resource-icon">📋</div><strong>Weekly Reset Sheet</strong><p>Collect, sort, compare, fix, celebrate.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div><div class="resource-card"><div class="resource-icon">📊</div><strong>Bucket Tracker</strong><p>Track needs, wants, and savings daily.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div><div class="resource-card"><div class="resource-icon">🏁</div><strong>Pit-Stop Scorecard</strong><p>Score each Sunday reset out of five.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div></div></section>
+</div><aside class="tracker-wrap"><div class="reset-widget"><h3>🏎️ Sunday Pit-Stop</h3><p class="widget-sub">Tick each reset step.</p><div class="check-list"><div class="check-item" id="p1" onclick="tickStep(1)"><span class="c-icon">📝</span><div><div class="c-num">Step 1</div><div class="c-label">Wrote spends</div></div><span class="c-tick">✅</span></div><div class="check-item" id="p2" onclick="tickStep(2)"><span class="c-icon">🪣</span><div><div class="c-num">Step 2</div><div class="c-label">Sorted buckets</div></div><span class="c-tick">✅</span></div><div class="check-item" id="p3" onclick="tickStep(3)"><span class="c-icon">📊</span><div><div class="c-num">Step 3</div><div class="c-label">Compared plan</div></div><span class="c-tick">✅</span></div><div class="check-item" id="p4" onclick="tickStep(4)"><span class="c-icon">🔧</span><div><div class="c-num">Step 4</div><div class="c-label">Fixed one leak</div></div><span class="c-tick">✅</span></div><div class="check-item" id="p5" onclick="tickStep(5)"><span class="c-icon">📅</span><div><div class="c-num">Step 5</div><div class="c-label">Planned next week</div></div><span class="c-tick">✅</span></div></div><div class="score-box"><span class="score-value" id="reset-score">0</span><span class="score-total"> / 5</span><div class="score-msg" id="reset-msg">Start your pit-stop.</div></div></div></aside><section class="closing-section"><small>🏎️ Week 4 Complete!</small><div class="tagline">Small steps every Sunday. Big freedom all year.</div></section></main>
+<footer>Vishleshak Academy - The Money School</footer>
+<script>
+const comicPages=['../Comics/Comic 4 Weekly Money Reset/COMIC04_p1.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p2.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p3.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p4.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p5.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p6.png.png','../Comics/Comic 4 Weekly Money Reset/COMIC04_p7.png.png'];
+function showComicPage(i){const img=document.getElementById('comic-cover-img');const dots=document.querySelectorAll('.comic-page-dot');const label=document.getElementById('comic-page-label');if(!img||!comicPages[i])return;img.style.opacity='0';setTimeout(()=>{img.src=comicPages[i];img.style.opacity='1'},160);dots.forEach((d,n)=>d.classList.toggle('active',n===i));if(label)label.textContent=`Page ${i+1} of ${comicPages.length}`;}
+const resetMessages=['Start your pit-stop.','Good start. Keep going.','Two steps done.','Halfway reset.','Almost complete.','Pit-stop complete.'];
+function tickStep(n){const item=document.getElementById(`p${n}`);if(!item)return;item.classList.toggle('ticked');const count=document.querySelectorAll('.check-item.ticked').length;document.getElementById('reset-score').textContent=count;document.getElementById('reset-msg').textContent=resetMessages[count];}
+</script>
+</body>
+</html>

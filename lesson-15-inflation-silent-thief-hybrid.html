@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 15: Inflation: Silent Thief | Vishleshak Academy</title>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --deep:#1b1030; --plum:#2b174d; --bg:#f1f5f9; --ink:#201333; --muted:#64748b; --gold:#facc15; --green:#10b981; --orange:#f97316; --violet:#7c3aed; }
+body { font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+nav { background: rgba(15,36,56,0.97); color:white; padding:18px 64px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; backdrop-filter:blur(10px); z-index:20; box-shadow:0 10px 28px rgba(31,41,55,.18); }
+.nav-logo { font-size:28px; font-weight:950; line-height:1.1; }
+.nav-sub { color:rgba(255,255,255,.72); font-size:14px; font-weight:800; margin-top:4px; }
+.nav-right { display:flex; gap:12px; align-items:center; }
+.nav-right a { color:white; text-decoration:none; font-weight:900; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:10px 16px; border-radius:999px; }
+.nav-right a.disabled { opacity:.55; pointer-events:none; }
+.arrow-link { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; padding:0!important; font-size:20px; }
+.hero-banner { padding:58px 70px 66px; border-bottom:8px solid #1b1030; color:white; overflow:hidden; position:relative; }
+.hero-banner::after { content:''; position:absolute; right:-60px; bottom:-120px; width:540px; height:270px; border-radius:50%; background:rgba(255,255,255,.12); }
+.hero-content { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) 560px; gap:46px; align-items:center; max-width:1600px; margin:0 auto; }
+.week-badge { display:inline-flex; gap:8px; padding:9px 15px; border-radius:999px; background:rgba(27,16,48,.58); color:#ffed4e; font-size:14px; font-weight:950; text-transform:uppercase; letter-spacing:.5px; margin-bottom:28px; }
+.hero-banner h1 { font-size:58px; line-height:1.1; font-weight:950; max-width:920px; margin-bottom:22px; }
+.hero-banner h1 span { color:#fff7ad; }
+.hero-sub { font-size:17px; line-height:1.55; color:rgba(255,255,255,.96); max-width:900px; margin-bottom:30px; }
+.hero-tags { display:flex; gap:8px; flex-wrap:wrap; max-width:1040px; }
+.hero-tag { white-space:nowrap; background:rgba(255,255,255,.14); border:2px solid rgba(255,255,255,.34); border-radius:999px; padding:7px 11px; color:white; font-weight:950; font-size:11px; }
+.hero-visual { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.28); border-radius:30px; min-height:390px; position:relative; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.2); display:grid; place-items:center; }
+.visual-card { position:absolute; inset:20px 28px; border-radius:32px; border:5px solid rgba(255,255,255,.84); padding:20px 24px 24px; display:grid; grid-template-rows:auto 1fr auto; gap:12px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 24px 42px rgba(15,23,42,.25); animation:none; }
+.visual-top { display:flex; justify-content:space-between; align-items:center; gap:16px; position:relative; z-index:2; }
+.visual-top span { display:block; color:#fde68a; font-size:11px; font-weight:950; text-transform:uppercase; letter-spacing:.9px; }
+.visual-top strong { display:block; color:white; font-size:22px; line-height:1.05; font-weight:950; white-space:normal; max-width:395px; margin-top:4px; }
+.hero-number { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:#facc15; color:#1b1030; font-size:24px; font-weight:950; box-shadow:0 14px 24px rgba(0,0,0,.22); }
+.visual-scene { position:relative; border-radius:24px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); overflow:hidden; display:grid; place-items:center; min-height:190px; }
+.hero-big-icon { font-size:92px; line-height:1; filter:drop-shadow(0 18px 24px rgba(0,0,0,.2)); }
+.hero-signal { border-radius:999px; background:#facc15; color:#1b1030; padding:11px 15px; font-size:11px; line-height:1.05; font-weight:950; text-transform:uppercase; box-shadow:0 14px 24px rgba(0,0,0,.22); white-space:nowrap; }
+.hero-dashboard { width:100%; height:100%; display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:18px; }
+.price-card { border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(254,242,242,.9)); color:#020617; padding:18px; display:grid; align-content:center; box-shadow:0 18px 28px rgba(0,0,0,.16); }
+.price-card span { color:#64748b; font-size:11px; font-weight:950; text-transform:uppercase; letter-spacing:.5px; }
+.price-card strong { color:#7f1d1d; font-size:34px; line-height:1; margin:8px 0; }
+.price-card small { color:#0f766e; font-weight:950; }
+.price-shift { display:grid; gap:10px; align-content:center; }
+.price-row { border-radius:18px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); padding:11px 13px; color:white; font-weight:950; display:flex; justify-content:space-between; gap:12px; }
+.price-row b { color:#fde68a; }
+.price-row.final { background:rgba(250,204,21,.18); }
+.inflation-orb { position:absolute; left:50%; top:74px; width:118px; height:118px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 67% 19%,rgba(255,255,255,.34) 0 7%,transparent 8%), radial-gradient(circle at 28% 43%,rgba(31,41,55,.28) 0 13%,transparent 14%), radial-gradient(circle at 61% 58%,rgba(31,41,55,.22) 0 10%,transparent 11%), radial-gradient(circle at 80% 44%,rgba(255,255,255,.18) 0 10%,transparent 11%), linear-gradient(145deg,#7c3aed,#a855f7 48%,#4c1d95); box-shadow:0 22px 34px rgba(0,0,0,.28); animation:orbBounce 2.4s cubic-bezier(.25,.72,.35,1) infinite; z-index:2; display:grid; place-items:center; text-align:center; padding:18px; overflow:hidden; }
+.inflation-orb::after { content:''; position:absolute; left:50%; bottom:-22px; width:112px; height:18px; border-radius:50%; background:rgba(2,6,23,.34); filter:blur(4px); transform:translateX(-50%); animation:orbGroundShadow 2.4s cubic-bezier(.25,.72,.35,1) infinite; }
+.orb-message { position:absolute; color:white; font-size:13px; line-height:1.05; font-weight:950; text-transform:uppercase; letter-spacing:.25px; text-shadow:0 2px 8px rgba(0,0,0,.42); z-index:2; opacity:0; }
+.orb-message.one { animation:orbTextOne 5.2s ease-in-out infinite; }
+.orb-message.two { animation:orbTextTwo 5.2s ease-in-out infinite; }
+.scene-pill { transition:transform .25s ease, box-shadow .25s ease; }
+.scene-pill.pop { animation:pillPulse 5.2s ease-in-out infinite; }
+@keyframes orbBounce { 0%,100%{ transform:translateX(-50%) translateY(0) scale(1.07,.93); } 18%,78%{ transform:translateX(-50%) translateY(-30px) scale(.97,1.03); } 48%{ transform:translateX(-50%) translateY(-44px) scale(1); } }
+@keyframes orbGroundShadow { 0%,100%{ opacity:.5; transform:translateX(-50%) scaleX(1); } 48%{ opacity:.16; transform:translateX(-50%) scaleX(.55); } }
+@keyframes orbTextOne { 0%,42%{ opacity:1; transform:translateY(0) scale(1); } 50%,100%{ opacity:0; transform:translateY(-6px) scale(.95); } }
+@keyframes orbTextTwo { 0%,48%{ opacity:0; transform:translateY(7px) scale(.95); } 58%,92%{ opacity:1; transform:translateY(0) scale(1); } 100%{ opacity:0; } }
+@keyframes pillPulse { 0%,100%{ transform:translateY(0); box-shadow:0 14px 24px rgba(0,0,0,.18); } 50%{ transform:translateY(-4px); box-shadow:0 18px 30px rgba(0,0,0,.24); } }
+.scene-pills { position:absolute; left:18px; right:18px; bottom:18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; z-index:4; }
+.scene-pill { min-width:0; border-radius:16px; background:white; color:#1b1030; padding:10px 6px; text-align:center; font-weight:950; font-size:11px; line-height:1.15; box-shadow:0 14px 24px rgba(0,0,0,.18); }
+.visual-rule { border-radius:999px; background:#020617; color:#fde68a; padding:12px 14px; text-align:center; font-size:12px; line-height:1.25; font-weight:950; align-self:end; white-space:normal; }
+@keyframes heroFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.page-grid { display:grid; grid-template-columns:1fr 400px; gap:30px; max-width:1600px; padding:45px 40px; margin:0 auto; align-items:start; }
+.main-column { display:grid; gap:36px; min-width:0; }
+.story-section,.comic-section,.recap-section,.model-section,.journey-section,.reflection-section,.resources-section,.try-section,.real-money-section { background:white; border-radius:24px; padding:34px 38px 38px; box-shadow:0 26px 55px rgba(15,23,42,.09); border:1px solid rgba(148,163,184,.22); }
+.section-title { display:flex; align-items:center; gap:14px; color:#020617; font-size:36px; line-height:1.08; font-weight:950; margin-bottom:24px; }
+.title-icon { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; flex:0 0 auto; color:white; font-size:30px; background:linear-gradient(135deg,#dc2626,#450a0a); box-shadow:0 14px 28px rgba(15,23,42,.18); }
+.story-section { border-top:7px solid #dc2626; border-left:7px solid #fbbf24; position:relative; overflow:hidden; padding:42px 48px 46px; }
+.story-section::before { content:attr(data-week); position:absolute; top:-40px; right:34px; font-size:170px; line-height:1; font-weight:950; color:rgba(249,115,22,.055); pointer-events:none; }
+.story-section p,.story-section h2,.story-open-bar,.story-badge,.story-callout { position:relative; z-index:1; }
+.story-section p { font-size:17.5px; line-height:1.86; margin-bottom:18px; color:#334155; }
+.story-open-bar { display:grid; grid-template-columns:1fr 300px; gap:28px; align-items:center; margin:10px 0 30px; border-radius:28px; padding:32px 38px; color:white; background:linear-gradient(135deg,#2b174d,#450a0a 54%,#dc2626); box-shadow:0 22px 44px rgba(43,23,77,.18); overflow:hidden; }
+.story-open-bar h3 { color:#ffed4e; font-size:40px; line-height:1.08; margin:0 0 12px; font-weight:950; }
+.story-open-bar p { color:rgba(255,255,255,.94); font-size:18px; line-height:1.55; margin:0; font-weight:850; }
+.story-number-card { min-height:168px; border-radius:24px; border:2px solid rgba(255,255,255,.28); background:rgba(255,255,255,.16); display:grid; align-content:center; justify-items:center; text-align:center; padding:22px; }
+.story-number-card span { color:#ffed4e; font-size:13px; font-weight:950; text-transform:uppercase; letter-spacing:.8px; margin-bottom:12px; }
+.story-number-card strong { color:white; font-size:42px; line-height:1; font-weight:950; }
+.story-badge { display:inline-flex; border-radius:999px; padding:8px 13px; background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; font-size:12px; font-weight:950; text-transform:uppercase; letter-spacing:.5px; margin:8px 0 12px; }
+.story-callout { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; margin:22px 0; padding:20px; border-radius:22px; background:linear-gradient(135deg,#fff7ed,#ecfdf5); border:1px solid #fed7aa; }
+.story-callout strong { display:block; font-size:20px; color:#7c2d12; }
+.story-callout span { color:#0f766e; font-weight:900; }
+.story-data-table { position:relative; z-index:1; width:100%; border-collapse:collapse; margin:22px 0 26px; overflow:hidden; border-radius:18px; box-shadow:0 12px 28px rgba(15,23,42,.08); }
+.story-data-table th { background:linear-gradient(90deg,#020617,#dc2626); color:white; padding:13px 16px; text-align:left; font-size:13px; }
+.story-data-table td { background:white; border-bottom:1px solid #fecaca; padding:13px 16px; color:#334155; font-weight:800; }
+.story-data-table tr:last-child td { border-bottom:0; background:#fef2f2; color:#7f1d1d; font-weight:950; }
+.story-data-table td:last-child, .story-data-table th:last-child { text-align:right; }
+.recap-section { color:white; background:linear-gradient(135deg,#020617,#450a0a 52%,#dc2626); border:0; }
+.recap-section .section-title,.recap-section p { color:white; }
+.recap-section .title-icon { background:linear-gradient(135deg,#facc15,#10b981); color:#1b1030; }
+.recap-grid,.model-grid,.resource-grid,.skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.recap-card,.model-card,.resource-card,.skill-card { border-radius:20px; background:white; border:1px solid rgba(148,163,184,.26); padding:20px; box-shadow:0 16px 34px rgba(15,23,42,.07); }
+.recap-card { background:rgba(255,255,255,.16); color:white; border-color:rgba(255,255,255,.25); min-height:155px; display:grid; align-content:center; gap:8px; }
+.recap-card b { color:#fde68a; font-size:30px; }
+.recap-card strong { font-size:18px; line-height:1.1; }
+.recap-card span { color:rgba(255,255,255,.82); font-size:13px; font-weight:850; }
+.real-money-section { background:transparent; border:0; box-shadow:none; padding:0; }
+.real-lens { border-radius:26px; color:white; padding:32px 36px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; align-items:center; box-shadow:0 26px 55px rgba(15,23,42,.12); overflow:hidden; background:linear-gradient(135deg,#064e3b,#0f766e 48%,#020617); }
+.real-lens h3 { color:#fde68a; font-size:30px; line-height:1.15; margin-bottom:12px; }
+.real-lens p { color:rgba(255,255,255,.88); font-weight:850; font-size:17px; }
+.lens-board { border-radius:22px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.12); padding:18px; display:grid; gap:10px; }
+.lens-row { display:flex; justify-content:space-between; gap:12px; color:white; font-weight:950; border-bottom:1px solid rgba(255,255,255,.14); padding-bottom:8px; }
+.lens-row:last-child { border-bottom:0; padding-bottom:0; color:#fde68a; }
+.model-card,.skill-card,.resource-card { text-align:center; border-top:5px solid #dc2626; border-bottom:5px solid #f59e0b; }
+.model-card b,.skill-card b { display:block; color:#020617; font-size:28px; line-height:1; margin-bottom:8px; }
+.model-card strong,.skill-card strong,.resource-card h4 { color:#1b1030; font-size:17px; line-height:1.15; }
+.model-card span,.skill-card span,.resource-card p { color:#64748b; font-size:13px; font-weight:800; line-height:1.35; margin-top:8px; display:block; }
+.try-section { background:linear-gradient(135deg,#fff7ed,#ecfdf5); border:1px solid #fed7aa; border-top:8px solid #0f766e; padding:34px 38px; }
+.try-action { display:grid; grid-template-columns:118px minmax(0,1fr) auto; gap:24px; align-items:center; }
+.try-action-icon { width:106px; height:106px; border-radius:30px; display:grid; place-items:center; color:white; font-size:46px; background:linear-gradient(135deg,#0f766e,#10b981); box-shadow:0 18px 34px rgba(16,185,129,.24); }
+.try-action h2 { color:#065f46; font-size:36px; line-height:1.08; margin:0 0 8px; font-weight:950; }
+.try-action p { color:#475569; font-size:18px; line-height:1.45; font-weight:850; margin:0; max-width:820px; }
+.try-pill { border-radius:999px; background:#020617; color:#fde68a; padding:16px 22px; font-weight:950; white-space:nowrap; box-shadow:0 16px 30px rgba(2,6,23,.16); }
+.comic-section { background:radial-gradient(circle at 88% 12%,rgba(250,204,21,.2),transparent 24%),linear-gradient(135deg,#101827,#1b1030 54%,#020617); color:white; border:4px solid #dc2626; overflow:hidden; }
+.comic-section .section-title,.comic-section p { color:white; }
+.comic-section .title-icon { background:linear-gradient(135deg,#facc15,#10b981); color:#1b1030; }
+.comic-preview { display:grid; grid-template-columns:260px 1fr; gap:28px; align-items:center; }
+.comic-thumb { min-height:245px; border-radius:24px; background:linear-gradient(145deg,#fff7ed,#fed7aa); border:5px solid #dc2626; display:grid; place-items:center; }
+.comic-thumb-card { width:170px; min-height:180px; border-radius:20px; background:white; border:4px solid #020617; color:#020617; display:grid; align-content:center; justify-items:center; gap:8px; text-align:center; padding:16px; }
+.comic-thumb-card b { font-size:52px; line-height:1; }
+.comic-panel-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.comic-panel { min-height:150px; border-radius:20px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); padding:16px; display:grid; align-content:end; position:relative; overflow:hidden; }
+.comic-panel::before { content:attr(data-icon); position:absolute; top:16px; right:18px; font-size:42px; }
+.comic-panel strong { color:#fde68a; font-size:17px; line-height:1.15; position:relative; z-index:2; }
+.comic-panel span { color:rgba(255,255,255,.78); font-size:13px; font-weight:800; position:relative; z-index:2; }
+.journey-road { position:relative; display:grid; grid-template-columns:repeat(7,1fr); gap:12px; margin-top:22px; }
+.journey-road::before { content:''; position:absolute; left:5%; right:5%; top:45px; height:7px; border-radius:999px; background:linear-gradient(90deg,#dc2626,#facc15,#10b981); opacity:.88; }
+.day-card { position:relative; z-index:2; min-height:174px; padding:14px 12px 16px; display:grid; align-content:start; gap:8px; border-radius:20px; border:1px solid rgba(148,163,184,.26); background:white; box-shadow:0 16px 34px rgba(15,23,42,.07); }
+.day-card b { width:42px; height:42px; border-radius:16px; display:grid; place-items:center; background:#dc2626; color:white; font-weight:950; box-shadow:0 12px 20px rgba(15,23,42,.18); }
+.day-card strong { font-size:13px; line-height:1.18; color:#1b1030; }
+.day-card span { font-size:12px; color:#64748b; font-weight:800; line-height:1.35; }
+.day-card:nth-child(even) { margin-top:36px; }
+.reflection-section { background:#ecfdf5; border-color:#bbf7d0; }
+.reflection-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.reflection-grid div { background:white; border-radius:18px; padding:18px; border-left:5px solid #10b981; font-weight:900; color:#14532d; }
+.resource-icon { width:108px; height:92px; border-radius:24px; margin:0 auto 16px; display:grid; place-items:center; font-size:38px; background:linear-gradient(135deg,#fff7ed,#ede9fe); }
+.resource-cta { display:inline-flex; text-decoration:none; color:white; font-weight:950; border-radius:999px; padding:10px 16px; background:linear-gradient(135deg,#7c3aed,#ec4899); margin-top:12px; }
+.closing-ribbon { width:min(1264px,calc(100% - 80px)); margin:0 auto 48px; border-radius:30px; padding:34px; text-align:center; color:white; background:linear-gradient(135deg,#3b0764,#db2777 48%,#f97316); box-shadow:0 28px 60px rgba(15,23,42,.16); }
+.closing-ribbon span { display:block; color:#fde68a; font-weight:950; text-transform:uppercase; letter-spacing:.6px; margin-bottom:8px; }
+.closing-ribbon strong { display:block; font-size:34px; line-height:1.15; }
+.sidebar { position:sticky; top:90px; max-width:390px; margin-left:auto; background:radial-gradient(circle at 80% 6%,rgba(250,204,21,.22),transparent 26%),linear-gradient(160deg,#2b174d,#020617 52%,#0f766e); border-radius:34px; padding:18px; border:5px solid rgba(255,255,255,.8); box-shadow:0 30px 70px rgba(15,23,42,.2); color:white; overflow:hidden; max-height:calc(100vh - 120px); overflow-y:auto; overscroll-behavior:contain; }
+.sidebar::-webkit-scrollbar { width:8px; }
+.sidebar::-webkit-scrollbar-track { background:rgba(255,255,255,.14); border-radius:999px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(250,204,21,.78); border-radius:999px; }
+.sidebar::before { content:''; display:block; width:66px; height:7px; border-radius:999px; background:rgba(255,255,255,.52); margin:0 auto 14px; }
+.sidebar h3 { font-size:25px; color:#ffed4e; line-height:1.05; margin-bottom:8px; }
+.sidebar p { color:rgba(255,255,255,.82); font-size:13px; font-weight:800; line-height:1.35; margin-bottom:12px; }
+.preset-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0; }
+.preset-grid button { border:1px solid rgba(255,255,255,.2); border-radius:16px; padding:10px 8px; background:rgba(255,255,255,.1); color:white; font-weight:950; cursor:pointer; font:inherit; font-size:12px; }
+.preset-grid button.active { background:linear-gradient(135deg,#facc15,#10b981); color:#1b1030; border-color:rgba(255,255,255,.72); }
+.slider-row { margin:10px 0; border-radius:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16); padding:11px 12px; }
+.slider-row label { display:flex; justify-content:space-between; gap:12px; color:white; font-weight:950; font-size:12px; margin-bottom:8px; }
+.slider-row label span { color:#fde68a; }
+input[type=range] { width:100%; accent-color:#facc15; }
+.widget-result { margin-top:14px; border-radius:24px; padding:16px; background:rgba(255,255,255,.95); border:1px solid rgba(255,255,255,.6); color:#1b1030; }
+.result-line { display:flex; justify-content:space-between; gap:12px; font-weight:950; color:#020617; margin:7px 0; font-size:13px; }
+.result-line strong { color:#1b1030; }
+.result-line.status-line { margin:0 0 12px; border-radius:18px; background:linear-gradient(135deg,#fef3c7,#ecfdf5); border:1px solid #fed7aa; padding:12px 14px; align-items:center; }
+.result-line.status-line span { color:#0f766e; text-transform:uppercase; letter-spacing:.6px; font-size:11px; }
+.result-line.status-line strong { color:#020617; font-size:20px; line-height:1; }
+.bridge-meter { margin-top:14px; height:18px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+.bridge-fill { height:100%; width:70%; border-radius:999px; background:linear-gradient(90deg,#ef4444,#facc15,#10b981); }
+.widget-tip { margin-top:12px; font-size:13px; color:#475569; font-weight:800; line-height:1.35; }
+footer { padding:28px 40px 38px; text-align:center; color:#64748b; font-weight:800; }
+@media(max-width:1200px){ .hero-content,.page-grid{grid-template-columns:1fr}.sidebar{position:static;max-width:none;max-height:none;overflow-y:visible}.journey-road,.resource-grid,.skill-grid,.model-grid,.recap-grid,.reflection-grid{grid-template-columns:repeat(2,1fr)}.try-action{grid-template-columns:90px minmax(0,1fr)}.try-pill{grid-column:1/-1;justify-self:start}.real-lens{grid-template-columns:1fr} }
+@media(max-width:768px){ nav{padding:16px 18px;flex-direction:column;gap:14px;align-items:flex-start}.hero-banner{padding:44px 22px 52px}.hero-banner h1{font-size:36px}.hero-visual{min-height:390px}.page-grid{padding:28px 18px}.story-section,.comic-section,.journey-section,.recap-section,.model-section,.reflection-section,.resources-section,.try-section{padding:26px 22px;border-radius:22px}.story-open-bar,.comic-preview,.comic-panel-grid,.journey-road,.resource-grid,.skill-grid,.model-grid,.recap-grid,.reflection-grid,.try-action{grid-template-columns:1fr}.journey-road::before{display:none}.day-card:nth-child(even){margin-top:0}.try-action{text-align:center;justify-items:center}.try-pill{justify-self:center}.closing-ribbon{width:calc(100% - 36px);margin:0 auto 34px}.closing-ribbon strong{font-size:26px} }
+
+.hero-banner { background:radial-gradient(circle at 20% 12%, rgba(220,38,38,.34), transparent 25%), radial-gradient(circle at 82% 10%, rgba(250,204,21,.16), transparent 24%), linear-gradient(135deg,#020617 0%,#450a0a 54%,#dc2626 100%); }
+.visual-card { background:linear-gradient(160deg,#020617,#450a0a 48%,#0f766e); }
+</style>
+</head>
+<body>
+<nav><div><div class="nav-logo">Vishleshak Academy</div><div class="nav-sub">The Money School</div></div><div class="nav-right"><a class="arrow-link" href="lesson-14-lifestyle-inflation-hybrid.html" title="Previous week">&larr;</a><a href="vishleshak-lessons-index.html">All Lessons</a><a class="arrow-link disabled" aria-disabled="true" title="Next week coming soon">&rarr;</a></div></nav>
+<header class="hero-banner"><div class="hero-content"><div><div class="week-badge">🌑 Week 15 - Inflation: Silent Thief</div><h1>Inflation: Silent Thief:<br><span>The Silent Thief</span></h1><p class="hero-sub">Arjun still has Rs.100 in his wallet. The problem is that Rs.100 buys less than it did before.</p><div class="hero-tags"><span class="hero-tag">What is Inflation</span>
+<span class="hero-tag">Purchasing Power</span>
+<span class="hero-tag">Why Prices Rise</span>
+<span class="hero-tag">Savings vs Inflation</span>
+<span class="hero-tag">Protecting Money</span></div></div><div class="hero-visual"><div class="visual-card"><div class="visual-top"><div><span>The Silent Thief</span><strong>Inflation does not steal the note</strong></div><div class="hero-signal">Spot the bite</div></div><div class="visual-scene"><div class="inflation-orb" aria-hidden="true"><span class="orb-message one">Same note</span><span class="orb-message two">Less stuff</span></div><div class="scene-pills"><div class="scene-pill">same note</div><div class="scene-pill pop">less stuff</div><div class="scene-pill">silent loss</div></div></div><div class="visual-rule">Inflation does not steal the note. It steals what the note can buy.</div></div></div></div></header>
+<div class="page-grid"><main class="main-column">
+<section class="story-section" data-week="15"><h2 class="section-title"><span class="title-icon">📚</span>Arjun and the Shrinking Rs.100</h2><div class="story-open-bar"><div><h3>The Thief Does Not Snatch</h3><p>Arjun still has Rs.100 in his wallet. The problem is that Rs.100 buys less than it did before.</p></div><div class="story-number-card"><span>The Silent Thief</span><strong>Rs.100</strong></div></div><p>Arjun found an old cafe bill inside a notebook from last year. Cold coffee: Rs.80. Veg sandwich: Rs.70. Total: Rs.150. He smiled because that cafe was near his coaching class and he remembered the exact table where Vir had spilled chutney on his sleeve.</p><p>That evening, he went back to the same cafe after class. The menu looked almost the same, but the prices had changed. Cold coffee: Rs.110. Veg sandwich: Rs.95. Total: Rs.205.</p><p>Arjun checked the old bill again. Same cafe. Same order. Same stomach. Rs.55 more.</p><p>At home, he spread both bills on the table. "My money is not missing," he told Gulloo. "But it feels weaker."</p><div class="story-badge">The Silent Thief Enters</div><p>The room light flickered. A grey shadow slipped across the table and touched the old Rs.100 note Arjun had kept as a bookmark. The note did not tear. It did not vanish. But the snacks drawn around it on Arjun's page began to shrink.</p><p>Gulloo whispered, "Meet Mr. Inflation. He does not steal the note. He steals what the note can buy."</p><p>Arjun looked annoyed. "So Rs.100 is still Rs.100, but it buys less?"</p><p>"Exactly," Gulloo said. "That is purchasing power. The number printed on money stays the same. The power inside it changes when prices rise."</p><div class="story-badge">Real Money Check</div><p>Arjun made a small table. Last year, Rs.150 bought cold coffee and sandwich. This year, the same order was Rs.205. Difference: Rs.55. If he ate that order four times a month, the extra cost was Rs.220 monthly. Over a year, that was Rs.2,640 more for the same habit.</p><p>Vir, who had come over to return a charger, stared at the number. "So inflation is like lifestyle inflation, but the world does it to you?"</p><table class="story-data-table"><thead><tr><th>Same Order</th><th>Last Year</th><th>This Year</th></tr></thead><tbody><tr><td>Cold coffee</td><td>Rs.80</td><td>Rs.110</td></tr><tr><td>Veg sandwich</td><td>Rs.70</td><td>Rs.95</td></tr><tr><td>Total</td><td>Rs.150</td><td>Rs.205</td></tr><tr><td>Four times/month</td><td>Rs.600</td><td>Rs.820</td></tr></tbody></table><p>Arjun laughed. "Kind of. Lifestyle inflation is when we upgrade spending. Price inflation is when the same life costs more."</p><div class="story-badge">Cash Sleeping Loses Strength</div><p>Dadaji joined them with tea and said, "This is why money kept under a mattress for years feels safe but becomes weaker." He explained that if prices rise and money earns nothing, the money is standing still while costs walk ahead.</p><p>Arjun opened his savings note. He had Rs.5,000 saved for a tablet. The tablet he wanted was Rs.12,000 last year and Rs.13,500 now. His savings had grown, but the target had also moved.</p><p>For a moment he felt cheated. Then Gulloo tapped the notebook. "You cannot stop every price from rising. But you can stop being surprised. Track important prices. Save with a date. Learn where long-term money can grow better than cash."</p><p>Arjun made an Inflation Watchlist: canteen meal, phone recharge, bus pass, coaching books, and tablet price. He wrote last price, current price, and what changed.</p><p>On Sunday, he did one small action. He checked three prices he actually uses and wrote them down. The old Rs.100 note stayed in his notebook, but now it meant something different. It was not just money. It was a reminder that money has power, and power must be protected.</p><p>The next week, Arjun tried the watchlist properly. Canteen poha had moved from Rs.30 to Rs.40. His monthly recharge had gone from Rs.199 to Rs.249. A guidebook that was Rs.450 last year was now Rs.520. None of these changes felt dramatic alone. Together, they explained why his pocket money felt thinner even when the amount had not changed.</p><p>He showed the list to Vir, who immediately blamed the cafe. Arjun shook his head. "That is the trick. It is not one villain shop. It is many small prices moving at the same time." Mr. Inflation did not need to run. He only needed to walk quietly every month.</p><p>Arjun made one new rule: for goals more than three months away, he would check the price again before assuming the old number was still true. A goal without updated price was like a map with an old road.</p><p>Inflation still felt unfair. But it no longer felt invisible. Arjun had spotted the thief's footprints.</p></section>
+<section class="recap-section"><h2 class="section-title"><span class="title-icon">🧭</span>Story Visual Recap</h2><div class="recap-grid"><div class="recap-card"><b>Rs.150</b><strong>Old order</strong><span>Cold coffee and sandwich last year.</span></div>
+<div class="recap-card"><b>Rs.205</b><strong>New order</strong><span>Same order, higher price.</span></div>
+<div class="recap-card"><b>Rs.2,640</b><strong>Yearly bite</strong><span>Four times a month costs much more.</span></div></div></section>
+<section class="real-money-section"><h2 class="section-title"><span class="title-icon">🔎</span>Real Money Lens</h2><div class="real-lens"><div><h3>Prices move quietly</h3><p>Indian teens feel inflation through canteen meals, recharges, bus/local travel, coaching books, snacks, and gadgets. The first skill is noticing when the same life costs more.</p></div><div class="lens-board"><div class="lens-row"><span>Cold coffee</span><strong>Rs.80 -> Rs.110</strong></div>
+<div class="lens-row"><span>Sandwich</span><strong>Rs.70 -> Rs.95</strong></div>
+<div class="lens-row"><span>Monthly extra</span><strong>Rs.220</strong></div>
+<div class="lens-row"><span>Yearly extra</span><strong>Rs.2,640</strong></div></div></div></section>
+<section class="model-section"><h2 class="section-title"><span class="title-icon">🧩</span>The Purchasing Power Model</h2><div class="model-grid"><div class="model-card"><b>Same note</b><strong>Rs.100 remains Rs.100</strong><span>The printed number stays.</span></div>
+<div class="model-card"><b>Higher prices</b><strong>Items cost more</strong><span>The basket shrinks.</span></div>
+<div class="model-card"><b>Protect money</b><strong>Track, save, grow</strong><span>Long-term money needs a plan.</span></div></div></section>
+<section class="try-section"><div class="try-action"><div class="try-action-icon">⚡</div><div><h2>Try It Today</h2><p>Pick three things you buy often. Write last price, current price, and the difference. That is your personal inflation watchlist.</p></div><div class="try-pill">Spot the thief.</div></div></section>
+<section class="comic-section"><h2 class="section-title"><span class="title-icon">🎨</span>Inflation: Silent Thief: Comic Version Coming Soon</h2><p>The comic version will keep the same character, numbers, metaphor, and emotional arc as this lesson.</p><div class="comic-preview"><div class="comic-thumb"><div class="comic-thumb-card"><b>🌑</b><strong>The Silent Thief</strong><span>Arjun + Mr. Inflation</span></div></div><div class="comic-panel-grid"><div class="comic-panel" data-icon="1"><strong>Problem</strong><span>The money pressure appears in real life.</span></div><div class="comic-panel" data-icon="2"><strong>Guide</strong><span>The mentor shows the hidden money rule.</span></div><div class="comic-panel" data-icon="3"><strong>Action</strong><span>The teen makes one better choice.</span></div></div></div></section>
+<section class="model-section"><h2 class="section-title"><span class="title-icon">🎯</span>Skills You Build</h2><div class="skill-grid"><div class="skill-card"><b>1</b><strong>Notice price rise</strong><span>Compare old and current prices.</span></div>
+<div class="skill-card"><b>2</b><strong>Understand power</strong><span>Money value is what it can buy.</span></div>
+<div class="skill-card"><b>3</b><strong>Avoid surprise</strong><span>Track important teen costs.</span></div>
+<div class="skill-card"><b>4</b><strong>Protect savings</strong><span>Use dates and growth for long-term goals.</span></div></div></section>
+<section class="journey-section"><h2 class="section-title"><span class="title-icon">🗺️</span>Your 7-Day Journey</h2><div class="journey-road"><div class="day-card"><b>1</b><strong>What is Inflation</strong><span>Build the skill through one small action.</span></div>
+<div class="day-card"><b>2</b><strong>Purchasing Power</strong><span>Build the skill through one small action.</span></div>
+<div class="day-card"><b>3</b><strong>Why Prices Rise</strong><span>Build the skill through one small action.</span></div>
+<div class="day-card"><b>4</b><strong>Savings vs Inflation</strong><span>Build the skill through one small action.</span></div>
+<div class="day-card"><b>5</b><strong>Protecting Money</strong><span>Build the skill through one small action.</span></div>
+<div class="day-card"><b>6</b><strong>Inflation Hunt Challenge</strong><span>Challenge</span></div>
+<div class="day-card"><b>7</b><strong>Weekly Review</strong><span>Review</span></div></div></section>
+<section class="reflection-section"><h2 class="section-title"><span class="title-icon">💭</span>Reflection</h2><div class="reflection-grid"><div>Where could this show up in your own money life?</div><div>Which number in the lesson surprised you most?</div><div>What small action can you finish before Sunday?</div></div></section>
+<section class="resources-section"><h2 class="section-title"><span class="title-icon">🧰</span>Resources & Tools</h2><div class="resource-grid"><div class="resource-card"><div class="resource-icon">🌑</div><h4>Inflation Watchlist</h4><p>Track three prices you actually use.</p><a class="resource-cta" href="#">Preview Tool</a></div>
+<div class="resource-card"><div class="resource-icon">🧾</div><h4>Old Bill Finder</h4><p>Compare an old receipt with today's price.</p><a class="resource-cta" href="#">Preview Tool</a></div>
+<div class="resource-card"><div class="resource-icon">📈</div><h4>Goal Price Tracker</h4><p>Watch if your goal cost is moving.</p><a class="resource-cta" href="#">Preview Tool</a></div></div></section>
+</main><aside class="sidebar"><h3>Silent Thief Meter</h3><p>Compare old and new prices to see purchasing power shrink.</p><div class="preset-grid"><button type="button" class="active" data-a="150" data-b="205" data-c="4">Cafe order</button>
+<button type="button" class="" data-a="199" data-b="249" data-c="1">Recharge</button>
+<button type="button" class="" data-a="100" data-b="140" data-c="12">Canteen</button>
+<button type="button" class="" data-a="800" data-b="950" data-c="1">Books</button></div><div class="slider-row"><label for="old">Old price<span id="oldLabel"></span></label><input id="old" type="range" min="50" max="5000" step="10" value="150"></div>
+<div class="slider-row"><label for="new">New price<span id="newLabel"></span></label><input id="new" type="range" min="50" max="6000" step="10" value="205"></div>
+<div class="slider-row"><label for="times">Times/month<span id="timesLabel"></span></label><input id="times" type="range" min="1" max="30" step="1" value="4"></div><div class="widget-result"><div class="result-line status-line"><span>Result</span><strong id="statusOut">Ready</strong></div><div class="result-line"><span id="metricOne">Plan</span><strong id="metricOneOut">Rs.0</strong></div><div class="result-line"><span id="metricTwo">Monthly effect</span><strong id="metricTwoOut">Rs.0</strong></div><div class="bridge-meter"><div class="bridge-fill" id="bridgeFill"></div></div><div class="widget-tip" id="widgetTip">Move the sliders to test your plan.</div></div></aside></div>
+<section class="closing-ribbon"><span>Week 15 Complete!</span><strong>The silent thief becomes weaker when you learn to notice it.</strong></section><footer>Vishleshak Academy - The Money School - Week 15</footer>
+<script>
+const fmt=n=>'Rs.'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const inputs=[...document.querySelectorAll('.slider-row input')];
+const labels=Object.fromEntries(inputs.map(i=>[i.id,document.getElementById(i.id+'Label')]));
+function updateWidget(){
+  const vals=Object.fromEntries(inputs.map(i=>[i.id,Number(i.value)]));
+  inputs.forEach(i=>labels[i.id].textContent=i.id==='weeks'||i.id==='times'?i.value:fmt(i.value));
+  let a=0,b=0,status='Ready',tip='This plan is usable if you act before spending starts.',health=70;
+  if(vals.brick){ a=vals.brick*vals.weeks; b=vals.target-a; status=a>=vals.target?'Fort Built':'Building'; tip=a>=vals.target?'Your starter fort is ready. Protect it.':'Keep adding weekly bricks until the fort reaches target.'; health=Math.min(100,Math.max(8,a/vals.target*100)); }
+  else if(vals.income){ a=vals.income-vals.upgrade; b=vals.future; status=vals.upgrade>vals.income*.7?'Overinflated':vals.future>=vals.income*.3?'Controlled':'Watch It'; tip=status==='Overinflated'?'The upgrade balloon is too big. Save first or shrink the upgrade.':'New money should increase freedom, not only spending.'; health=Math.min(100,Math.max(8,(vals.future/Math.max(vals.income,1))*130)); }
+  else { a=vals.new-vals.old; b=a*vals.times; status=a>0?'Thief Spotted':'Stable'; tip='The extra monthly bite is the silent thief becoming visible.'; health=Math.min(100,Math.max(8,(a/Math.max(vals.new,1))*180)); }
+  document.getElementById('metricOneOut').textContent=fmt(a);
+  document.getElementById('metricTwoOut').textContent=fmt(Math.max(0,b));
+  document.getElementById('statusOut').textContent=status;
+  document.getElementById('widgetTip').textContent=tip;
+  document.getElementById('bridgeFill').style.width=health+'%';
+}
+document.querySelectorAll('.preset-grid button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.preset-grid button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const ids=inputs.map(i=>i.id);ids.forEach((id,idx)=>{inputs[idx].value=btn.dataset[String.fromCharCode(97+idx)]});updateWidget();}));
+inputs.forEach(i=>i.addEventListener('input',updateWidget)); updateWidget();
+</script>
+</body></html>

@@ -1,0 +1,1065 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 11: First Salary System | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --nav1: #0ea5e9;
+            --nav2: #7c3aed;
+            --nav3: #ec4899;
+            --nav4: #f97316;
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --violet: #6d28d9;
+            --gold: #fbbf24;
+            --mint: #10b981;
+            --rose: #be185d;
+            --ink: #201333;
+            --bg: #f1f5f9;
+            --soft: #f7f1ff;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31, 41, 55, .18);
+        }
+        .nav-brand { display: grid; gap: 0; }
+        .nav-logo { font-size: 28px; font-weight: 950; color: white; letter-spacing: -0.3px; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; line-height: 1.2; margin-top: 4px; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-right a {
+            color: white; text-decoration: none; font-weight: 850;
+            background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px; border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+            font-size: 20px; padding: 0 !important;
+        }
+        .hero-banner {
+            padding: 78px 70px 92px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 58% 20%, rgba(124,58,237,.58), transparent 28%),
+                radial-gradient(circle at 82% 34%, rgba(251,191,36,.18), transparent 24%),
+                radial-gradient(circle at 100% 95%, rgba(249,115,22,.34), transparent 34%),
+                linear-gradient(135deg, #2b174d 0%, #5b21b6 47%, #a21caf 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: ''; position: absolute; right: -50px; bottom: -115px;
+            width: 520px; height: 260px; border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative; z-index: 2; display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px; gap: 70px; align-items: center;
+            max-width: 1500px; margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex; padding: 9px 15px; border-radius: 999px;
+            background: rgba(27,16,48,.62); color: #ffed4e;
+            font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 { font-size: 68px; line-height: .98; max-width: 940px; margin-bottom: 22px; font-weight: 950; letter-spacing: 0; }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub { font-size: 20px; line-height: 1.55; max-width: 850px; color: rgba(255,255,255,.94); margin-bottom: 30px; }
+        .hero-tags { display: flex; gap: 12px; flex-wrap: wrap; overflow: visible; padding-bottom: 0; max-width: 1050px; }
+        .hero-tag {
+            white-space: nowrap; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.24);
+            border-radius: 999px; padding: 10px 15px; color: white; font-weight: 900; font-size: 13px;
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 315px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            padding: 28px 34px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: ''; position: absolute; inset: 20px; border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .machine-console {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 405px;
+            min-height: 260px;
+            display: grid;
+            place-items: center;
+        }
+        .console-body {
+            position: relative;
+            width: 360px;
+            max-width: 100%;
+            min-height: 210px;
+            border-radius: 34px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06)),
+                linear-gradient(180deg, rgba(49,46,129,.92), rgba(88,28,135,.86));
+            border: 2px solid rgba(255,255,255,.3);
+            box-shadow: 0 26px 52px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.08);
+            padding: 22px 18px 18px;
+            overflow: hidden;
+        }
+        .console-screen {
+            position: relative;
+            z-index: 3;
+            height: 76px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #fff7cc, #facc15);
+            border: 4px solid rgba(255,255,255,.82);
+            color: #2b174d;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-weight: 950;
+            box-shadow: 0 14px 28px rgba(0,0,0,.18), 0 0 30px rgba(250,204,21,.26);
+        }
+        .console-screen span { display: block; font-size: 11px; color: #713f12; text-transform: uppercase; letter-spacing: .6px; }
+        .console-screen strong { display: block; font-size: 25px; line-height: 1.05; }
+        .console-controls {
+            position: relative;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .console-flow {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            top: 78px;
+            width: calc(100% - 44px);
+            height: 82px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: .85;
+        }
+        .console-flow path {
+            fill: none;
+            stroke: rgba(250,204,21,.72);
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-dasharray: 4 14;
+            animation: salaryFlow 1.8s linear infinite;
+        }
+        @keyframes salaryFlow {
+            to { stroke-dashoffset: -36; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .console-flow path { animation: none; }
+        }
+        .console-slot {
+            min-height: 84px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.93);
+            color: #2b174d;
+            text-align: center;
+            padding: 13px 6px 9px;
+            font-weight: 950;
+            box-shadow: 0 14px 24px rgba(0,0,0,.18);
+            position: relative;
+            overflow: hidden;
+        }
+        .console-slot::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            top: 10px;
+            height: 12px;
+            border-radius: 999px;
+            background: #fef3c7;
+        }
+        .console-slot span { display: block; position: relative; z-index: 2; color: #7c3aed; font-size: 10px; text-transform: uppercase; }
+        .console-slot strong { display: block; position: relative; z-index: 2; margin-top: 18px; font-size: 12px; }
+        .console-slot small { display: block; position: relative; z-index: 2; margin-top: 3px; color: #92400e; font-size: 10px; font-weight: 950; }
+        .console-light {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #86efac;
+            box-shadow: 0 0 18px rgba(134,239,172,.85);
+            top: 13px;
+            z-index: 4;
+        }
+        .console-light.one { left: 30px; }
+        .console-light.two { left: 52px; background: #facc15; box-shadow: 0 0 18px rgba(250,204,21,.8); }
+        .console-light.three { left: 74px; background: #fb7185; box-shadow: 0 0 18px rgba(251,113,133,.7); }
+        .console-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -18px;
+            text-align: center;
+            color: #fff8c7;
+            font-weight: 950;
+            font-size: 17px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.22);
+        }
+        .page-grid {
+            display: grid; grid-template-columns: 1fr 400px; gap: 30px;
+            max-width: 1600px; padding: 45px 40px; margin: 0 auto;
+            align-items: start;
+            position: relative;
+            z-index: 3;
+        }
+        .content-col section { margin-bottom: 50px; }
+        .section-title { font-size: 34px; line-height: 1.08; font-weight: 950; margin-bottom: 24px; }
+        .story-section, .objectives-section, .days-section, .reflection-section, .resources-section {
+            background: white; border-radius: 24px; padding: 34px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.08); border: 1px solid #e5e7eb;
+        }
+        .story-section { border-top: 7px solid #7c3aed; border-left: 7px solid #fbbf24; }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-tour-hero {
+            background: linear-gradient(135deg, #2b174d, #7c3aed 58%, #f59e0b);
+            border-radius: 24px;
+            padding: 32px 34px;
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 26px;
+            align-items: center;
+            box-shadow: 0 18px 45px rgba(32,19,51,.16);
+        }
+        .story-tour-hero h3 { color: #ffed4e; font-size: 36px; line-height: 1.05; margin-bottom: 10px; font-weight: 950; }
+        .story-tour-hero p { color: rgba(255,255,255,.92); font-size: 18px; line-height: 1.6; }
+        .salary-card {
+            min-height: 150px;
+            border-radius: 22px;
+            background: rgba(255,255,255,.16);
+            border: 2px solid rgba(255,255,255,.24);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 22px;
+        }
+        .salary-card span { display: block; color: #ffed4e; text-transform: uppercase; font-size: 13px; font-weight: 950; letter-spacing: .7px; }
+        .salary-card strong { display: block; color: white; font-size: 44px; line-height: 1; margin-top: 8px; }
+        .story-content {
+            background: white;
+            border-radius: 0 0 24px 24px;
+            padding: 38px 46px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.08);
+            border-left: 7px solid #fbbf24;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .story-content p { font-size: 18px; color: #374151; margin-bottom: 18px; }
+        .story-content strong { color: #92400e; }
+        .salary-story-badge {
+            display: inline-flex;
+            border-radius: 999px;
+            padding: 8px 13px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 10px;
+        }
+        .visual-recap-section { background: white; }
+        .salary-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .salary-step {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 18px;
+            padding: 18px 14px;
+            text-align: center;
+            min-height: 142px;
+        }
+        .salary-step b {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: rgba(10,20,36,0.97);
+            color: #ffed4e;
+            margin: 0 auto 12px;
+            font-size: 18px;
+        }
+        .salary-step strong { display: block; color: #1b1030; font-size: 18px; font-weight: 950; line-height: 1.15; }
+        .salary-step p { color: #6b7280; font-weight: 850; font-size: 13px; line-height: 1.35; margin-top: 8px; }
+        .visual-board {
+            background: linear-gradient(135deg, #fff7ed, #fff);
+            border: 1px solid #fed7aa;
+            border-radius: 20px;
+            padding: 22px;
+        }
+        .visual-board h3 { color: #92400e; font-size: 24px; font-weight: 950; margin-bottom: 14px; }
+        .salary-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; background: white; }
+        .salary-table th {
+            background: #92400e;
+            color: white;
+            padding: 13px 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .salary-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #fef3c7;
+            font-weight: 850;
+            color: #374151;
+        }
+        .salary-table tr:last-child td { border-bottom: 0; background: #fffbeb; }
+        .real-money-section { background: transparent; }
+        .real-lens {
+            background: linear-gradient(135deg, #064e3b, #047857);
+            color: white;
+            border-radius: 24px;
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 28px;
+            align-items: center;
+            box-shadow: 0 18px 45px rgba(15,23,42,.1);
+        }
+        .real-lens h3 { color: #bbf7d0; font-size: 25px; font-weight: 950; margin-bottom: 10px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 17px; margin-bottom: 12px; }
+        .lens-visual { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
+        .lens-bar { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; font-weight: 900; }
+        .bar-track { height: 16px; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #facc15, #22c55e); }
+        .try-section { background: transparent; }
+        .try-card {
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-left: 8px solid #f59e0b;
+            border-radius: 20px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 72px 1fr 1.3fr;
+            gap: 18px;
+            align-items: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,.07);
+        }
+        .try-icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, #f59e0b, #be185d); color: white; font-size: 28px; font-weight: 950; }
+        .try-copy h2 { color: #92400e; font-size: 24px; line-height: 1.1; margin-bottom: 6px; }
+        .try-copy p { color: #4b5563; font-weight: 800; }
+        .try-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .try-step { background: white; border: 1px solid #fed7aa; border-radius: 14px; padding: 12px; color: #4b5563; font-weight: 800; font-size: 13px; }
+        .try-step span { display: block; color: #b45309; font-weight: 950; margin-bottom: 4px; }
+        .try-pill { display: inline-flex; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(10,20,36,0.97); color: #ffed4e; font-weight: 950; font-size: 13px; }
+        .learn-section { background: transparent; }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .learn-card {
+            background: white;
+            border: 1px solid #fed7aa;
+            border-bottom: 5px solid #f59e0b;
+            border-radius: 18px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,.06);
+        }
+        .learn-icon { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; margin: 0 auto 14px; background: linear-gradient(135deg, #f59e0b, #7c3aed); color: white; font-size: 32px; }
+        .learn-card h4 { color: #1b1030; font-size: 17px; line-height: 1.18; margin-bottom: 8px; }
+        .learn-card p { color: #6b7280; font-size: 14px; line-height: 1.45; font-weight: 750; }
+        .story-lead {
+            background: linear-gradient(135deg, #1b1030, #4c1d95 58%, #7c3aed);
+            border-radius: 22px; padding: 28px; color: white; margin-bottom: 26px;
+            display: grid; grid-template-columns: 1fr 230px; gap: 22px;
+        }
+        .story-lead h3 { color: #ffed4e; font-size: 30px; font-weight: 950; margin-bottom: 8px; }
+        .story-lead p { font-size: 17px; color: rgba(255,255,255,.9); }
+        .salary-pop {
+            background: rgba(255,255,255,.13); border: 2px solid rgba(255,255,255,.22);
+            border-radius: 20px; display: grid; place-items: center; text-align: center; padding: 18px;
+        }
+        .salary-pop span { color: #ffed4e; text-transform: uppercase; letter-spacing: .7px; font-size: 12px; font-weight: 900; }
+        .salary-pop strong { color: white; font-size: 38px; line-height: 1; }
+        .story-stack { display: grid; gap: 22px; }
+        .story-card {
+            background: #fff; border: 2px solid #fde68a; border-left: 7px solid #b45309;
+            border-radius: 20px; padding: 26px 28px; box-shadow: 0 8px 24px rgba(15,23,42,.06);
+        }
+        .story-badge {
+            display: inline-flex; border-radius: 999px; padding: 8px 12px;
+            background: #fff7ed; color: #9a3412; font-size: 13px; font-weight: 950;
+            text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;
+        }
+        .story-card h3 { font-size: 24px; line-height: 1.15; margin-bottom: 11px; font-weight: 950; }
+        .story-card p { font-size: 17px; color: #4b5563; margin-bottom: 13px; }
+        .quote-bubble {
+            background: #fffbeb; border-left: 5px solid #fbbf24; border-radius: 16px;
+            padding: 16px 18px; color: #713f12; font-weight: 850;
+        }
+        .money-moment {
+            background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+            border: 2px solid #fed7aa; border-radius: 22px; padding: 28px;
+        }
+        .money-moment h3 { color: #92400e; font-size: 25px; font-weight: 950; margin-bottom: 18px; }
+        .money-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+        .money-chip { background: white; border: 2px solid #fed7aa; border-radius: 16px; padding: 15px; }
+        .money-chip span { display: block; color: #92400e; font-size: 12px; text-transform: uppercase; font-weight: 900; }
+        .money-chip strong { display: block; color: #1b1030; font-size: 22px; font-weight: 950; }
+        .story-highlight { background: white; border-left: 5px solid #10b981; border-radius: 14px; padding: 16px; color: #064e3b; font-weight: 850; }
+        .mission-box { background: linear-gradient(135deg, #1b1030, #b45309); color: white; border-radius: 22px; padding: 28px; }
+        .mission-box h3 { color: #ffed4e; font-size: 28px; margin-bottom: 16px; }
+        .mission-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .mission-step { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 14px; font-weight: 850; }
+        .comic-section {
+            background:
+                radial-gradient(circle at 86% 8%, rgba(251,191,36,.2), transparent 24%),
+                linear-gradient(135deg, #0f172a, #1b1030 56%, #312e81);
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .comic-card {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .comic-preview {
+            height: 150px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)),
+                radial-gradient(circle at 42% 36%, rgba(251,191,36,.7), transparent 18%);
+            border: 1px solid rgba(255,255,255,.2);
+            display: grid;
+            place-items: center;
+            font-size: 54px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+        }
+        .comic-badge { background: rgba(251,191,36,.18); color: #ffed4e; }
+        .comic-section h2 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; color: #ffed4e; }
+        .comic-section p { color: rgba(255,255,255,.86); font-size: 16px; max-width: 780px; }
+        .comic-dots { display: flex; gap: 8px; margin-top: 18px; }
+        .comic-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.28);
+            display: inline-block;
+        }
+        .comic-dots span:first-child { background: #ffed4e; width: 32px; border-radius: 999px; }
+        .objectives-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .objective-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; }
+        .obj-icon { height: 90px; display: grid; place-items: center; background: #fff7ed; border-radius: 18px; font-size: 38px; margin-bottom: 14px; }
+        .objective-card h4 { font-size: 17px; margin-bottom: 8px; }
+        .objective-card p { color: #6b7280; font-size: 14px; }
+        .days-section {
+            padding: 30px 34px 34px;
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(16,185,129,.12), transparent 18%),
+                radial-gradient(circle at 86% 12%, rgba(251,191,36,.18), transparent 20%),
+                linear-gradient(135deg, #fff7ed, #fff 48%, #fef3c7);
+            border: 1px solid #f8d28b;
+        }
+        .days-section::after {
+            content: 'SYSTEM';
+            position: absolute;
+            right: 38px;
+            top: 26px;
+            font-size: 58px;
+            opacity: .13;
+        }
+        .days-section .section-title { margin-bottom: 34px; }
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 12px;
+            align-items: stretch;
+            position: relative;
+            padding-top: 68px;
+        }
+        .salary-route {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            top: 8px;
+            width: 92%;
+            height: 72px;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .salary-route path {
+            fill: none;
+            stroke: rgba(180,83,9,.34);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 4 16;
+            animation: salaryFlow 1.8s linear infinite;
+        }
+        .day-card {
+            position: relative;
+            z-index: 1;
+            display: block;
+            padding-top: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            overflow: visible;
+            min-height: 0;
+            box-shadow: none;
+        }
+        .day-card:nth-of-type(6) .day-card-body, .day-card:nth-of-type(7) .day-card-body {
+            border-color: #fbbf24;
+            background: rgba(255,251,235,.92);
+            box-shadow: 0 14px 28px rgba(245,158,11,.14);
+        }
+        .day-card-header {
+            position: absolute;
+            top: -64px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #78350f, #f59e0b);
+            color: white;
+            width: 54px;
+            height: 54px;
+            min-height: 0;
+            border-radius: 18px;
+            border: 5px solid white;
+            font-size: 18px;
+            font-weight: 950;
+            box-shadow: 0 16px 32px rgba(120,53,15,.22);
+        }
+        .day-card:nth-of-type(2) .day-card-header { top: -72px; }
+        .day-card:nth-of-type(3) .day-card-header { top: -60px; }
+        .day-card:nth-of-type(4) .day-card-header { top: -74px; }
+        .day-card:nth-of-type(5) .day-card-header { top: -62px; }
+        .day-card:nth-of-type(6) .day-card-header { top: -76px; }
+        .day-card:nth-of-type(7) .day-card-header {
+            top: -64px;
+            background: linear-gradient(135deg, #f59e0b, #be185d);
+        }
+        .day-card-body {
+            min-height: 138px;
+            height: 100%;
+            padding: 15px 12px 13px;
+            background: rgba(255,255,255,.78);
+            border: 1px dashed #fed7aa;
+            border-radius: 18px;
+            box-shadow: 0 12px 24px rgba(80,44,13,.07);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+        }
+        .day-label { color: #b45309; font-size: 10px; font-weight: 950; text-transform: uppercase; }
+        .day-title { font-size: 14px; line-height: 1.2; font-weight: 950; margin-bottom: 5px; }
+        .day-desc { color: #6b7280; font-size: 12px; line-height: 1.32; margin-top: auto; }
+        .recap-section {
+            background: linear-gradient(135deg, #78350f, #f59e0b);
+            color: white; border-radius: 24px; padding: 34px; position: relative; overflow: hidden;
+        }
+        .recap-section h2 { font-size: 34px; margin-bottom: 24px; }
+        .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .recap-item { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 15px; font-weight: 850; display: flex; gap: 10px; }
+        .reflection-section { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .reflection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .reflection-item { background: white; border-radius: 14px; padding: 16px; color: #065f46; font-weight: 850; }
+        .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .resource-card {
+            background: white;
+            border: 1px solid #eadcf8;
+            border-top: 5px solid #7c3aed;
+            border-bottom: 5px solid #f59e0b;
+            border-radius: 22px;
+            padding: 26px 24px 24px;
+            text-align: center;
+            box-shadow: 0 14px 34px rgba(32,19,51,.06);
+        }
+        .resource-icon {
+            width: 124px;
+            height: 104px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            background:
+                radial-gradient(circle at 50% 36%, rgba(250,204,21,.2), transparent 42%),
+                linear-gradient(135deg, #fff7ed, #f5f3ff);
+            border-radius: 24px;
+            font-size: 46px;
+            box-shadow: inset 0 0 0 1px rgba(124,58,237,.08);
+        }
+        .resource-card h4 { font-size: 20px; line-height: 1.2; margin-bottom: 10px; }
+        .resource-card p { color: #5f5872; font-size: 15px; line-height: 1.55; }
+        .resource-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #7c3aed, #be185d);
+            color: white;
+            border: 0;
+            font-size: 13px;
+            font-weight: 950;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(124,58,237,.18);
+        }
+        .closing-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+            border-radius: 24px; padding: 50px; text-align: center; color: white;
+            box-shadow: 0 20px 55px rgba(124,58,237,0.35); position: relative; overflow: hidden;
+        }
+        .closing-section::before { content: 'SYSTEM'; position: absolute; right: 40px; bottom: 20px; font-size: 64px; opacity: 0.12; }
+        .closing-section p { font-size: 16px; font-weight: 700; opacity: 0.85; margin-bottom: 14px; position: relative; z-index: 2; }
+        .closing-section .tagline { font-size: 26px; font-weight: 900; color: #ffed4e; position: relative; z-index: 2; }
+        .calc-sticky { position: sticky; top: 90px; }
+        .salary-tool {
+            background: white;
+            border-radius: 24px;
+            padding: 0 30px 18px;
+            border: 4px solid #7c3aed;
+            box-shadow: 0 18px 45px rgba(15,23,42,.1);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .salary-tool::-webkit-scrollbar { width: 8px; }
+        .salary-tool::-webkit-scrollbar-track { background: #f5f3ff; border-radius: 999px; }
+        .salary-tool::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 999px; }
+        .salary-tool::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            height: 132px;
+            background:
+                radial-gradient(circle at 84% 20%, rgba(250,204,21,.24), transparent 32%),
+                linear-gradient(135deg, #241033, #7c3aed 58%, #f59e0b);
+            z-index: 0;
+        }
+        .tool-head, .tool-row, .result-box, .split-status, .tool-note { position: relative; z-index: 1; }
+        .tool-head {
+            color: white;
+            padding: 26px 0 18px;
+            margin-bottom: 14px;
+        }
+        .tool-kicker { font-size: 12px; font-weight: 950; text-transform: uppercase; letter-spacing: .8px; color: rgba(255,255,255,.78); }
+        .salary-tool h3 { font-size: 27px; color: #ffed4e; margin-bottom: 8px; line-height: 1.08; }
+        .tool-subtitle { color: rgba(255,255,255,.86); font-size: 13px; font-weight: 750; max-width: 290px; line-height: 1.35; }
+        .tool-row { margin-bottom: 13px; }
+        .tool-row label { display: flex; justify-content: space-between; font-weight: 850; color: #374151; font-size: 14px; margin-bottom: 6px; }
+        .tool-row input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 2px solid #ddd6fe;
+            font: inherit;
+            font-weight: 800;
+            color: #2b174d;
+            background: #fbfaff;
+        }
+        .tool-row input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.12); }
+        .result-box {
+            background:
+                radial-gradient(circle at 90% 12%, rgba(250,204,21,.24), transparent 30%),
+                linear-gradient(135deg, #f5f3ff, #fff7ed);
+            border: 2px solid #ddd6fe;
+            border-radius: 18px;
+            padding: 14px;
+            margin: 16px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .result-line {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+            padding: 12px 14px;
+            border-bottom: 0;
+            border-radius: 14px;
+            background: white;
+            border: 1px solid rgba(124,58,237,.12);
+            font-weight: 850;
+            box-shadow: 0 8px 18px rgba(32,19,51,.05);
+        }
+        .result-line.main-result {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #241033, #7c3aed);
+            border-color: rgba(255,255,255,.12);
+            padding: 17px 16px;
+            box-shadow: 0 14px 28px rgba(124,58,237,.2);
+        }
+        .result-line span { color: #6d28d9; text-transform: uppercase; font-size: 11px; letter-spacing: .6px; font-weight: 950; }
+        .result-line strong { color: #201333; font-size: 21px; line-height: 1.05; }
+        .main-result span { color: #ffed4e; }
+        .main-result strong { color: white; font-size: 32px; }
+        .split-status {
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 16px;
+            padding: 13px;
+            font-weight: 900;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        .split-status.warning { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+        .split-verdict {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 5px 10px;
+            background: white;
+            color: #4c1d95;
+            font-size: 11px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-bottom: 7px;
+            box-shadow: 0 8px 18px rgba(32,19,51,.06);
+        }
+        .tool-note { color: #6b7280; font-size: 13px; margin-top: 10px; }
+        footer { background: rgba(15,36,56,0.97); color: #d8c8ff; padding: 24px 50px; }
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .calc-sticky { position: static; }
+            .objectives-grid, .money-grid { grid-template-columns: repeat(2,1fr); }
+            .days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-sub { font-size: 16px; }
+            .hero-visual { min-height: 285px; padding: 24px 18px; }
+            .machine-console { min-height: 240px; }
+            .console-body { min-height: 205px; padding: 20px 12px 14px; }
+            .console-controls { gap: 8px; }
+            .console-slot { min-height: 78px; padding-left: 4px; padding-right: 4px; }
+            .console-slot strong { font-size: 10px; }
+            .page-grid { padding: 28px 18px; }
+            .story-lead, .comic-card, .objectives-grid, .money-grid, .mission-list, .recap-grid, .reflection-grid, .resources-grid { grid-template-columns: 1fr; }
+            .days-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 54px; }
+            .salary-route { display: none; }
+            .day-card { padding-top: 54px; }
+            .day-card-header,
+            .day-card:nth-of-type(2) .day-card-header,
+            .day-card:nth-of-type(3) .day-card-header,
+            .day-card:nth-of-type(4) .day-card-header,
+            .day-card:nth-of-type(5) .day-card-header,
+            .day-card:nth-of-type(6) .day-card-header,
+            .day-card:nth-of-type(7) .day-card-header {
+                top: 0;
+                width: 50px;
+                height: 50px;
+                font-size: 17px;
+            }
+            .day-card-body { min-height: 132px; }
+        }
+        @media (max-width: 520px) {
+            .days-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-10-subscription-audit-hybrid.html" title="Previous week">&larr;</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-12-flexible-money-rules-hybrid.html" title="Next week">&rarr;</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <div class="hero-content">
+        <div>
+            <div class="week-badge">Week 11 - First Salary System</div>
+            <h1>First Salary System:<br><span>The Salary Machine</span></h1>
+            <p class="hero-sub">Didi receives her first salary and learns that freedom feels better when every rupee has a job before the month begins.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">Salary Day Split</span>
+                <span class="hero-tag">Four Money Cups</span>
+                <span class="hero-tag">Future Money First</span>
+                <span class="hero-tag">Treat Rule</span>
+                <span class="hero-tag">Weekly Review</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Salary machine console splitting salary into four money chambers">
+            <div class="machine-console">
+                <div class="console-body">
+                    <span class="console-light one"></span>
+                    <span class="console-light two"></span>
+                    <span class="console-light three"></span>
+                    <div class="console-screen"><div><span>Salary Loaded</span><strong>Rs.30,000</strong></div></div>
+                    <svg class="console-flow" viewBox="0 0 320 82" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M160 0 C78 28 44 38 34 82"></path>
+                        <path d="M160 0 C116 28 112 42 112 82"></path>
+                        <path d="M160 0 C204 28 208 42 208 82"></path>
+                        <path d="M160 0 C242 28 276 38 286 82"></path>
+                    </svg>
+                    <div class="console-controls">
+                        <div class="console-slot"><span>Need 50%</span><strong>Survival</strong><small>Rs.15k</small></div>
+                        <div class="console-slot"><span>Future 20%</span><strong>Save First</strong><small>Rs.6k</small></div>
+                        <div class="console-slot"><span>Joy 25%</span><strong>Treat</strong><small>Rs.7.5k</small></div>
+                        <div class="console-slot"><span>Family 5%</span><strong>Give</strong><small>Rs.1.5k</small></div>
+                    </div>
+                </div>
+                <div class="console-caption">Split first. Spend second.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-grid">
+    <div class="content-col">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title" style="color:#b45309;">The Full Story</h2>
+            <div class="story-tour-hero">
+                <div>
+                    <h3>The Salary Machine Starts</h3>
+                    <p>Didi's first salary feels huge for three seconds. Then dinner, treats, family, and future all ask for a share.</p>
+                </div>
+                <div class="salary-card"><span>First salary</span><strong>Rs.30,000</strong></div>
+            </div>
+            <div class="story-content">
+                <p><strong>Didi's phone buzzed at 9:12 in the morning.</strong> Salary credited: Rs.30,000. For three seconds, she just stared at the screen. Then she smiled so wide that even Arjun noticed from across the breakfast table.</p>
+                <p>By lunch, the salary had already become a group project. Office friends wanted dinner. Her cart still had sneakers. Maa had quietly liked a saree. Even the canteen uncle said, "First salary? Treat toh banta hai."</p>
+                <div class="story-highlight">Salary rule: split first, spend second. Freedom feels better when every rupee has a job.</div>
+                <div class="salary-story-badge">The old lesson returns</div>
+                <p>At dinner, Arjun opened his Budget Basics notes. "Maa's 50-30-20 rule still works," he said. Papa added one first-salary twist: Didi could keep a small family pocket too.</p>
+                <p>They drew four cups: needs, joy, future, and family. Needs would protect the month. Joy would make the salary feel human. Future would move first. Family would become a small thank-you, not a pressure trap.</p>
+                <div class="salary-story-badge">The temptation test</div>
+                <p>The next morning, Didi almost bought sneakers before splitting anything. Then she paused. Rs.4,999 was not wrong, but paying before planning would make every other decision noisy.</p>
+                <p>She moved Rs.6,000 to future first. She kept Rs.15,000 for needs, Rs.7,500 for joy, and Rs.1,500 for family. Dinner still happened. The treat still felt fun. But the salary no longer felt like a race.</p>
+                <p><strong>That night, Didi wrote one line:</strong> my first salary is not for proving I can spend. It is for proving I can build.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title" style="color:#b45309;">Story Visual Recap</h2>
+            <div class="salary-path">
+                <div class="salary-step"><b>1</b><strong>Salary arrives</strong><p>Do not let excitement spend first.</p></div>
+                <div class="salary-step"><b>2</b><strong>Split cups</strong><p>Needs, joy, future, and family.</p></div>
+                <div class="salary-step"><b>3</b><strong>Future first</strong><p>Move savings before upgrades.</p></div>
+                <div class="salary-step"><b>4</b><strong>Review weekly</strong><p>Keep the machine alive.</p></div>
+            </div>
+            <div class="visual-board">
+                <h3>Didi's Rs.30,000 Salary Split</h3>
+                <table class="salary-table">
+                    <thead><tr><th>Money Cup</th><th>Share</th><th>Amount</th><th>Job</th></tr></thead>
+                    <tbody>
+                        <tr><td>Needs</td><td>50%</td><td>Rs.15,000</td><td>Rent, travel, food, must-pay bills</td></tr>
+                        <tr><td>Joy</td><td>25%</td><td>Rs.7,500</td><td>Dinner, clothes, small treats</td></tr>
+                        <tr><td>Future</td><td>20%</td><td>Rs.6,000</td><td>Savings, goals, emergency buffer</td></tr>
+                        <tr><td>Family</td><td>5%</td><td>Rs.1,500</td><td>Thank-you pocket without pressure</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title" style="color:#047857;">Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>First salary feels big until life starts asking</h3>
+                    <p>A salary does not disappear in one dramatic mistake. It usually leaks through upgrades, treats, rides, food apps, and "I deserve this" moments.</p>
+                    <p>The Salary Machine keeps joy alive while protecting needs and future money.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-bar"><span>Excitement</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+                    <div class="lens-bar"><span>Planning</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div></div>
+                    <div class="lens-bar"><span>Future</span><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">&#128176;</div>
+                <div class="try-copy">
+                    <h2>Try It Today: Salary Split Check</h2>
+                    <p>Use the calculator with Rs.30,000 or any income number. Make the cups add to exactly 100%.</p>
+                    <div class="try-pill">Split first. Spend second.</div>
+                </div>
+                <div class="try-steps">
+                    <div class="try-step"><span>1. Enter</span>Put in one salary or pocket-money amount.</div>
+                    <div class="try-step"><span>2. Split</span>Give needs, joy, future, and family a share.</div>
+                    <div class="try-step"><span>3. Fix</span>Adjust until the total becomes 100%.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <div class="comic-card">
+                <div class="comic-preview" aria-label="Comic coming soon preview">&#128188;</div>
+                <div>
+                    <span class="story-badge comic-badge">Week 11 Comic</span>
+                    <h2>First Salary System: Comic Version Coming Soon</h2>
+                    <p>Coming soon: a 7-page comic recap where Didi turns her first salary into a calm monthly machine.</p>
+                    <div class="comic-dots" aria-label="Comic page preview dots">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title" style="color:#b45309;">&#127919; What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">&#128176;</div><h4>Salary Day Split</h4><p>Split income before the month starts making noise.</p></div>
+                <div class="learn-card"><div class="learn-icon">&#129371;</div><h4>Four Money Cups</h4><p>Needs, joy, future, and family each get a clear job.</p></div>
+                <div class="learn-card"><div class="learn-icon">&#128200;</div><h4>Future Money First</h4><p>Move savings before upgrades and random spending.</p></div>
+                <div class="learn-card"><div class="learn-icon">&#127881;</div><h4>Treat Rule</h4><p>Enjoy money without letting treats control the salary.</p></div>
+            </div>
+        </section>
+        <section class="days-section">
+            <h2 class="section-title" style="color:#b45309;">&#128197; Your 7-Day Journey</h2>
+            <div class="days-grid">
+                <svg class="salary-route" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M24 48 C150 16 246 58 356 32 S520 8 638 36 S820 62 960 22"></path>
+                </svg>
+                <div class="day-card"><div class="day-card-header">1</div><div class="day-card-body"><div class="day-label">Day 1</div><div class="day-title">Salary Day Split</div><div class="day-desc">Split before spending.</div></div></div>
+                <div class="day-card"><div class="day-card-header">2</div><div class="day-card-body"><div class="day-label">Day 2</div><div class="day-title">Four Money Cups</div><div class="day-desc">Need, future, joy, family.</div></div></div>
+                <div class="day-card"><div class="day-card-header">3</div><div class="day-card-body"><div class="day-label">Day 3</div><div class="day-title">Future Money First</div><div class="day-desc">Save before upgrades.</div></div></div>
+                <div class="day-card"><div class="day-card-header">4</div><div class="day-card-body"><div class="day-label">Day 4</div><div class="day-title">Treat Rule</div><div class="day-desc">Celebrate with a limit.</div></div></div>
+                <div class="day-card"><div class="day-card-header">5</div><div class="day-card-body"><div class="day-label">Day 5</div><div class="day-title">Invisible Responsibilities</div><div class="day-desc">Catch tiny fixed leaks.</div></div></div>
+                <div class="day-card"><div class="day-card-header">6</div><div class="day-card-body"><div class="day-label">Day 6</div><div class="day-title">Challenge</div><div class="day-desc">Build your split.</div></div></div>
+                <div class="day-card"><div class="day-card-header">7</div><div class="day-card-body"><div class="day-label">Day 7 - Review</div><div class="day-title">Week 11 Complete!</div><div class="day-desc">Tune the system for your next salary cycle.</div></div></div>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <h2>&#128188; Week 11 Complete: Salary Machine Started</h2>
+            <div class="recap-grid">
+                <div class="recap-item"><span>&#9989;</span><span>Salary should be split on day one, not rescued at month-end</span></div>
+                <div class="recap-item"><span>&#128200;</span><span>Future money moves first, before random spending begins</span></div>
+                <div class="recap-item"><span>&#127881;</span><span>Joy money is allowed, but planned with a clear limit</span></div>
+                <div class="recap-item"><span>&#128197;</span><span>A weekly review keeps the salary machine alive</span></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title" style="color:#047857;">&#129300; Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-item">What would you do first if Rs.30,000 landed today?</div>
+                <div class="reflection-item">Which money cup is easiest for you to ignore?</div>
+                <div class="reflection-item">What treat would still feel meaningful after one month?</div>
+                <div class="reflection-item">What weekly check can stop salary chaos early?</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title" style="color:#b45309;">&#128295; Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">&#128221;</div><h4>Salary Split Sheet</h4><p>Write income, must-pay expenses, future money, joy, and family/giving.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">&#127873;</div><h4>Treat Planner</h4><p>Choose one memorable first-salary treat without random spending.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">&#128197;</div><h4>Sunday Review</h4><p>Check the machine weekly and adjust before the month slips.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <p>Week 11 Complete!</p>
+            <div class="tagline">Your Salary Machine is ready. First split. Then celebrate.</div>
+        </section>
+    </div>
+
+    <aside class="calc-sticky">
+        <div class="salary-tool">
+            <div class="tool-head">
+                <div class="tool-kicker">Salary Machine Console</div>
+                <h3>Salary Split Calculator</h3>
+                <div class="tool-subtitle">Give every rupee a job before the month starts.</div>
+            </div>
+            <div class="tool-row">
+                <label><span>Salary</span><span>Rs.</span></label>
+                <input id="salary" type="number" value="30000" min="0">
+            </div>
+            <div class="tool-row"><label><span>Survival %</span><span id="survivalPctLabel">50%</span></label><input id="survivalPct" type="number" value="50" min="0" max="100"></div>
+            <div class="tool-row"><label><span>Future %</span><span id="futurePctLabel">20%</span></label><input id="futurePct" type="number" value="20" min="0" max="100"></div>
+            <div class="tool-row"><label><span>Joy %</span><span id="joyPctLabel">25%</span></label><input id="joyPct" type="number" value="25" min="0" max="100"></div>
+            <div class="tool-row"><label><span>Family/Giving %</span><span id="familyPctLabel">5%</span></label><input id="familyPct" type="number" value="5" min="0" max="100"></div>
+            <div class="result-box">
+                <div class="result-line main-result"><span>Salary Loaded</span><strong id="salaryLoadedAmt">Rs.30,000</strong></div>
+                <div class="result-line"><span>Survival</span><strong id="survivalAmt">Rs.15,000</strong></div>
+                <div class="result-line"><span>Future</span><strong id="futureAmt">Rs.6,000</strong></div>
+                <div class="result-line"><span>Joy</span><strong id="joyAmt">Rs.7,500</strong></div>
+                <div class="result-line"><span>Family</span><strong id="familyAmt">Rs.1,500</strong></div>
+            </div>
+            <div class="split-status" id="splitStatus">
+                <div class="split-verdict" id="splitVerdict">Perfect Split</div>
+                <div id="splitCopy">Your salary machine uses exactly 100%.</div>
+            </div>
+            <p class="tool-note">Example split only. Adjust percentages to match real life.</p>
+        </div>
+    </aside>
+</div>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+function money(n) {
+    return 'Rs.' + Math.round(n).toLocaleString('en-IN');
+}
+function calcSplit() {
+    const salary = Number(document.getElementById('salary').value || 0);
+    const fields = ['survival', 'future', 'joy', 'family'];
+    let totalPct = 0;
+    document.getElementById('salaryLoadedAmt').textContent = money(salary);
+    fields.forEach(name => {
+        const pctEl = document.getElementById(name + 'Pct');
+        const pct = Number(pctEl.value || 0);
+        totalPct += pct;
+        document.getElementById(name + 'PctLabel').textContent = pct + '%';
+        document.getElementById(name + 'Amt').textContent = money(salary * pct / 100);
+    });
+    const status = document.getElementById('splitStatus');
+    const verdict = document.getElementById('splitVerdict');
+    const copy = document.getElementById('splitCopy');
+    if (totalPct === 100) {
+        status.className = 'split-status';
+        verdict.textContent = 'Perfect Split';
+        copy.textContent = 'Your salary machine uses exactly 100%. Split first, spend second.';
+    } else {
+        status.className = 'split-status warning';
+        verdict.textContent = totalPct > 100 ? 'Overloaded' : 'Unassigned Money';
+        copy.textContent = 'Your split is ' + totalPct + '%. Adjust the cups until the total is 100%.';
+    }
+}
+['salary','survivalPct','futurePct','joyPct','familyPct'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calcSplit);
+});
+calcSplit();
+</script>
+</body>
+</html>
+
+

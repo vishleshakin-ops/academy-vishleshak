@@ -1,0 +1,1561 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 7: Bank Account Basics | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --violet: #7c3aed;
+            --indigo: #4338ca;
+            --gold: #fbbf24;
+            --amber: #f59e0b;
+            --teal: #14b8a6;
+            --green: #10b981;
+            --ink: #201333;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31, 41, 55, .18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; color: white; letter-spacing: -0.3px; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 850;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            padding: 0 !important;
+        }
+        .hero-banner {
+            padding: 78px 70px 92px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 58% 20%, rgba(67,56,202,.58), transparent 28%),
+                radial-gradient(circle at 82% 34%, rgba(20,184,166,.22), transparent 24%),
+                radial-gradient(circle at 100% 95%, rgba(251,191,36,.34), transparent 34%),
+                linear-gradient(135deg, #1b1030 0%, #4338ca 52%, #14b8a6 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -115px;
+            width: 520px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px;
+            gap: 70px;
+            align-items: center;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.62);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 {
+            font-size: 68px;
+            line-height: .98;
+            max-width: 940px;
+            margin-bottom: 22px;
+            font-weight: 950;
+            letter-spacing: 0;
+        }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub {
+            font-size: 20px;
+            line-height: 1.55;
+            max-width: 850px;
+            color: rgba(255,255,255,.94);
+            margin-bottom: 30px;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow: visible;
+            padding-bottom: 0;
+            max-width: 1030px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.08);
+            border: 2px solid rgba(255,255,255,.28);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.08);
+            backdrop-filter: blur(8px);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 315px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            padding: 28px 34px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .bank-card {
+            width: 100%;
+            max-width: 405px;
+            min-height: 250px;
+            position: relative;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 20% 82%, rgba(250,204,21,.24), transparent 25%),
+                radial-gradient(circle at 88% 18%, rgba(20,184,166,.24), transparent 24%),
+                linear-gradient(145deg, #081225 0%, #13294b 48%, #0f766e 100%);
+            color: #2b174d;
+            border: 5px solid rgba(255,255,255,.88);
+            box-shadow: 0 26px 52px rgba(0,0,0,.25), inset 0 0 0 2px rgba(67,56,202,.14);
+            padding: 22px 24px 18px;
+            overflow: hidden;
+            z-index: 2;
+        }
+        .bank-card::after {
+            content: '';
+            position: absolute;
+            right: -58px;
+            bottom: -78px;
+            width: 230px;
+            height: 190px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            z-index: 1;
+        }
+        .bank-card::before {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border: 2px solid rgba(255,255,255,.16);
+            border-radius: 22px;
+        }
+        .bank-title {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: 950;
+            color: #bbf7d0;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            box-shadow: 0 10px 20px rgba(2,6,23,.12);
+        }
+        .bank-title::after {
+            content: 'LIVE';
+            margin-left: 8px;
+            color: #0f172a;
+            background: #bbf7d0;
+            border-radius: 999px;
+            padding: 2px 7px;
+            font-size: 9px;
+            letter-spacing: .5px;
+        }
+        .money-drawer {
+            position: absolute;
+            left: 26px;
+            bottom: 34px;
+            z-index: 5;
+            width: 76px;
+            height: 54px;
+            border-radius: 18px 18px 24px 24px;
+            background:
+                radial-gradient(circle at 24% 18%, rgba(255,255,255,.65), transparent 18%),
+                linear-gradient(135deg, #fef3c7, #f59e0b);
+            border: 4px solid rgba(255,255,255,.94);
+            box-shadow: 0 18px 34px rgba(120,53,15,.22);
+            transform: rotate(-5deg);
+        }
+        .money-drawer::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            top: 22px;
+            height: 22px;
+            border-radius: 999px;
+            border: 3px solid rgba(120,53,15,.2);
+        }
+        .money-drawer::after {
+            content: '';
+            position: absolute;
+            left: 11px;
+            right: 11px;
+            bottom: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.42);
+        }
+        .bank-building {
+            position: absolute;
+            right: 34px;
+            top: 62px;
+            width: 260px;
+            height: 142px;
+            z-index: 5;
+        }
+        .bank-roof {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            top: 0;
+            height: 40px;
+            clip-path: polygon(50% 0, 100% 92%, 0 92%);
+            background:
+                linear-gradient(135deg, #6366f1, #14b8a6);
+            border-bottom: 4px solid rgba(255,255,255,.82);
+            filter: drop-shadow(0 10px 14px rgba(15,23,42,.12));
+        }
+        .bank-body {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            top: 36px;
+            height: 106px;
+            border-radius: 22px;
+            background: rgba(255,255,255,.94);
+            border: 3px solid rgba(255,255,255,.66);
+            box-shadow: 0 18px 34px rgba(2,6,23,.18);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            padding: 16px 14px 13px;
+        }
+        .bank-body::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 9px;
+            width: 28px;
+            height: 22px;
+            transform: translateX(-50%);
+            border-radius: 10px 10px 0 0;
+            background: linear-gradient(135deg, #312e81, #14b8a6);
+            opacity: .18;
+        }
+        .bank-room {
+            position: relative;
+            z-index: 2;
+            border-radius: 13px;
+            background: #f8fafc;
+            border: 1px solid #c7d2fe;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-weight: 950;
+            font-size: 12px;
+            line-height: 1.1;
+            color: #1e1b4b;
+        }
+        .bank-room span { display: block; color: #0f766e; font-size: 10px; text-transform: uppercase; }
+        .money-path { display: none; }
+        .money-path path {
+            fill: none;
+            stroke: rgba(250,204,21,.88);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 3 15;
+            animation: moneyMove 1.8s linear infinite;
+        }
+        @keyframes moneyMove { to { stroke-dashoffset: -36; } }
+        @media (prefers-reduced-motion: reduce) {
+            .money-path path, .coin-dot { animation: none; }
+        }
+        .coin-dot {
+            position: absolute;
+            z-index: 6;
+            left: 46px;
+            bottom: 48px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #2b174d;
+            background: radial-gradient(circle at 34% 30%, #fff7ed, #facc15 55%, #d97706);
+            border: 4px solid white;
+            font-weight: 950;
+            box-shadow: 0 12px 22px rgba(80,44,13,.2);
+            animation: coinPulse 1.8s ease-in-out infinite;
+        }
+        .route-coin { display: none; }
+        .route-coin.one { left: 108px; bottom: 92px; animation-delay: .15s; }
+        .route-coin.two { left: 142px; bottom: 106px; animation-delay: .35s; }
+        .route-coin.three { left: 176px; bottom: 101px; animation-delay: .55s; }
+        @keyframes coinPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .bank-amount {
+            position: absolute;
+            left: 24px;
+            top: 72px;
+            z-index: 7;
+            background: rgba(15,36,56,0.97);
+            color: #ffed4e;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 950;
+            box-shadow: 0 12px 22px rgba(43,23,77,.24);
+        }
+        .bank-lock {
+            position: absolute;
+            right: 32px;
+            top: 26px;
+            z-index: 8;
+            width: 46px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(15,36,56,0.97);
+            color: #ffed4e;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            box-shadow: 0 14px 26px rgba(43,23,77,.22);
+        }
+        .bank-lock::before {
+            content: '';
+            position: absolute;
+            top: -18px;
+            width: 24px;
+            height: 24px;
+            border-radius: 999px 999px 0 0;
+            border: 5px solid #2b174d;
+            border-bottom: 0;
+        }
+        .home-caption {
+            position: absolute;
+            right: 72px;
+            bottom: 15px;
+            z-index: 6;
+            background: rgba(15,36,56,0.97);
+            color: #ffed4e;
+            border: 2px solid rgba(255,255,255,.8);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 950;
+            box-shadow: 0 12px 22px rgba(67,56,202,.12);
+        }
+        .bank-status-row {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 58px;
+            z-index: 4;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+        .bank-status {
+            border-radius: 999px;
+            padding: 6px 8px;
+            background: rgba(255,255,255,.11);
+            border: 1px solid rgba(255,255,255,.16);
+            color: #dbeafe;
+            font-size: 9px;
+            font-weight: 950;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+        }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+            position: relative;
+            z-index: 3;
+        }
+        .content-col section { margin-bottom: 50px; }
+        .section-title {
+            font-size: 34px;
+            line-height: 1.08;
+            font-weight: 950;
+            margin-bottom: 24px;
+        }
+        .story-section, .days-section, .reflection-section, .resources-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.08);
+            border: 1px solid #e5e7eb;
+        }
+        .story-section { border-top: 7px solid #4338ca; border-left: 7px solid #fbbf24; }
+        .story-lead {
+            background: linear-gradient(135deg, #1b1030, #3730a3 58%, #14b8a6);
+            border-radius: 22px;
+            padding: 28px;
+            color: white;
+            margin-bottom: 26px;
+            display: grid;
+            grid-template-columns: 1fr 230px;
+            gap: 22px;
+        }
+        .story-lead h3 { color: #ffed4e; font-size: 30px; font-weight: 950; margin-bottom: 8px; }
+        .story-lead p { font-size: 17px; color: rgba(255,255,255,.9); }
+        .account-pop {
+            background: rgba(255,255,255,.13);
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 18px;
+        }
+        .account-pop span { color: #ffed4e; text-transform: uppercase; letter-spacing: .7px; font-size: 12px; font-weight: 900; }
+        .account-pop strong { color: white; font-size: 38px; line-height: 1; }
+        .story-stack { display: grid; gap: 22px; }
+        .story-card {
+            background: #fff;
+            border: 2px solid #e0e7ff;
+            border-left: 7px solid #4338ca;
+            border-radius: 20px;
+            padding: 26px 28px;
+            box-shadow: 0 8px 24px rgba(15,23,42,.06);
+        }
+        .story-badge {
+            display: inline-flex;
+            border-radius: 999px;
+            padding: 8px 12px;
+            background: #eef2ff;
+            color: #3730a3;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 12px;
+        }
+        .story-card h3 { font-size: 24px; line-height: 1.15; margin-bottom: 11px; font-weight: 950; }
+        .story-card p { font-size: 17px; color: #4b5563; margin-bottom: 13px; }
+        .quote-bubble {
+            background: #fffbeb;
+            border-left: 5px solid #fbbf24;
+            border-radius: 16px;
+            padding: 16px 18px;
+            color: #713f12;
+            font-weight: 850;
+            margin-top: 14px;
+        }
+        .money-moment {
+            background: linear-gradient(135deg, #eef2ff, #ecfeff);
+            border: 2px solid #c7d2fe;
+            border-radius: 22px;
+            padding: 28px;
+        }
+        .money-moment h3 { color: #3730a3; font-size: 25px; font-weight: 950; margin-bottom: 18px; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .feature-chip {
+            background: white;
+            border: 2px solid #c7d2fe;
+            border-radius: 16px;
+            padding: 15px;
+        }
+        .feature-chip span { display: block; color: #0f766e; font-size: 12px; text-transform: uppercase; font-weight: 900; }
+        .feature-chip strong { display: block; color: #1b1030; font-size: 18px; line-height: 1.15; font-weight: 950; }
+        .story-highlight {
+            background: white;
+            border-left: 5px solid #10b981;
+            border-radius: 14px;
+            padding: 16px;
+            color: #064e3b;
+            font-weight: 850;
+        }
+        .mission-box {
+            background: linear-gradient(135deg, #1b1030, #4338ca);
+            color: white;
+            border-radius: 22px;
+            padding: 28px;
+        }
+        .mission-box h3 { color: #ffed4e; font-size: 28px; margin-bottom: 16px; }
+        .mission-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .mission-step {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 850;
+        }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            border-top: 6px solid #4338ca;
+            border-left: 6px solid #fbbf24;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content::before { content: none; }
+        .story-content p { font-size: 17px; color: #374151; margin-bottom: 22px; line-height: 1.9; font-weight: 520; }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #3730a3; font-weight: 900; }
+        .bank-story-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            background: linear-gradient(135deg, #3730a3, #0f766e);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+            box-shadow: 0 8px 18px rgba(67,56,202,.16);
+        }
+        .story-tour-hero {
+            background: linear-gradient(135deg, #1b1030, #3730a3 58%, #14b8a6);
+            border-radius: 24px;
+            padding: 32px 34px;
+            color: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 26px;
+            box-shadow: 0 18px 38px rgba(15,23,42,.14);
+        }
+        .story-tour-hero h3 {
+            color: #ffed4e;
+            font-size: 34px;
+            line-height: 1.05;
+            font-weight: 950;
+            margin-bottom: 14px;
+        }
+        .story-tour-hero p {
+            color: rgba(255,255,255,.9);
+            font-size: 19px;
+            line-height: 1.55;
+            font-weight: 650;
+            margin: 0;
+        }
+        .deposit-card {
+            background: rgba(255,255,255,.12);
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+        }
+        .deposit-card span {
+            color: #ffed4e;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            font-size: 13px;
+            font-weight: 950;
+        }
+        .deposit-card strong {
+            display: block;
+            color: white;
+            font-size: 44px;
+            line-height: 1;
+            margin-top: 12px;
+            font-weight: 950;
+        }
+        .visual-recap-section { border-top: 8px solid #4338ca; border-left: 6px solid #fbbf24; }
+        .story-flow { display: grid; gap: 18px; }
+        .bank-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .bank-step {
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #c7d2fe;
+            padding: 22px 16px;
+            text-align: center;
+            min-height: 154px;
+            display: grid;
+            align-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 24px rgba(15,23,42,.06);
+        }
+        .bank-step b { display: block; font-size: 34px; line-height: 1; }
+        .bank-step strong { color: #1b1030; font-size: 18px; line-height: 1.1; }
+        .bank-step p { color: #64748b; font-size: 13px; line-height: 1.35; font-weight: 850; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #eef2ff, #ecfeff);
+            border: 2px solid #c7d2fe;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+        }
+        .visual-board h3 { color: #1b1030; font-size: 25px; line-height: 1.18; }
+        .number-reveal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .number-card {
+            border-radius: 18px;
+            background: #020617;
+            border: 3px solid #fbbf24;
+            color: white;
+            text-align: center;
+            padding: 18px 14px;
+            min-height: 112px;
+            display: grid;
+            align-content: center;
+        }
+        .number-card strong { color: #fde68a; font-size: 30px; line-height: 1; margin-bottom: 7px; }
+        .number-card span { color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.28; font-weight: 850; }
+        .bank-check-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(15,23,42,.08);
+            margin-top: 4px;
+        }
+        .bank-check-table th {
+            background: linear-gradient(90deg, #3730a3, #0f766e);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 950;
+        }
+        .bank-check-table td {
+            background: white;
+            border-bottom: 2px solid #eef2ff;
+            color: #334155;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 750;
+        }
+        .bank-check-table tr:last-child td { border-bottom: 0; }
+        .bank-check-table td:first-child { color: #3730a3; font-weight: 950; }
+        .real-money-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #064e3b, #0f766e 52%, #4338ca);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #bbf7d0; font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 18px; font-weight: 850; margin-bottom: 12px; }
+        .lens-visual { border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); padding: 22px; display: grid; gap: 14px; }
+        .lens-bar { display: grid; grid-template-columns: 102px 1fr; align-items: center; gap: 10px; }
+        .lens-bar span { font-weight: 950; color: white; font-size: 13px; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #facc15); }
+        .try-section {
+            background:
+                radial-gradient(circle at 96% 14%, rgba(20,184,166,.18), transparent 20%),
+                linear-gradient(135deg, #eef2ff, #fffbeb);
+            border: 2px solid #c7d2fe;
+            border-top: 8px solid #4338ca;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 24px; align-items: center; }
+        .try-icon {
+            width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #4338ca, #14b8a6); color: white; font-size: 40px;
+            box-shadow: 0 16px 30px rgba(67,56,202,.24);
+        }
+        .try-copy h2 { color: #3730a3; font-size: 30px; line-height: 1.1; margin-bottom: 8px; font-weight: 950; }
+        .try-copy p { color: #4b5563; font-size: 18px; font-weight: 850; line-height: 1.45; }
+        .try-steps {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .try-step {
+            border-radius: 18px;
+            background: white;
+            border: 2px solid #c7d2fe;
+            padding: 16px;
+            color: #1b1030;
+            font-weight: 950;
+            box-shadow: 0 10px 22px rgba(15,23,42,.06);
+        }
+        .try-step span {
+            display: block;
+            color: #0f766e;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 5px;
+        }
+        .try-pill { display: inline-flex; width: fit-content; border-radius: 999px; background: #020617; color: #fde68a; padding: 10px 16px; font-weight: 950; margin-top: 12px; }
+        .learn-section {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .learn-card {
+            background: white; border-radius: 20px; padding: 28px 18px; text-align: center; box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #fbbf24; border-bottom: 5px solid #4338ca; min-height: 224px; display: grid; align-content: center; justify-items: center; gap: 10px;
+        }
+        .learn-icon {
+            width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #4338ca, #14b8a6); color: white; font-size: 32px;
+            box-shadow: 0 16px 30px rgba(67,56,202,.18);
+        }
+        .learn-card strong { font-size: 18px; line-height: 1.15; color: #1b1030; }
+        .learn-card p { color: #64748b; font-weight: 780; font-size: 13px; line-height: 1.45; }
+        .comic-section {
+            background:
+                radial-gradient(circle at 86% 8%, rgba(251,191,36,.2), transparent 24%),
+                linear-gradient(135deg, #0f172a, #1b1030 56%, #312e81);
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .comic-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+        .comic-preview {
+            height: 150px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)),
+                radial-gradient(circle at 42% 36%, rgba(20,184,166,.7), transparent 18%);
+            border: 1px solid rgba(255,255,255,.2);
+            display: grid;
+            place-items: center;
+            font-size: 54px;
+            font-weight: 950;
+            color: #ffed4e;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+        }
+        .comic-badge { background: rgba(251,191,36,.18); color: #ffed4e; }
+        .comic-section h2 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; color: #ffed4e; }
+        .comic-section p { color: rgba(255,255,255,.86); font-size: 16px; max-width: 780px; }
+        .comic-dots { display: flex; gap: 8px; margin-top: 18px; }
+        .comic-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.28); display: inline-block; }
+        .comic-dots span:first-child { background: #ffed4e; width: 32px; border-radius: 999px; }
+        .days-section {
+            padding: 30px 34px 34px;
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(20,184,166,.12), transparent 18%),
+                radial-gradient(circle at 86% 12%, rgba(67,56,202,.14), transparent 20%),
+                linear-gradient(135deg, #eef2ff, #fff 48%, #ecfeff);
+            border: 1px solid #c7d2fe;
+        }
+        .journey-bank-goal {
+            position: absolute;
+            right: 42px;
+            top: 30px;
+            width: 82px;
+            height: 62px;
+            opacity: .58;
+            filter: drop-shadow(0 16px 24px rgba(55,48,163,.16));
+        }
+        .journey-bank-goal::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            right: 7px;
+            top: 22px;
+            height: 36px;
+            border-radius: 6px 6px 10px 10px;
+            background: linear-gradient(135deg, #4338ca, #14b8a6);
+            box-shadow:
+                inset 13px 0 0 rgba(255,255,255,.48),
+                inset 39px 0 0 rgba(255,255,255,.28),
+                inset 61px 0 0 rgba(255,255,255,.48);
+        }
+        .journey-bank-goal::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 2px;
+            height: 28px;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            background: rgba(15,36,56,0.97);
+            border-radius: 4px;
+        }
+        .journey-bank-goal span {
+            position: absolute;
+            right: -8px;
+            top: -6px;
+            z-index: 2;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #ffed4e;
+            color: #2b174d;
+            font-weight: 950;
+            font-size: 14px;
+            border: 3px solid white;
+            box-shadow: 0 8px 18px rgba(245,158,11,.25);
+        }
+        .days-section .section-title { margin-bottom: 18px; }
+        .days-grid {
+            display: block;
+            position: relative;
+            min-height: 330px;
+            padding-top: 0;
+            margin-top: 6px;
+        }
+        .bank-route {
+            position: absolute;
+            left: 3%;
+            right: 3%;
+            top: 18px;
+            width: 94%;
+            height: 170px;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .bank-route .route-shadow {
+            fill: none;
+            stroke: rgba(15,23,42,.08);
+            stroke-width: 24;
+            stroke-linecap: round;
+        }
+        .bank-route .route-base {
+            fill: none;
+            stroke: rgba(20,184,166,.26);
+            stroke-width: 18;
+            stroke-linecap: round;
+        }
+        .bank-route .route-dots {
+            fill: none;
+            stroke: rgba(255,255,255,.8);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 10 14;
+            animation: moneyMove 1.8s linear infinite;
+        }
+        .bank-route .route-edge {
+            fill: none;
+            stroke: rgba(67,56,202,.18);
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+        .bank-route .route-checkpoint { fill: #eef2ff; stroke: #ffffff; stroke-width: 6; filter: drop-shadow(0 10px 14px rgba(55,48,163,.18)); }
+        .bank-route .route-checkpoint.gold { fill: #fbbf24; }
+        .bank-route .route-checkpoint.green { fill: #14b8a6; }
+        .bank-route .route-checkpoint.end { fill: #ffed4e; }
+        .day-card {
+            position: absolute;
+            z-index: 1;
+            display: block;
+            width: 13.4%;
+            padding-top: 72px;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            overflow: visible;
+            min-height: 0;
+            box-shadow: none;
+        }
+        .day-card:nth-of-type(1) { left: 0; top: 74px; }
+        .day-card:nth-of-type(2) { left: 15%; top: 30px; }
+        .day-card:nth-of-type(3) { left: 30%; top: 82px; }
+        .day-card:nth-of-type(4) { left: 45%; top: 20px; }
+        .day-card:nth-of-type(5) { left: 60%; top: 82px; }
+        .day-card:nth-of-type(6) { left: 73.5%; top: 48px; }
+        .day-card:nth-of-type(7) { right: .5%; top: 36px; }
+        .day-card:nth-of-type(6) .day-card-body, .day-card:nth-of-type(7) .day-card-body {
+            border-color: #fbbf24;
+            background: rgba(255,251,235,.92);
+            box-shadow: 0 14px 28px rgba(245,158,11,.14);
+        }
+        .day-card-header {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #3730a3, #14b8a6);
+            color: white;
+            width: 60px;
+            height: 60px;
+            min-height: 0;
+            border-radius: 50%;
+            border: 5px solid white;
+            font-size: 18px;
+            font-weight: 950;
+            box-shadow: 0 16px 32px rgba(55,48,163,.22);
+        }
+        .day-card:nth-of-type(7) .day-card-header {
+            background: linear-gradient(135deg, #f59e0b, #be185d);
+        }
+        .day-card-body {
+            min-height: 150px;
+            height: 100%;
+            padding: 15px 12px 13px;
+            background: rgba(255,255,255,.78);
+            border: 1px dashed #c7d2fe;
+            border-radius: 18px;
+            box-shadow: 0 12px 24px rgba(32,19,51,.07);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+        }
+        .day-label { color: #3730a3; font-size: 10px; font-weight: 950; text-transform: uppercase; }
+        .day-title { font-size: 14px; line-height: 1.2; font-weight: 950; margin-bottom: 5px; }
+        .day-desc { color: #6b7280; font-size: 12px; line-height: 1.32; margin-top: auto; }
+        .recap-section {
+            background: linear-gradient(135deg, #1b1030, #4338ca 60%, #14b8a6);
+            color: white;
+            border-radius: 24px;
+            padding: 34px;
+            position: relative;
+            overflow: hidden;
+        }
+        .recap-section h2 { font-size: 34px; margin-bottom: 24px; }
+        .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .recap-item {
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 14px;
+            padding: 15px;
+            font-weight: 850;
+            display: flex;
+            gap: 10px;
+        }
+        .reflection-section { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .reflection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .reflection-item {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            color: #065f46;
+            font-weight: 850;
+        }
+        .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .resource-card {
+            background: white;
+            border: 1px solid #dbe3ff;
+            border-top: 5px solid #4338ca;
+            border-bottom: 5px solid #14b8a6;
+            border-radius: 22px;
+            padding: 26px 24px 24px;
+            text-align: center;
+            box-shadow: 0 14px 34px rgba(32,19,51,.06);
+        }
+        .resource-icon {
+            width: 124px;
+            height: 104px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            background:
+                radial-gradient(circle at 50% 36%, rgba(20,184,166,.18), transparent 42%),
+                linear-gradient(135deg, #eef2ff, #ecfeff);
+            border-radius: 24px;
+            font-size: 38px;
+            font-weight: 950;
+            color: #4338ca;
+            box-shadow: inset 0 0 0 1px rgba(67,56,202,.08);
+        }
+        .resource-card h4 { font-size: 20px; line-height: 1.2; margin-bottom: 10px; }
+        .resource-card p { color: #5f5872; font-size: 15px; line-height: 1.55; }
+        .resource-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4338ca, #14b8a6);
+            color: white;
+            border: 0;
+            font-size: 13px;
+            font-weight: 950;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(67,56,202,.18);
+        }
+        .closing-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 55px rgba(124,58,237,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .closing-section::before {
+            content: '🏦';
+            position: absolute;
+            right: 40px;
+            bottom: 18px;
+            font-size: 100px;
+            opacity: .15;
+        }
+        .closing-section p { font-size: 16px; font-weight: 700; opacity: 0.85; margin-bottom: 14px; position: relative; z-index: 2; }
+        .closing-section .tagline { font-size: 26px; font-weight: 900; color: #ffed4e; position: relative; z-index: 2; }
+        .calc-sticky { position: sticky; top: 90px; }
+        .account-tool {
+            background: linear-gradient(180deg, #ecfeff 0%, #eef2ff 100%);
+            border-radius: 26px;
+            padding: 28px 26px 22px;
+            border: 4px solid #14b8a6;
+            box-shadow: 0 22px 50px rgba(15,23,42,.14);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .account-tool::-webkit-scrollbar { width: 8px; }
+        .account-tool::-webkit-scrollbar-track { background: #eef2ff; border-radius: 999px; }
+        .account-tool::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 999px; }
+        .account-tool::before { content: none; }
+        .tool-head, .check-list, .score-box, .tool-note, .room-grid { position: relative; z-index: 1; }
+        .tool-head {
+            color: #064e3b;
+            padding: 0 0 18px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .account-tool h3 { font-size: 27px; color: #064e3b; margin: 0 0 8px; line-height: 1.08; text-transform: uppercase; letter-spacing: .6px; }
+        .tool-subtitle { color: #0f766e; font-size: 13px; font-weight: 850; line-height: 1.35; }
+        .check-list { display: grid; gap: 10px; }
+        .check-item {
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            gap: 10px;
+            align-items: start;
+            padding: 12px 13px;
+            border-radius: 14px;
+            border: 2px solid #dbe3ff;
+            background: #fbfaff;
+            color: #2b174d;
+            font-weight: 850;
+        }
+        .check-item input { width: 20px; height: 20px; accent-color: #4338ca; margin-top: 2px; }
+        .check-item span { display: block; font-size: 12px; color: #6b7280; font-weight: 750; line-height: 1.35; }
+        .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .room-card {
+            border: 2px solid #a7f3d0;
+            background: rgba(255,255,255,.9);
+            border-radius: 18px;
+            padding: 14px 12px;
+            min-height: 112px;
+            text-align: left;
+            cursor: pointer;
+            color: #201333;
+            font: inherit;
+            font-weight: 950;
+            box-shadow: 0 10px 20px rgba(15,23,42,.06);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+        .room-card:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(15,23,42,.09); }
+        .room-card .room-icon { display: block; font-size: 24px; margin-bottom: 5px; }
+        .room-card span:last-child { display: block; color: #6b7280; font-size: 12px; font-weight: 800; line-height: 1.2; }
+        .room-card.unlocked {
+            background: linear-gradient(135deg, #1b1030, #0f766e);
+            color: white;
+            border-color: #fbbf24;
+        }
+        .room-card.unlocked span:last-child { color: #dbeafe; }
+        .score-box {
+            background:
+                radial-gradient(circle at 90% 12%, rgba(250,204,21,.24), transparent 30%),
+                linear-gradient(135deg, #ffffff, #ecfeff);
+            border: 2px solid #a7f3d0;
+            border-radius: 20px;
+            padding: 14px;
+            margin: 16px 0;
+        }
+        .score-main {
+            background: linear-gradient(135deg, #1b1030, #0f766e);
+            color: white;
+            border-radius: 16px;
+            padding: 17px 16px;
+            box-shadow: 0 14px 28px rgba(15,118,110,.2);
+        }
+        .score-main span { display: block; color: #ffed4e; text-transform: uppercase; font-size: 11px; letter-spacing: .6px; font-weight: 950; }
+        .score-main strong { display: block; color: white; font-size: 32px; line-height: 1.05; }
+        .readiness-status {
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 16px;
+            padding: 13px;
+            font-weight: 900;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        .readiness-status.warning { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+        .progress-track {
+            height: 10px;
+            border-radius: 999px;
+            background: #dbe3ff;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #fbbf24, #14b8a6);
+            transition: width .25s ease;
+        }
+        .tool-note { color: #6b7280; font-size: 13px; margin-top: 10px; }
+        footer { background: rgba(15,36,56,0.97); color: #d8c8ff; padding: 24px 50px; }
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .calc-sticky { position: static; }
+            .feature-grid { grid-template-columns: repeat(2, 1fr); }
+            .bank-path, .learn-grid { grid-template-columns: repeat(2, 1fr); }
+            .real-lens { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-sub { font-size: 16px; }
+            .hero-visual { min-height: 285px; padding: 24px 18px; }
+            .bank-card { min-height: 250px; }
+            .bank-building { width: 210px; }
+            .bank-amount { left: 54px; }
+            .page-grid { padding: 28px 18px; }
+            .story-content { padding: 28px 22px; }
+            .story-content::before { content: none; }
+            .story-lead, .comic-card, .feature-grid, .mission-list, .recap-grid, .reflection-grid, .resources-grid,
+            .bank-path, .number-reveal, .learn-grid, .try-card, .try-steps, .story-tour-hero { grid-template-columns: 1fr; }
+            .try-card { text-align: center; justify-items: center; }
+            .story-tour-hero { padding: 26px 22px; }
+            .story-tour-hero h3 { font-size: 28px; }
+            .days-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                min-height: 0;
+                padding-top: 0;
+            }
+            .bank-route { display: none; }
+            .day-card,
+            .day-card:nth-of-type(1),
+            .day-card:nth-of-type(2),
+            .day-card:nth-of-type(3),
+            .day-card:nth-of-type(4),
+            .day-card:nth-of-type(5),
+            .day-card:nth-of-type(6),
+            .day-card:nth-of-type(7) {
+                position: relative;
+                left: auto;
+                right: auto;
+                top: auto;
+                width: auto;
+                padding-top: 58px;
+            }
+            .day-card-header,
+            .day-card:nth-of-type(2) .day-card-header,
+            .day-card:nth-of-type(3) .day-card-header,
+            .day-card:nth-of-type(4) .day-card-header,
+            .day-card:nth-of-type(5) .day-card-header,
+            .day-card:nth-of-type(6) .day-card-header,
+            .day-card:nth-of-type(7) .day-card-header {
+                top: 0;
+                width: 50px;
+                height: 50px;
+                font-size: 17px;
+            }
+            .day-card-body { min-height: 132px; }
+        }
+        @media (max-width: 520px) {
+            .days-grid { grid-template-columns: 1fr; }
+            .real-lens, .try-section { padding: 24px; }
+            .lens-bar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-06-financial-goals-hybrid.html" title="Previous week">&larr;</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-08-upi-safety-hybrid.html" title="Next week">&rarr;</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <div class="hero-content">
+        <div>
+            <div class="week-badge">🏦 Week 7 - Bank Account Basics</div>
+            <h1>Bank Account Basics:<br><span>The Bank Building</span></h1>
+            <p class="hero-sub">Arjun learns that money needs a smart home: one with rooms, records, and locks.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">🏦 Types of Accounts</span>
+                <span class="hero-tag">💼 Savings vs Current</span>
+                <span class="hero-tag">📒 Reading Your Statement</span>
+                <span class="hero-tag">⚠️ Bank Charges to Avoid</span>
+                <span class="hero-tag">✅ Choosing the Right Bank</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Bank building visual showing account rooms and locked money">
+            <div class="bank-card">
+                <div class="bank-title">Money Home Pass</div>
+                <svg class="money-path" viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M18 92 C92 78 126 42 178 54 S260 72 334 18"></path>
+                </svg>
+                <div class="money-drawer"></div>
+                <div class="coin-dot">Rs.</div>
+                <div class="route-coin one"></div>
+                <div class="route-coin two"></div>
+                <div class="route-coin three"></div>
+                <div class="bank-amount">Rs.2,000</div>
+                <div class="bank-lock">✓</div>
+                <div class="bank-building" aria-hidden="true">
+                    <div class="bank-roof"></div>
+                    <div class="bank-body">
+                        <div class="bank-room"><span>Home</span>Account</div>
+                        <div class="bank-room"><span>Record</span>Statement</div>
+                        <div class="bank-room"><span>Key</span>Card</div>
+                        <div class="bank-room"><span>Door</span>UPI</div>
+                    </div>
+                </div>
+                <div class="bank-status-row" aria-hidden="true">
+                    <div class="bank-status">Saved</div>
+                    <div class="bank-status">Recorded</div>
+                    <div class="bank-status">Locked</div>
+                </div>
+                <div class="home-caption">home + record + lock</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-grid">
+    <div class="content-col">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title" style="color:#3730a3;">📚 The Full Story</h2>
+            <div class="story-tour-hero">
+                <div>
+                    <h3>The Bank Building Tour</h3>
+                    <p>Arjun's money was not gone. It was scattered. A bank account turns loose cash into money with a home, a record, and a lock.</p>
+                </div>
+                <div class="deposit-card"><span>First deposit</span><strong>Rs.2,000</strong></div>
+            </div>
+            <div class="story-content">
+                <p><strong>Sunday afternoon, Arjun decided to count his savings.</strong> He expected one neat amount. Instead, he found money hiding in four places: Rs.600 in a drawer, Rs.450 in his school bag, Rs.700 in a jeans pocket, and Rs.300 inside a pencil box with old erasers.</p>
+                <p>The total was Rs.2,050. That part felt good. The problem was the feeling after it: if money could hide this easily, how would he know what he truly had?</p>
+                <p>Meera held up the pencil box and made a face. "Why is money living with erasers?" Gulloo landed beside it with a serious security-guard stare. <strong>"Your money is not lost. It is homeless."</strong></p>
+                <div class="story-highlight">🏦 Bank rule: loose cash can hide. A bank account gives money a home, a record, and a lock.</div>
+
+                <div class="bank-story-badge">Room 1 - Home</div>
+                <p>At the bank, the forms looked boring until the banker changed the picture. "Think of your account as a building," she said. "The savings account is the main room. This is where money lives instead of floating around your bag, drawer, or pocket."</p>
+
+                <div class="bank-story-badge">Room 2 - Record</div>
+                <p>Then she showed Arjun a statement. Every deposit, withdrawal, and charge had a line. Arjun liked that more than he expected. A statement was like a money CCTV camera. It did not stop every mistake, but it showed what happened.</p>
+
+                <div class="bank-story-badge">Room 3 - Key</div>
+                <p>The debit card looked exciting. It also made Papa pause. "A card is a key," he said. "Useful, but only if you protect it." The banker added the real rule: never share PIN, OTP, password, or card photos. A key is powerful only when it stays yours.</p>
+
+                <div class="bank-story-badge">Room 4 - Fast Door</div>
+                <p>UPI and net banking were the fast doors. They made money move quickly, which sounded convenient. Gulloo raised one finger. "Fast is good only when your brain is faster than your thumb." Arjun wrote that down.</p>
+
+                <p>Then came the account choice. Option A had a stylish card and extra features. Option B was simpler, cheaper, and easier for a first account. Arjun wanted the shiny card for one full second. Then the banker asked, "What do you need the account to do first?"</p>
+                <p>Arjun answered slowly: keep birthday money safe, receive small payments, track spending, and learn digital payments step by step. He did not need the fanciest bank building. He needed the one he could understand.</p>
+                <p><strong>He chose the simple account and deposited Rs.2,000.</strong> Drawer money became recorded money. Pencil-box money became protected money. His first bank rule went into his notebook: money needs a home, a record, and a lock.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title" style="color:#3730a3;">🧭 Story Visual Recap</h2>
+            <div class="story-flow">
+                <div class="bank-path">
+                    <div class="bank-step"><b>🏠</b><strong>Home</strong><p>Money moves from drawer chaos to one account.</p></div>
+                    <div class="bank-step"><b>📒</b><strong>Record</strong><p>Statements show deposits, withdrawals, and fees.</p></div>
+                    <div class="bank-step"><b>🔑</b><strong>Key</strong><p>Debit card works only when PIN and OTP stay private.</p></div>
+                    <div class="bank-step"><b>🚪</b><strong>Fast Door</strong><p>UPI is useful, but every tap needs a pause.</p></div>
+                </div>
+                <div class="visual-board">
+                    <h3>The Bank Building Tour</h3>
+                    <div class="number-reveal">
+                        <div class="number-card"><strong>Rs.2,050</strong><span>cash found in four places</span></div>
+                        <div class="number-card"><strong>Rs.2,000</strong><span>first clean deposit</span></div>
+                        <div class="number-card"><strong>4 rooms</strong><span>home, record, key, fast door</span></div>
+                    </div>
+                    <table class="bank-check-table">
+                        <thead>
+                            <tr><th>Bank Room</th><th>What It Means</th><th>Teen Check</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Home</td><td>Savings/basic/student account</td><td>Minimum balance and fees</td></tr>
+                            <tr><td>Record</td><td>Statement or passbook</td><td>Money in, money out, charges</td></tr>
+                            <tr><td>Key</td><td>Debit card access</td><td>PIN safety and card charges</td></tr>
+                            <tr><td>Fast Door</td><td>UPI or net banking</td><td>OTP, app lock, collect requests</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title" style="color:#047857;">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>Bank accounts make invisible money visible</h3>
+                    <p>India has moved fast into digital payments, but the first smart step is still simple: know where your money lives and how to read its record.</p>
+                    <p>A teenager does not need the fanciest account first. They need an account they can understand, check, and protect.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-bar"><span>Cash hiding</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+                    <div class="lens-bar"><span>Record power</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div></div>
+                    <div class="lens-bar"><span>Lock habit</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today: Money Home Check</h2>
+                    <p>Do this once before your next allowance, gift money, or bank visit. It turns the lesson into a real habit.</p>
+                    <div class="try-pill">3 minutes. 3 checks. 1 cleaner money home.</div>
+                </div>
+                <div class="try-steps">
+                    <div class="try-step"><span>1. Find</span>Where does your money live right now?</div>
+                    <div class="try-step"><span>2. Check</span>Can you read one record or statement entry?</div>
+                    <div class="try-step"><span>3. Lock</span>Which detail must never be shared?</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <div class="comic-card">
+                <div class="comic-preview" aria-label="Comic coming soon preview">BANK</div>
+                <div>
+                    <span class="story-badge comic-badge">Week 7 Comic</span>
+                    <h2>Bank Account Basics: Comic Version Coming Soon</h2>
+                    <p>Coming soon: a 7-page comic recap where Arjun tours the bank building and learns how money gets a home, record, key, and lock.</p>
+                    <div class="comic-dots" aria-label="Comic page preview dots">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title" style="color:#3730a3;">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">🏦</div><strong>Money Needs A Home</strong><p>Understand why scattered cash is harder to protect and track.</p></div>
+                <div class="learn-card"><div class="learn-icon">📒</div><strong>Read The Record</strong><p>Use statements to spot money in, money out, and bank charges.</p></div>
+                <div class="learn-card"><div class="learn-icon">🔐</div><strong>Protect The Key</strong><p>Know why PIN, OTP, passwords, and card photos stay private.</p></div>
+                <div class="learn-card"><div class="learn-icon">✅</div><strong>Choose Simply</strong><p>Pick the account you understand before chasing fancy features.</p></div>
+            </div>
+        </section>
+
+        <section class="days-section">
+            <h2 class="section-title" style="color:#3730a3;">📅 Your 7-Day Journey</h2>
+            <div class="journey-bank-goal" aria-hidden="true"><span>₹</span></div>
+            <div class="days-grid">
+                <svg class="bank-route" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="route-shadow" d="M64 86 C132 48 176 24 214 42 C270 68 304 116 366 94 C430 72 438 22 514 32 C584 42 600 116 666 98 C736 80 756 50 816 62 C878 76 904 52 954 54"></path>
+                    <path class="route-base" d="M64 86 C132 48 176 24 214 42 C270 68 304 116 366 94 C430 72 438 22 514 32 C584 42 600 116 666 98 C736 80 756 50 816 62 C878 76 904 52 954 54"></path>
+                    <path class="route-edge" d="M64 86 C132 48 176 24 214 42 C270 68 304 116 366 94 C430 72 438 22 514 32 C584 42 600 116 666 98 C736 80 756 50 816 62 C878 76 904 52 954 54"></path>
+                    <path class="route-dots" d="M64 86 C132 48 176 24 214 42 C270 68 304 116 366 94 C430 72 438 22 514 32 C584 42 600 116 666 98 C736 80 756 50 816 62 C878 76 904 52 954 54"></path>
+                    <circle class="route-checkpoint gold" cx="64" cy="86" r="11"></circle>
+                    <circle class="route-checkpoint" cx="214" cy="42" r="10"></circle>
+                    <circle class="route-checkpoint" cx="366" cy="94" r="10"></circle>
+                    <circle class="route-checkpoint green" cx="514" cy="32" r="10"></circle>
+                    <circle class="route-checkpoint" cx="666" cy="98" r="10"></circle>
+                    <circle class="route-checkpoint" cx="816" cy="62" r="10"></circle>
+                    <circle class="route-checkpoint end" cx="954" cy="54" r="11"></circle>
+                </svg>
+                <div class="day-card"><div class="day-card-header">1</div><div class="day-card-body"><div class="day-label">Day 1</div><div class="day-title">Types of Accounts</div><div class="day-desc">Know what kind of money home you need.</div></div></div>
+                <div class="day-card"><div class="day-card-header">2</div><div class="day-card-body"><div class="day-label">Day 2</div><div class="day-title">Savings vs Current</div><div class="day-desc">Compare everyday saving and business use.</div></div></div>
+                <div class="day-card"><div class="day-card-header">3</div><div class="day-card-body"><div class="day-label">Day 3</div><div class="day-title">Reading Your Statement</div><div class="day-desc">Read money in, money out, and charges.</div></div></div>
+                <div class="day-card"><div class="day-card-header">4</div><div class="day-card-body"><div class="day-label">Day 4</div><div class="day-title">Bank Charges to Avoid</div><div class="day-desc">Ask about fees before they surprise you.</div></div></div>
+                <div class="day-card"><div class="day-card-header">5</div><div class="day-card-body"><div class="day-label">Day 5</div><div class="day-title">Choosing the Right Bank</div><div class="day-desc">Pick the account that matches your use.</div></div></div>
+                <div class="day-card"><div class="day-card-header">6</div><div class="day-card-body"><div class="day-label">Day 6</div><div class="day-title">Review Your Account Challenge</div><div class="day-desc">Build your bank checklist.</div></div></div>
+                <div class="day-card"><div class="day-card-header">7</div><div class="day-card-body"><div class="day-label">Day 7</div><div class="day-title">Weekly Review</div><div class="day-desc">Check the first account habit.</div></div></div>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <h2>🏦 Week 7 Complete: Money Has A Home</h2>
+            <div class="recap-grid">
+                <div class="recap-item"><span>✅</span><span>A savings account is a smart home for money.</span></div>
+                <div class="recap-item"><span>✅</span><span>Statements show what came in and went out.</span></div>
+                <div class="recap-item"><span>✅</span><span>Debit cards and UPI are useful doors with locks.</span></div>
+                <div class="recap-item"><span>✅</span><span>Fees, limits, PINs, and OTPs must be checked.</span></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title" style="color:#047857;">🌱 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-item">Where does your money currently live?</div>
+                <div class="reflection-item">Which account rule would you ask about first?</div>
+                <div class="reflection-item">What is one bank detail you should never share?</div>
+                <div class="reflection-item">Which day can become your weekly statement check?</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title" style="color:#3730a3;">🛠️ Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">🏦</div><h4>Account Checklist</h4><p>Ask the right questions before opening or using an account.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">📘</div><h4>Statement Reader</h4><p>Learn how deposits, withdrawals, and charges appear in records.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">🔐</div><h4>PIN Safety Card</h4><p>Remember what not to share: PIN, OTP, card photo, password.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <p>🏦 Week 7 Complete!</p>
+            <div class="tagline">Money needs a home, a record, and a lock.</div>
+        </section>
+    </div>
+
+    <aside class="calc-sticky">
+        <div class="account-tool">
+            <div class="tool-head">
+                <h3>Bank Room Unlock</h3>
+                <div class="tool-subtitle">Tap the rooms you understand before your money moves in.</div>
+            </div>
+            <div class="room-grid">
+                <button class="room-card unlocked" data-room="home"><span class="room-icon">🏦</span>Money Home<span>Savings/basic/student account.</span></button>
+                <button class="room-card unlocked" data-room="balance"><span class="room-icon">⚖️</span>Balance Rule<span>Minimum balance or zero-balance.</span></button>
+                <button class="room-card" data-room="card"><span class="room-icon">💳</span>Card Key<span>Fees, ATM limit, PIN safety.</span></button>
+                <button class="room-card" data-room="record"><span class="room-icon">📒</span>Record Room<span>Statement entries in and out.</span></button>
+                <button class="room-card" data-room="lock"><span class="room-icon">🔐</span>Lock Room<span>PIN, OTP, password, card photo.</span></button>
+            </div>
+            <div class="score-box">
+                <div class="score-main"><span>Bank Readiness</span><strong id="readyScore">2 / 5</strong></div>
+                <div class="readiness-status warning" id="readyStatus">
+                    Check 3 more rooms before calling this account ready.
+                    <div class="progress-track" aria-label="Account readiness progress">
+                        <div class="progress-fill" id="readyFill"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="tool-note">This is a learning checklist, not bank advice. Always confirm actual fees/rules with the bank.</p>
+        </div>
+    </aside>
+</div>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+function updateReadiness() {
+    const rooms = Array.from(document.querySelectorAll('.room-card'));
+    const done = rooms.filter(item => item.classList.contains('unlocked')).length;
+    const total = rooms.length;
+    const pct = Math.round(done / total * 100);
+    document.getElementById('readyScore').textContent = done + ' / ' + total;
+    document.getElementById('readyFill').style.width = pct + '%';
+    const status = document.getElementById('readyStatus');
+    if (done === total) {
+        status.className = 'readiness-status';
+        status.firstChild.textContent = 'Account ready. Your money has rooms, records, and locks.';
+    } else if (done >= 3) {
+        status.className = 'readiness-status';
+        status.firstChild.textContent = 'Almost ready. Check the remaining rooms before using it fully.';
+    } else {
+        status.className = 'readiness-status warning';
+        status.firstChild.textContent = 'Check ' + (total - done) + ' more rooms before calling this account ready.';
+    }
+}
+document.querySelectorAll('.room-card').forEach(item => {
+    item.addEventListener('click', () => {
+        item.classList.toggle('unlocked');
+        updateReadiness();
+    });
+});
+updateReadiness();
+</script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 10: Subscription Audit | Vishleshak Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --midnight: #16071f;
+            --plum: #3b0a45;
+            --violet: #6d28d9;
+            --crimson: #be123c;
+            --red: #e11d48;
+            --pink: #fb7185;
+            --gold: #fbbf24;
+            --yellow: #ffed4e;
+            --green: #10b981;
+            --dark: #1a1a2e;
+            --white: #ffffff;
+        }
+        body { font-family: 'Poppins', sans-serif; background: #f1f5f9; color: #1f2937; }
+
+        nav {
+            background: linear-gradient(90deg, #0ea5e9 0%, #7c3aed 40%, #ec4899 70%, #f97316 100%);
+            padding: 18px 50px; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; backdrop-filter:blur(10px); z-index: 999; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .nav-logo { font-size: 26px; font-weight: 900; color: var(--yellow); letter-spacing: -0.5px; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #fff; font-weight: 800; font-size: 15px; }
+        .nav-right a {
+            color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 28px;
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.26);
+            transition: all 0.2s;
+        }
+        .nav-right a:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+        .arrow-link {
+            width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+            padding: 0 !important; font-size: 20px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #16071f 0%, #3b0a45 34%, #7f1d1d 68%, #e11d48 100%);
+            padding: 50px 60px;
+            position: relative; overflow: hidden;
+            border-bottom: 8px solid #12031a;
+        }
+        .hero-banner::before {
+            content: ''; position: absolute; top: -30%; right: 8%;
+            width: 500px; height: 500px; background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .hero-banner::after {
+            content: ''; position: absolute; bottom: -40%; left: 3%;
+            width: 350px; height: 350px; background: rgba(0,0,0,0.16); border-radius: 50%;
+        }
+        .hero-bats {
+            position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(251,191,36,0.16) 2px, transparent 2px);
+            background-size: 48px 48px;
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative; z-index: 2; max-width: 1450px; margin: 0 auto;
+            display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 58px; align-items: center;
+        }
+        .week-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.16);
+            border: 2px solid rgba(255,255,255,0.35);
+            color: #fff; padding: 8px 22px; border-radius: 30px;
+            font-size: 12px; font-weight: 900; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 12px;
+        }
+        .hero-banner h1 {
+            font-size: 52px; font-weight: 900; color: #fff;
+            line-height: 1.05; margin-bottom: 12px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.38);
+        }
+        .hero-banner h1 span { color: var(--gold); }
+        .hero-sub {
+            font-size: 16px; color: rgba(255,255,255,0.9);
+            line-height: 1.6; font-weight: 600; margin-bottom: 18px;
+        }
+        .hero-tags { display: flex; gap: 8px; flex-wrap: nowrap; }
+        .hero-tag {
+            background: rgba(0,0,0,0.32); border: 2px solid rgba(255,255,255,0.22);
+            padding: 6px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
+        }
+        .hero-visual {
+            min-height: 350px; border-radius: 30px; padding: 26px;
+            background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26);
+            box-shadow: 0 28px 70px rgba(0,0,0,.25); position: relative; overflow: hidden;
+        }
+        .hero-visual::before {
+            content: ''; position: absolute; inset: 20px; border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .sub-dashboard {
+            position: relative; z-index: 1; min-height: 296px; border-radius: 28px;
+            background:
+                radial-gradient(circle at 82% 8%, rgba(251,191,36,.24), transparent 28%),
+                radial-gradient(circle at 14% 86%, rgba(16,185,129,.20), transparent 24%),
+                linear-gradient(145deg, #16071f, #3b0a45 48%, #831843);
+            border: 5px solid rgba(255,255,255,.82);
+            box-shadow: inset 0 0 0 2px rgba(22,7,31,.45);
+            padding: 24px; overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .sub-dashboard::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(110deg, transparent 0 42%, rgba(255,255,255,.12) 48%, transparent 56% 100%);
+            transform: translateX(-70%);
+            animation: scanLeak 4.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes scanLeak {
+            0%, 22% { transform: translateX(-72%); opacity: 0; }
+            42%, 70% { opacity: .9; }
+            100% { transform: translateX(70%); opacity: 0; }
+        }
+        .sub-dashboard h3 {
+            color: #ffed4e; font-size: 20px; text-transform: uppercase;
+            letter-spacing: .7px; margin-bottom: 14px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .sub-dashboard h3 span {
+            background: rgba(255,255,255,.14); color: #fff;
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 999px; padding: 6px 10px;
+            font-size: 10px; letter-spacing: 1px;
+            animation: livePulse 1.8s ease-in-out infinite;
+        }
+        @keyframes livePulse {
+            0%, 100% { box-shadow: 0 0 0 rgba(255,255,255,0); transform: scale(1); }
+            50% { box-shadow: 0 0 18px rgba(255,237,78,.28); transform: scale(1.04); }
+        }
+        .app-row {
+            display: grid; grid-template-columns: 44px 86px 1fr 74px; gap: 10px; align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 16px; padding: 8px 12px; margin-bottom: 8px;
+            color: white; font-weight: 900;
+            box-shadow: 0 8px 20px rgba(0,0,0,.14);
+            position: relative; z-index: 2;
+            animation: rowFloat 5.2s ease-in-out infinite;
+        }
+        .app-row:nth-of-type(3) { animation-delay: .35s; }
+        .app-row:nth-of-type(4) { animation-delay: .7s; }
+        .app-row:nth-of-type(5) { animation-delay: 1.05s; }
+        @keyframes rowFloat {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+        .app-logo {
+            width: 34px; height: 34px; border-radius: 12px;
+            display: grid; place-items: center;
+            color: #fff; font-size: 16px; font-weight: 950;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 0 10px 18px rgba(0,0,0,.2);
+        }
+        .logo-netflix { background: linear-gradient(135deg, #ef4444, #991b1b); }
+        .logo-youtube { background: linear-gradient(135deg, #f97316, #ef4444); }
+        .logo-amazon { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+        .logo-game { background: linear-gradient(135deg, #a855f7, #4c1d95); }
+        .app-row span { color: rgba(255,255,255,.88); font-size: 12px; }
+        .app-bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden; }
+        .app-bar i {
+            display: block; height: 100%; border-radius: inherit;
+            background: linear-gradient(90deg, #facc15, #fb7185);
+            animation: barGlow 2.6s ease-in-out infinite;
+        }
+        @keyframes barGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.22); }
+        }
+        .app-row strong { color: #ffed4e; text-align: right; font-size: 16px; text-shadow: 0 2px 0 rgba(0,0,0,.22); }
+        .hero-chip-row {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: .82fr 1.18fr;
+            gap: 8px;
+            align-items: center;
+        }
+        .cancel-chip, .saved-chip {
+            position: static; border-radius: 999px; padding: 9px 13px;
+            font-weight: 950; box-shadow: 0 14px 26px rgba(0,0,0,.2);
+            text-align: center;
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .cancel-chip {
+            background: #020617; color: #ffed4e; border: 2px solid rgba(255,255,255,.42);
+            font-size: 11px; letter-spacing: -0.25px; padding-left: 8px; padding-right: 8px;
+        }
+        .saved-chip {
+            background: linear-gradient(135deg, #10b981, #22c55e); color: white; font-size: 14px;
+            animation: savedPop 2.8s ease-in-out infinite;
+        }
+        @keyframes savedPop {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .page-grid {
+            display: grid; grid-template-columns: 1fr 400px;
+            gap: 30px; max-width: 1600px; margin: 0 auto;
+            padding: 45px 40px; align-items: start;
+        }
+        .calc-sticky { position: sticky; top: 90px; }
+        .calculator-widget {
+            background: linear-gradient(160deg, #16071f 0%, #3b0a45 52%, #7f1d1d 100%);
+            border-radius: 24px; padding: 30px 30px 18px 30px;
+            box-shadow: 0 20px 60px rgba(109,40,217,0.28);
+            border: 4px solid var(--crimson);
+        }
+        .calculator-widget h3 {
+            color: #fff; font-size: 17px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 1.2px; margin-bottom: 6px; text-align: center;
+        }
+        .calc-sub { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 600; text-align: center; margin-bottom: 20px; }
+        .sub-row {
+            display: grid; grid-template-columns: 1fr 82px; gap: 10px; align-items: center;
+            margin-bottom: 12px;
+        }
+        .sub-row label { color: rgba(255,255,255,0.78); font-size: 12px; font-weight: 800; }
+        .sub-row input {
+            width: 100%; padding: 10px 12px; border-radius: 10px; border: 2px solid rgba(251,113,133,0.55);
+            font-size: 15px; font-family: 'Poppins', sans-serif; font-weight: 800; color: #7f1d1d;
+        }
+        .sub-row input:focus { outline: none; border-color: var(--pink); }
+        .calc-button {
+            width: 100%; padding: 14px; background: linear-gradient(135deg, var(--red), var(--violet));
+            color: white; border: none; border-radius: 14px; font-size: 15px; font-weight: 900;
+            font-family: 'Poppins', sans-serif; cursor: pointer; margin: 14px 0 18px 0;
+            box-shadow: 0 8px 20px rgba(225,29,72,0.35); text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.25s;
+        }
+        .calc-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(225,29,72,0.48); }
+        .leak-result {
+            background: linear-gradient(135deg, #fb7185 0%, #be123c 45%, #6d28d9 100%);
+            border-radius: 18px; padding: 8px 20px 14px 20px; text-align: center;
+            box-shadow: 0 10px 30px rgba(225,29,72,0.35);
+        }
+        .leak-label { font-size: 11px; color: rgba(255,255,255,0.88); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+        .leak-value { font-size: 38px; color: #fff; font-weight: 900; line-height: 1.1; text-shadow: 0 3px 8px rgba(0,0,0,0.3); }
+        .leak-sub { font-size: 13px; color: #fde68a; font-weight: 800; margin-top: 6px; }
+
+        .section-title {
+            font-size: 30px; font-weight: 900; margin-bottom: 28px;
+            display: flex; align-items: center; gap: 14px; letter-spacing: -0.5px;
+        }
+        .story-section { margin-bottom: 50px; }
+        .story-content {
+            background: white; border-radius: 24px; padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--crimson); border-left: 6px solid var(--gold);
+            position: relative; overflow: hidden;
+        }
+        .story-content::before {
+            content: 'AUDIT'; position: absolute; top: -10px; right: 30px;
+            font-size: 130px; opacity: 0.04;
+        }
+        .story-content p {
+            font-size: 17px; color: #374151; margin-bottom: 22px;
+            line-height: 1.9; font-weight: 500;
+        }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: var(--crimson); font-weight: 800; }
+        .story-highlight {
+            background: linear-gradient(135deg, #fff1f2, #fce7f3);
+            border-radius: 16px; padding: 20px 24px; border-left: 5px solid var(--crimson);
+            margin: 24px 0; font-size: 17px; font-weight: 600; color: #831843;
+        }
+        .story-lead {
+            display: grid; grid-template-columns: 1fr 240px; gap: 24px;
+            background: linear-gradient(135deg, #16071f, #3b0a45 55%, #be123c);
+            color: white; border-radius: 22px; padding: 28px;
+            margin-bottom: 28px; box-shadow: 0 16px 40px rgba(109,40,217,0.22);
+        }
+        .story-lead h3 { font-size: 30px; font-weight: 900; margin-bottom: 10px; color: var(--yellow); }
+        .story-lead p { color: rgba(255,255,255,0.9); margin-bottom: 0; line-height: 1.75; }
+        .story-lead-amount {
+            background: rgba(255,255,255,0.13); border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 20px; padding: 18px; display: flex; flex-direction: column;
+            justify-content: center; text-align: center;
+        }
+        .story-lead-amount span { font-size: 13px; font-weight: 800; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+        .story-lead-amount strong { color: white; font-size: 40px; line-height: 1.1; margin-top: 8px; }
+        .scene-stack { display: grid; gap: 22px; margin-top: 26px; }
+        .story-scene {
+            background: #fff; border: 2px solid #fce7f3; border-left: 7px solid var(--crimson);
+            border-radius: 20px; padding: 26px 28px; position: relative; overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .story-scene::after {
+            content: ''; position: absolute; right: -55px; top: -55px;
+            width: 150px; height: 150px; border-radius: 50%; background: rgba(190,18,60,0.06);
+        }
+        .scene-kicker {
+            display: inline-flex; padding: 6px 14px; border-radius: 999px;
+            background: linear-gradient(135deg, var(--violet), var(--crimson));
+            color: white; font-size: 12px; font-weight: 900; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 12px;
+        }
+        .story-scene h3 { font-size: 24px; font-weight: 900; color: #1a1a2e; margin-bottom: 12px; }
+        .quote-bubble {
+            background: linear-gradient(135deg, #fff7ed, #fef3c7);
+            border: 3px solid #fbbf24; border-radius: 20px; padding: 18px 22px;
+            color: #78350f; font-size: 18px; font-weight: 800; line-height: 1.55;
+            margin: 22px 0; box-shadow: 6px 6px 0 rgba(251,191,36,0.16);
+        }
+        .money-moment {
+            background: linear-gradient(135deg, #fff1f2, #fdf2f8);
+            border-radius: 22px; border: 3px solid #fbcfe8;
+            padding: 24px; margin: 24px 0;
+        }
+        .money-moment h3 { font-size: 24px; font-weight: 900; color: #831843; margin-bottom: 18px; }
+        .money-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .money-chip {
+            background: white; border-radius: 16px; padding: 16px 14px;
+            text-align: center; border: 2px solid #fce7f3;
+        }
+        .money-chip span { display: block; color: #6b7280; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+        .money-chip strong { display: block; color: var(--crimson); font-size: 23px; font-weight: 900; }
+        .transformation {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 24px 0;
+        }
+        .transform-step {
+            background: #f8fafc; border: 2px solid #e5e7eb; border-radius: 16px;
+            padding: 13px 10px; text-align: center; font-size: 13px; font-weight: 900;
+            color: #374151;
+        }
+        .transform-step.active { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fb7185; color: #831843; }
+        .mission-box {
+            background: linear-gradient(135deg, #16071f, #3b0a45);
+            color: white; border-radius: 24px; padding: 30px;
+            box-shadow: 0 16px 40px rgba(22,7,31,0.24);
+            margin-top: 28px;
+        }
+        .mission-box h3 { color: var(--yellow); font-size: 27px; font-weight: 900; margin-bottom: 16px; }
+        .mission-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .mission-step {
+            background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.18);
+            border-radius: 16px; padding: 15px; font-size: 14px; font-weight: 800;
+        }
+        .vamp-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--violet), var(--crimson));
+            color: white; padding: 7px 20px; border-radius: 25px;
+            font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 12px; box-shadow: 0 4px 12px rgba(109,40,217,0.35);
+        }
+        .objectives-section, .days-section { margin-bottom: 50px; }
+        .objectives-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+        .objective-card {
+            background: white; border-radius: 20px; padding: 30px 20px; text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.07); transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .objective-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--violet), var(--red));
+        }
+        .objective-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 20px 50px rgba(109,40,217,0.18); }
+        .obj-icon {
+            width: 90px; height: 90px; margin: 0 auto 18px;
+            background: linear-gradient(135deg, var(--violet), var(--crimson));
+            border-radius: 22px; display: flex; align-items: center; justify-content: center;
+            font-size: 52px; box-shadow: 0 10px 25px rgba(109,40,217,0.35);
+        }
+        .objective-card h4 { font-size: 16px; font-weight: 900; color: #1a1a2e; margin-bottom: 8px; }
+        .objective-card p { font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+        .days-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 22px; }
+        .day-card {
+            background: white; border-radius: 22px; overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08); border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .day-card:hover {
+            transform: translateY(-14px); box-shadow: 0 24px 55px rgba(109,40,217,0.18);
+            border-color: var(--crimson); background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%);
+        }
+        .day-card-header {
+            background: linear-gradient(135deg, var(--violet), var(--crimson));
+            padding: 22px; text-align: center; font-size: 42px;
+        }
+        .day-card-body { padding: 24px; }
+        .day-label { font-size: 11px; font-weight: 900; color: var(--crimson); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .day-title { font-size: 18px; font-weight: 900; color: #1a1a2e; margin-bottom: 10px; }
+        .day-desc { font-size: 14px; color: #4b5563; line-height: 1.65; }
+
+        .recap-section {
+            background: linear-gradient(135deg, #16071f 0%, #3b0a45 35%, #be123c 75%, #e11d48 100%);
+            border-radius: 24px; padding: 45px 50px; margin-bottom: 40px; color: white;
+            position: relative; overflow: hidden; box-shadow: 0 20px 55px rgba(109,40,217,0.36);
+        }
+        .recap-section::after { content: 'AUDIT'; position: absolute; right: 50px; top: 40px; font-size: 110px; opacity: 0.1; }
+        .recap-content { position: relative; z-index: 2; }
+        .recap-section h2 { font-size: 34px; font-weight: 900; margin-bottom: 32px; }
+        .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .recap-item {
+            display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.12);
+            border-radius: 16px; padding: 18px 20px; border: 2px solid rgba(255,255,255,0.18);
+            font-size: 15px; font-weight: 700;
+        }
+        .recap-check { font-size: 30px; }
+        .visual-icon {
+            display: inline-grid;
+            place-items: center;
+            line-height: 1;
+        }
+        .reflection-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 22px; padding: 40px; margin-bottom: 40px;
+            border: 3px solid #6ee7b7; border-top: 6px solid #10b981;
+        }
+        .reflection-section h3 { font-size: 26px; font-weight: 900; color: #065f46; margin-bottom: 24px; }
+        .reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .prompt-box {
+            background: white; padding: 22px; border-radius: 16px; border-left: 5px solid #10b981;
+            font-size: 15px; color: #374151; line-height: 1.65; font-weight: 500;
+            box-shadow: 0 4px 12px rgba(16,185,129,0.1);
+        }
+        .resources-section { margin-bottom: 40px; }
+        .resources-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; }
+        .resource-card {
+            background: white; border-radius: 22px; padding: 36px 28px; text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07); border-top: 6px solid var(--crimson);
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .resource-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--violet), var(--red));
+        }
+        .resource-card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 22px 55px rgba(109,40,217,0.18); }
+        .resource-icon { font-size: 100px; margin-bottom: 20px; line-height: 1; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+        .resource-card h4 { font-size: 17px; font-weight: 900; color: #1a1a2e; margin-bottom: 10px; }
+        .resource-card p { font-size: 14px; color: #6b7280; line-height: 1.55; margin-bottom: 16px; }
+        .resource-card a {
+            display: inline-block; background: linear-gradient(135deg, var(--violet), var(--crimson));
+            color: white; text-decoration: none; padding: 10px 22px; border-radius: 25px;
+            font-weight: 800; font-size: 14px; transition: all 0.2s;
+        }
+        .resource-card a:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(109,40,217,0.35); }
+        .comic-placeholder {
+            background: linear-gradient(135deg, #1a1a2e 0%, #24142f 100%);
+            border-radius: 28px; padding: 50px; text-align: center;
+            border: 3px dashed rgba(251,113,133,0.55); position: relative; overflow: hidden;
+        }
+        .comic-placeholder-icon { font-size: 70px; margin-bottom: 18px; opacity: 0.86; }
+        .comic-placeholder h3 { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+        .comic-placeholder h3 span { color: var(--pink); }
+        .comic-placeholder p { font-size: 15px; color: rgba(255,255,255,0.64); font-weight: 500; max-width: 520px; margin: 0 auto; }
+        .next-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+            border-radius: 24px; padding: 50px; text-align: center; color: white;
+            box-shadow: 0 20px 55px rgba(124,58,237,0.35); position: relative; overflow: hidden;
+        }
+        .next-section::before { content: 'DONE'; position: absolute; right: 40px; bottom: 20px; font-size: 100px; opacity: 0.15; }
+        .next-section p { font-size: 16px; font-weight: 700; opacity: 0.85; margin-bottom: 14px; }
+        .next-section .tagline { font-size: 26px; font-weight: 900; color: var(--yellow); }
+
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .calc-sticky { position: static; }
+            .objectives-grid { grid-template-columns: repeat(2,1fr); }
+            .story-lead { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .objectives-grid, .reflection-grid, .recap-grid, .resources-grid, .money-grid, .transformation, .mission-list { grid-template-columns: 1fr; }
+            .hero-banner h1 { font-size: 34px; }
+            .hero-tags { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="nav-logo">Vishleshak Academy</div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-09-debit-credit-subscriptions-hybrid.html" title="Previous week">&larr;</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-10-first-salary-system-hybrid.html" title="Next week">&rarr;</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <div class="hero-bats"></div>
+    <div class="hero-content">
+        <div>
+            <div class="week-badge">Week 10 - Subscription Audit</div>
+            <h1>Subscription Audit:<br><span>The Vampire Hunt</span></h1>
+            <p class="hero-sub">Vir discovers that Netflix, YouTube, Amazon, game passes, and forgotten app trials can quietly drain money every month.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">Subscription Creep</span>
+                <span class="hero-tag">List Every Auto-Pay</span>
+                <span class="hero-tag">Check Real Usage</span>
+                <span class="hero-tag">Cancel The Rest</span>
+                <span class="hero-tag">Yearly Leak Math</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Subscription audit dashboard showing app charges and yearly leak">
+            <div class="sub-dashboard">
+                <h3>Vir's Auto-Pay Hunt <span>Live Scan</span></h3>
+                <div class="app-row"><div class="app-logo logo-netflix">N</div><span>Netflix</span><div class="app-bar"><i style="width:76%"></i></div><strong>Rs.299</strong></div>
+                <div class="app-row"><div class="app-logo logo-youtube">YT</div><span>YouTube</span><div class="app-bar"><i style="width:58%"></i></div><strong>Rs.149</strong></div>
+                <div class="app-row"><div class="app-logo logo-amazon">A</div><span>Amazon</span><div class="app-bar"><i style="width:68%"></i></div><strong>Rs.179</strong></div>
+                <div class="app-row"><div class="app-logo logo-game">GP</div><span>Game Pass</span><div class="app-bar"><i style="width:46%"></i></div><strong>Rs.79</strong></div>
+                <div class="hero-chip-row">
+                    <div class="saved-chip">Saved Rs.4,176/yr</div>
+                    <div class="cancel-chip">Keep / Cancel / Downgrade</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-grid">
+    <div class="content-col">
+        <section class="story-section">
+            <h2 class="section-title" style="color:#be123c;">The Full Story</h2>
+            <div class="story-content">
+                <div class="story-lead">
+                    <div>
+                        <h3>Vir and the Subscription Vampire</h3>
+                        <p>Vir only wanted one cricket bat grip. Nothing fancy. Just a Rs.399 grip before Sunday practice. But when he opened his banking app, the balance felt wrong. Too low. Too silent. Like money had slipped out while he was not looking.</p>
+                    </div>
+                    <div class="story-lead-amount">
+                        <span>The missing-money moment</span>
+                        <strong>Rs.399</strong>
+                    </div>
+                </div>
+
+                <div class="scene-stack">
+                    <div class="story-scene">
+                        <span class="scene-kicker">The Missing Rs.399</span>
+                        <h3>The balance said no</h3>
+                        <p><strong>Saturday night, Mumbai.</strong> Vir was sitting on the sofa with his phone in one hand and his cricket kit beside him. The grip was already in the cart. He had promised himself he would replace the old torn grip before Sunday nets.</p>
+                        <p>He tapped Pay, checked the balance, and stopped.</p>
+                        <p>"How is this possible?" he said. "I barely spent anything this week."</p>
+                        <p>Didi looked up from the dining table. "Barely spent, or barely noticed?"</p>
+                        <p>Before Vir could answer, Gulloo floated in wearing a tiny detective hat. "That," he said, "is exactly what people say before they meet the Subscription Vampire."</p>
+                        <div class="quote-bubble">"This vampire does not bite your neck. It bites Rs.99, Rs.149, Rs.299... every month."</div>
+                    </div>
+
+                    <div class="story-scene">
+                        <span class="scene-kicker">The Vampire List</span>
+                        <h3>The vampire list appeared</h3>
+                        <p>Vir opened his bank statement. At first, it looked normal: Rs.20 chai after coaching, Rs.120 canteen dosa with friends, UPI to Aarav for auto fare, one game recharge, and a few weekend snacks.</p>
+                        <p>Then Gulloo pointed at the small lines hiding between the obvious spends.</p>
+                        <p><strong>Rs.149 for YouTube Premium. Rs.99 for cloud storage. Rs.299 for Netflix. Rs.79 for a game pass. Rs.199 for an editing app.</strong></p>
+                        <p>"I use YouTube," Vir said. "Maybe Netflix. But wait... I deleted that editing app months ago."</p>
+                        <div class="quote-bubble">"Deleting the app is not cancelling the subscription," Didi said. "That is how the vampire survives."</div>
+                    </div>
+
+                    <div class="money-moment">
+                        <h3>Small Monthly, Big Yearly</h3>
+                        <div class="money-grid">
+                            <div class="money-chip"><span>YouTube</span><strong>Rs.1,788/yr</strong></div>
+                            <div class="money-chip"><span>Cloud plan</span><strong>Rs.1,188/yr</strong></div>
+                            <div class="money-chip"><span>Netflix</span><strong>Rs.3,588/yr</strong></div>
+                            <div class="money-chip"><span>Game pass</span><strong>Rs.948/yr</strong></div>
+                            <div class="money-chip"><span>Editing app</span><strong>Rs.2,388/yr</strong></div>
+                        </div>
+                        <div class="story-highlight">Total leak: <strong>Rs.825/month</strong> becomes <strong>Rs.9,900/year</strong>. That is not "just app money." That is almost 66 canteen meals at Rs.150, or many months of phone recharge.</div>
+                    </div>
+
+                    <div class="story-scene">
+                        <span class="scene-kicker">Keep, Cancel, Downgrade</span>
+                        <h3>Keep, cancel, or downgrade?</h3>
+                        <p>Didi did not say, "Cancel everything." That would have made Vir defensive in two seconds.</p>
+                        <p>Instead, she drew three columns in Vir's notebook: <strong>Use Weekly</strong>, <strong>Use Sometimes</strong>, and <strong>Never Use</strong>. YouTube stayed. Netflix stayed for now because the family used it. The game pass moved to Never Use. The editing app moved there too. Cloud storage was useful, but too big for what Vir needed.</p>
+                        <p>"This is not about cancelling fun," Didi said. "This is about paying only for what actually earns its place."</p>
+                        <p>Vir hovered over the cancel button. "What if I play that game again later?"</p>
+                        <p>Didi asked one question: "Did you play even once in the last 30 days?"</p>
+                        <p>Vir paused. Then he clicked Cancel.</p>
+                    </div>
+
+                    <div class="story-scene">
+                        <span class="scene-kicker">The Rs.4,176 Win</span>
+                        <h3>The vampire lost power</h3>
+                        <p>First, Vir cancelled the game pass and editing app. That removed <strong>Rs.278/month</strong>, or <strong>Rs.3,336/year</strong>. Then he downgraded cloud storage from Rs.99 to Rs.29, saving another <strong>Rs.840/year</strong>.</p>
+                        <p>Total saved: <strong>Rs.4,176/year</strong>. Vir stared at the number. "That's almost a good cricket kit."</p>
+                        <p>Gulloo tapped the notebook with his tiny wand. "The vampire did not disappear because you became boring. It disappeared because you started watching the door."</p>
+                        <div class="transformation">
+                            <div class="transform-step">Confused</div>
+                            <div class="transform-step">Suspicious</div>
+                            <div class="transform-step active">Aware</div>
+                            <div class="transform-step active">Cancelled</div>
+                            <div class="transform-step active">In control</div>
+                        </div>
+                        <div class="quote-bubble">"A subscription is not expensive because it is small. It becomes expensive because it repeats while you stop noticing."</div>
+                    </div>
+                </div>
+
+                <div class="mission-box">
+                    <h3>The 10-Minute Hunt</h3>
+                    <div class="mission-list">
+                        <div class="mission-step">1. Open your bank/card statement</div>
+                        <div class="mission-step">2. List every auto-pay</div>
+                        <div class="mission-step">3. Mark use weekly / sometimes / never</div>
+                        <div class="mission-step">4. Cancel or downgrade one leak</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:28px;"><strong>Vir finally bought the cricket bat grip.</strong> This time, he knew exactly where his money went. The real win was not only Rs.4,176 saved. The real win was a new question he could ask every month: <strong>"Am I still using what I am still paying for?"</strong></p>
+            </div>
+        </section>
+
+        <section class="objectives-section">
+            <h2 class="section-title" style="color:#be123c;"><span class="visual-icon">&#127919;</span> What You'll Learn This Week</h2>
+            <div class="objectives-grid">
+                <div class="objective-card"><div class="obj-icon">&#129499;</div><h4>Subscription Creep</h4><p>Small monthly charges quietly become large yearly leaks.</p></div>
+                <div class="objective-card"><div class="obj-icon">&#129534;</div><h4>List Everything</h4><p>Find all auto-pays linked to card, UPI, wallet, or app store.</p></div>
+                <div class="objective-card"><div class="obj-icon">&#128064;</div><h4>Check Real Usage</h4><p>Keep what you use. Question what you forgot.</p></div>
+                <div class="objective-card"><div class="obj-icon">&#9986;</div><h4>Cancel Leaks</h4><p>Cancel, downgrade, or share plans smartly where allowed.</p></div>
+            </div>
+        </section>
+
+        <section class="days-section">
+            <h2 class="section-title" style="color:#7c3aed;"><span class="visual-icon">&#128197;</span> Your 7-Day Journey</h2>
+            <div class="days-grid">
+                <div class="day-card"><div class="day-card-header">&#129499;</div><div class="day-card-body"><div class="day-label">Day 1 - Overview</div><div class="day-title">The Subscription Creep</div><div class="day-desc">Understand how Rs.99 and Rs.149 charges quietly become thousands per year.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#129534;</div><div class="day-card-body"><div class="day-label">Day 2 - Action</div><div class="day-title">List All Subscriptions</div><div class="day-desc">Check bank statement, card bill, UPI autopay, wallet, Play Store and App Store.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#128064;</div><div class="day-card-body"><div class="day-label">Day 3 - Audit</div><div class="day-title">What You Actually Use</div><div class="day-desc">Mark each one: weekly use, sometimes use, or never use.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#9986;</div><div class="day-card-body"><div class="day-label">Day 4 - Action</div><div class="day-title">Cancel the Rest</div><div class="day-desc">Cancel unused plans. Downgrade oversized plans. Stop free trials before they renew.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#128202;</div><div class="day-card-body"><div class="day-label">Day 5 - Math</div><div class="day-title">Yearly Savings Math</div><div class="day-desc">Monthly cost x 12 shows the real size of the leak.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#127942;</div><div class="day-card-body"><div class="day-label">Day 6 - Challenge</div><div class="day-title">Audit & Cancel Challenge</div><div class="day-desc">Find one subscription to cancel or downgrade today. Use the Vampire Leak Calculator.</div></div></div>
+                <div class="day-card"><div class="day-card-header">&#11088;</div><div class="day-card-body"><div class="day-label">Day 7 - Review</div><div class="day-title">Week 10 Complete!</div><div class="day-desc">Review your saved amount and set a monthly reminder for the next audit.</div></div></div>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <div class="recap-content">
+                <h2>&#129499; Week 10 Recap: Vampire Hunt Complete!</h2>
+                <div class="recap-grid">
+                    <div class="recap-item"><span class="recap-check">&#129534;</span><span>You listed every auto-pay and subscription</span></div>
+                    <div class="recap-item"><span class="recap-check">&#128064;</span><span>You separated used plans from forgotten plans</span></div>
+                    <div class="recap-item"><span class="recap-check">&#9986;</span><span>You know how to cancel, downgrade, or review renewals</span></div>
+                    <div class="recap-item"><span class="recap-check">&#128202;</span><span>You can convert monthly leaks into yearly money saved</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h3>&#129300; Reflection Time - Be Honest!</h3>
+            <div class="reflection-grid">
+                <div class="prompt-box">Which subscription would you keep even if money was tight? Why does it deserve a place?</div>
+                <div class="prompt-box">Which auto-pay surprised you the most when you checked the yearly cost?</div>
+                <div class="prompt-box">Do you cancel free trials before renewal, or do you usually forget? What reminder can fix that?</div>
+                <div class="prompt-box">If you saved Rs.300 per month from cancelled subscriptions, what would you use that Rs.3,600 per year for?</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title" style="color:#be123c;"><span class="visual-icon">&#128295;</span> Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">&#129534;</div><h4>Subscription Tracker</h4><p>List monthly plans, renewal dates, payment method and real usage.</p><a href="#" target="_blank">Open Tracker</a></div>
+                <div class="resource-card"><div class="resource-icon">&#9986;</div><h4>Cancel Checklist</h4><p>Find hidden renewal settings across app store, card, wallet and UPI.</p><a href="#" target="_blank">Start Audit</a></div>
+                <div class="resource-card"><div class="resource-icon">&#128202;</div><h4>Yearly Leak Sheet</h4><p>Convert every monthly charge into yearly cost before deciding.</p><a href="#" target="_blank">Calculate Cost</a></div>
+            </div>
+        </section>
+
+        <section class="next-section">
+            <p>&#127942; Week 10 Complete!</p>
+            <div class="tagline">Small leaks become big losses. Notice them early, cancel with confidence.</div>
+        </section>
+    </div>
+
+    <div class="calc-sticky">
+        <div class="calculator-widget">
+            <h3>&#129499; Vampire Leak Calculator</h3>
+            <p class="calc-sub">Add your monthly subscriptions and see the yearly drain.</p>
+            <div class="sub-row"><label>YouTube</label><input type="number" id="sub1" value="149" min="0" step="10"></div>
+            <div class="sub-row"><label>Game Pass</label><input type="number" id="sub2" value="79" min="0" step="10"></div>
+            <div class="sub-row"><label>Amazon / Cloud</label><input type="number" id="sub3" value="199" min="0" step="10"></div>
+            <div class="sub-row"><label>Netflix / OTT</label><input type="number" id="sub4" value="299" min="0" step="10"></div>
+            <button class="calc-button" onclick="calcLeak()">Show Yearly Leak</button>
+            <div class="leak-result">
+                <div class="leak-label">Yearly Drain</div>
+                <div class="leak-value" id="yearlyLeak">Rs.8,712</div>
+                <div class="leak-sub" id="monthlyLeak">Rs.726 per month</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcLeak() {
+        const ids = ['sub1', 'sub2', 'sub3', 'sub4'];
+        const monthly = ids.reduce((sum, id) => sum + (parseFloat(document.getElementById(id).value) || 0), 0);
+        const yearly = monthly * 12;
+        document.getElementById('yearlyLeak').textContent = 'Rs.' + Math.round(yearly).toLocaleString('en-IN');
+        document.getElementById('monthlyLeak').textContent = 'Rs.' + Math.round(monthly).toLocaleString('en-IN') + ' per month';
+    }
+    ['sub1', 'sub2', 'sub3', 'sub4'].forEach(id => document.getElementById(id).addEventListener('input', calcLeak));
+    calcLeak();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,1230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 9: Debit, Credit & Subscriptions | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --maroon: #7f1d1d;
+            --red: #dc2626;
+            --crimson: #be123c;
+            --gold: #fbbf24;
+            --amber: #f59e0b;
+            --teal: #14b8a6;
+            --ink: #201333;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31, 41, 55, .18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; color: white; letter-spacing: -0.3px; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            padding: 0 !important;
+        }
+        .arrow-link.disabled {
+            opacity: .42;
+            pointer-events: none;
+        }
+        .hero-banner {
+            padding: 66px 70px 84px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 52% 18%, rgba(251,191,36,.24), transparent 25%),
+                radial-gradient(circle at 86% 28%, rgba(220,38,38,.42), transparent 24%),
+                radial-gradient(circle at 100% 96%, rgba(245,158,11,.36), transparent 34%),
+                linear-gradient(135deg, #1b1030 0%, #7f1d1d 50%, #dc2626 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -115px;
+            width: 520px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px;
+            gap: 64px;
+            align-items: center;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .hero-copy {
+            position: relative;
+            z-index: 5;
+            width: auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.62);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 24px;
+        }
+        .hero-banner h1 {
+            font-size: 62px;
+            line-height: .98;
+            letter-spacing: 0;
+            font-weight: 950;
+            max-width: 940px;
+            margin-bottom: 20px;
+        }
+        .hero-sub {
+            font-size: 18px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.94);
+            max-width: 850px;
+            margin-bottom: 26px;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow: visible;
+            padding-bottom: 0;
+            max-width: 1030px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.08);
+            border: 2px solid rgba(255,255,255,.28);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.08);
+            backdrop-filter: blur(8px);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            padding: 24px 30px;
+            display: grid;
+            place-items: center;
+            z-index: 2;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .kingdom-stage {
+            position: absolute;
+            inset: 24px;
+            border-radius: 28px;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(255,255,255,.08) 1px, transparent 1px),
+                linear-gradient(145deg, #2b1027, #5b1118 55%, #9f1239);
+            background-size: 42px 42px, 42px 42px, auto;
+            border: 5px solid rgba(255,255,255,.82);
+            box-shadow: inset 0 0 0 2px rgba(27,16,48,.55);
+        }
+        .hero-rule {
+            position: absolute;
+            left: 52px;
+            right: 52px;
+            bottom: 16px;
+            width: auto;
+            background: #020617;
+            color: #fde68a;
+            border: 2px solid rgba(255,255,255,.5);
+            border-radius: 999px;
+            padding: 7px 12px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 950;
+            z-index: 3;
+            box-shadow: 0 14px 22px rgba(0,0,0,.18);
+        }
+        .kingdom-stage {
+            background:
+                radial-gradient(circle at 50% 16%, rgba(250,204,21,.26), transparent 24%),
+                radial-gradient(circle at 50% 100%, rgba(20,184,166,.22), transparent 34%),
+                linear-gradient(180deg, rgba(255,255,255,.08), transparent 42%),
+                linear-gradient(145deg, #220b26, #51111f 58%, #981836);
+            background-size: auto;
+            overflow: hidden;
+        }
+        .kingdom-stage::before {
+            content: 'Rs.99 offer';
+            position: absolute;
+            left: 30px;
+            top: 22px;
+            width: auto;
+            height: auto;
+            border-radius: 999px;
+            background: #facc15;
+            color: #450a0a;
+            border: 3px solid #fde68a;
+            padding: 8px 14px;
+            font-size: 15px;
+            font-weight: 950;
+            box-shadow: 0 14px 26px rgba(0,0,0,.24);
+            z-index: 4;
+        }
+        .kingdom-stage::after {
+            content: 'Choose the money door';
+            position: absolute;
+            right: 32px;
+            top: 24px;
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: 950;
+            letter-spacing: .3px;
+            z-index: 4;
+        }
+        .choice-path {
+            position: absolute;
+            left: 42px;
+            right: 42px;
+            top: 86px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #14b8a6, #facc15, #dc2626);
+            opacity: .78;
+            z-index: 1;
+        }
+        .riya-marker {
+            display: none;
+        }
+        .door-choice {
+            position: absolute;
+            bottom: 48px;
+            width: 118px;
+            height: 132px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255,255,255,.28), transparent 35%),
+                var(--door-bg);
+            border: 4px solid rgba(255,255,255,.58);
+            box-shadow: 0 20px 34px rgba(0,0,0,.24);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 5px;
+            padding: 22px 10px 16px;
+            color: white;
+            text-align: center;
+            z-index: 2;
+        }
+        .door-choice span {
+            position: static;
+            transform: none;
+            background: rgba(2,6,23,.78);
+            border: 1px solid rgba(255,255,255,.34);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 9px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+        .door-choice strong {
+            font-size: 26px;
+            line-height: .92;
+            text-shadow: 0 3px 0 rgba(0,0,0,.18);
+            margin-top: 4px;
+        }
+        .door-choice small {
+            color: rgba(255,255,255,.86);
+            font-size: 10px;
+            font-weight: 850;
+            line-height: 1.05;
+            max-width: 88px;
+        }
+        .debit-door { left: 46px; --door-bg: linear-gradient(145deg, #0f766e, #14b8a6); transform: rotate(-2deg); }
+        .credit-door { right: 46px; --door-bg: linear-gradient(145deg, #7f1d1d, #dc2626); transform: rotate(2deg); }
+        .sub-door {
+            left: 50%;
+            transform: translateX(-50%);
+            --door-bg: linear-gradient(145deg, #4c1d95, #9333ea);
+            width: 118px;
+            height: 132px;
+            bottom: 48px;
+            z-index: 3;
+        }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+            position: relative;
+            z-index: 3;
+        }
+        .content-col section { margin-bottom: 50px; }
+        .section-title {
+            font-size: 34px;
+            line-height: 1.08;
+            font-weight: 950;
+            margin-bottom: 24px;
+        }
+        .story-section, .journey-section, .reflection-section, .resources-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.08);
+            border: 1px solid #e5e7eb;
+        }
+        .story-section { border-top: 7px solid #dc2626; border-left: 7px solid #fbbf24; }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-tour-hero {
+            background: linear-gradient(135deg, #1b1030, #7f1d1d 58%, #dc2626);
+            border-radius: 24px;
+            padding: 32px 34px;
+            color: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 26px;
+            box-shadow: 0 18px 38px rgba(15,23,42,.14);
+        }
+        .story-tour-hero h3 { color: #ffed4e; font-size: 34px; line-height: 1.05; font-weight: 950; margin-bottom: 14px; }
+        .story-tour-hero p { color: rgba(255,255,255,.9); font-size: 19px; line-height: 1.55; font-weight: 650; margin: 0; }
+        .offer-card {
+            background: rgba(255,255,255,.12);
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+        .offer-card span { color: #ffed4e; text-transform: uppercase; letter-spacing: .7px; font-size: 13px; font-weight: 950; }
+        .offer-card strong { display: block; color: white; font-size: 44px; line-height: 1; margin-top: 12px; font-weight: 950; }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            border-top: 6px solid #dc2626;
+            border-left: 6px solid #fbbf24;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content p { font-size: 17px; color: #374151; margin-bottom: 22px; line-height: 1.9; font-weight: 520; }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #7f1d1d; font-weight: 900; }
+        .card-story-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            background: linear-gradient(135deg, #7f1d1d, #dc2626);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+        }
+        .story-lead {
+            background: linear-gradient(135deg, #1b1030, #7f1d1d 58%, #dc2626);
+            border-radius: 22px;
+            padding: 28px;
+            color: white;
+            margin-bottom: 26px;
+            display: grid;
+            grid-template-columns: 1fr 230px;
+            gap: 22px;
+        }
+        .story-lead h3 { font-size: 28px; line-height: 1.1; margin-bottom: 10px; }
+        .story-lead p { color: rgba(255,255,255,.82); font-weight: 750; }
+        .rule-card {
+            border-radius: 18px;
+            background: #fffbeb;
+            color: #7f1d1d;
+            padding: 18px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 950;
+            line-height: 1.2;
+            border: 2px solid #fcd34d;
+        }
+        .story-block {
+            border-left: 4px solid #f97316;
+            padding-left: 18px;
+            margin: 24px 0;
+        }
+        .story-block h3 { font-size: 22px; line-height: 1.15; margin-bottom: 10px; color: #7f1d1d; }
+        .story-block p { color: #374151; font-size: 17px; font-weight: 650; margin-bottom: 12px; }
+        .story-flow {
+            display: grid;
+            gap: 24px;
+        }
+        .story-scene {
+            background: #ffffff;
+            border: 1px solid #fecaca;
+            border-left: 7px solid #dc2626;
+            border-radius: 20px;
+            padding: 26px 28px;
+            box-shadow: 0 8px 24px rgba(15,23,42,.06);
+        }
+        .story-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 999px;
+            padding: 7px 12px;
+            margin-bottom: 10px;
+            background: #fff7ed;
+            color: #7f1d1d;
+            border: 1px solid #fed7aa;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+        }
+        .story-scene p {
+            color: #4b5563;
+            font-size: 17px;
+            font-weight: 650;
+            margin-bottom: 13px;
+        }
+        .story-scene p:last-child { margin-bottom: 0; }
+        .money-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 12px 0 4px;
+        }
+        .money-strip div {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
+            padding: 12px;
+            color: #7f1d1d;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+        .money-strip span {
+            display: block;
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+            margin-bottom: 4px;
+        }
+        .visual-recap-section { border-top: 8px solid #dc2626; border-left: 6px solid #fbbf24; }
+        .door-path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .door-step {
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #fecaca;
+            padding: 22px 16px;
+            text-align: center;
+            min-height: 154px;
+            display: grid;
+            align-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 24px rgba(15,23,42,.06);
+        }
+        .door-step b { display: block; font-size: 34px; line-height: 1; }
+        .door-step strong { color: #1b1030; font-size: 18px; line-height: 1.1; }
+        .door-step p { color: #64748b; font-size: 13px; line-height: 1.35; font-weight: 850; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fff7ed, #fff1f2);
+            border: 2px solid #fed7aa;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .visual-board h3 { color: #1b1030; font-size: 25px; line-height: 1.18; }
+        .door-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(15,23,42,.08);
+        }
+        .door-table th {
+            background: linear-gradient(90deg, #7f1d1d, #dc2626);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 950;
+        }
+        .door-table td {
+            background: white;
+            border-bottom: 2px solid #fff1f2;
+            color: #334155;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 750;
+        }
+        .door-table tr:last-child td { border-bottom: 0; }
+        .door-table td:first-child { color: #7f1d1d; font-weight: 950; }
+        .real-money-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #1b1030, #7f1d1d 52%, #dc2626);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #ffed4e; font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 18px; font-weight: 850; margin-bottom: 12px; }
+        .lens-visual { border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); padding: 22px; display: grid; gap: 14px; }
+        .lens-bar { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 10px; }
+        .lens-bar span { font-weight: 950; color: white; font-size: 13px; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #facc15, #dc2626); }
+        .try-section {
+            background: radial-gradient(circle at 96% 14%, rgba(220,38,38,.16), transparent 20%), linear-gradient(135deg, #fff7ed, #fff1f2);
+            border: 2px solid #fed7aa;
+            border-top: 8px solid #dc2626;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 24px; align-items: center; }
+        .try-icon { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg, #7f1d1d, #dc2626); color: white; font-size: 40px; box-shadow: 0 16px 30px rgba(127,29,29,.24); }
+        .try-copy h2 { color: #7f1d1d; font-size: 30px; line-height: 1.1; margin-bottom: 8px; font-weight: 950; }
+        .try-copy p { color: #4b5563; font-size: 18px; font-weight: 850; line-height: 1.45; }
+        .try-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+        .try-step { border-radius: 18px; background: white; border: 2px solid #fed7aa; padding: 16px; color: #1b1030; font-weight: 950; box-shadow: 0 10px 22px rgba(15,23,42,.06); }
+        .try-step span { display: block; color: #7f1d1d; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 5px; }
+        .try-pill { display: inline-flex; width: fit-content; border-radius: 999px; background: #020617; color: #ffed4e; padding: 10px 16px; font-weight: 950; margin-top: 12px; }
+        .learn-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .learn-card {
+            background: white; border-radius: 20px; padding: 28px 18px; text-align: center; box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #fbbf24; border-bottom: 5px solid #dc2626; min-height: 224px; display: grid; align-content: center; justify-items: center; gap: 10px;
+        }
+        .learn-icon { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(135deg, #7f1d1d, #dc2626); color: white; font-size: 32px; box-shadow: 0 16px 30px rgba(127,29,29,.18); }
+        .learn-card strong { font-size: 18px; line-height: 1.15; color: #1b1030; }
+        .learn-card p { color: #64748b; font-weight: 780; font-size: 13px; line-height: 1.45; }
+        .comic-section {
+            background:
+                radial-gradient(circle at 86% 8%, rgba(251,191,36,.2), transparent 24%),
+                linear-gradient(135deg, #0f172a, #1b1030 56%, #312e81);
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .comic-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+        .comic-preview {
+            height: 150px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)),
+                radial-gradient(circle at 42% 36%, rgba(250,204,21,.72), transparent 18%);
+            border: 1px solid rgba(255,255,255,.2);
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+            font-weight: 950;
+            color: #ffed4e;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+        }
+        .comic-badge { background: rgba(251,191,36,.18); color: #ffed4e; }
+        .comic-section h2 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; color: #ffed4e; }
+        .comic-section p { color: rgba(255,255,255,.86); font-size: 16px; max-width: 780px; }
+        .comic-dots { display: flex; gap: 8px; margin-top: 18px; }
+        .comic-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.28); display: inline-block; }
+        .comic-dots span:first-child { background: #ffed4e; width: 32px; border-radius: 999px; }
+        .journey-section { overflow: hidden; }
+        .gate-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(120px, 1fr));
+            gap: 12px;
+            position: relative;
+            min-width: 930px;
+            padding: 26px 6px 12px;
+        }
+        .gate-grid::before {
+            content: '';
+            position: absolute;
+            left: 38px;
+            right: 38px;
+            top: 78px;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #14b8a6, #fbbf24, #dc2626, #9333ea);
+            opacity: .18;
+        }
+        .gate-card {
+            position: relative;
+            background: white;
+            border: 2px solid #fee2e2;
+            border-radius: 18px 18px 12px 12px;
+            min-height: 220px;
+            padding: 58px 12px 16px;
+            box-shadow: 0 16px 30px rgba(15,23,42,.08);
+            text-align: center;
+        }
+        .gate-card:nth-child(even) { margin-top: 46px; }
+        .gate-pin {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: #020617;
+            color: #fde68a;
+            border: 4px solid white;
+            font-size: 20px;
+            font-weight: 950;
+            box-shadow: 0 12px 22px rgba(15,23,42,.18);
+        }
+        .gate-label { color: #991b1b; text-transform: uppercase; font-size: 11px; font-weight: 950; letter-spacing: .5px; }
+        .gate-title { font-size: 18px; line-height: 1.08; font-weight: 950; margin: 7px 0; color: #201333; }
+        .gate-desc { color: #6b7280; font-size: 13px; font-weight: 800; line-height: 1.28; }
+        .gate-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin: 14px auto 0;
+            background: linear-gradient(135deg, #fef3c7, #fecaca);
+            color: #7f1d1d;
+            font-weight: 950;
+        }
+        .journey-scroll { overflow-x: auto; padding-bottom: 6px; }
+        .journey-scroll::-webkit-scrollbar { height: 8px; }
+        .journey-scroll::-webkit-scrollbar-track { background: #fee2e2; border-radius: 999px; }
+        .journey-scroll::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 999px; }
+        .recap-section {
+            background: linear-gradient(135deg, #1b1030, #7f1d1d 58%, #dc2626);
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .recap-section h2 { font-size: 32px; line-height: 1.08; margin-bottom: 20px; }
+        .recap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .recap-item {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 16px;
+            padding: 16px;
+            font-weight: 850;
+        }
+        .recap-item strong { color: #fde68a; display: block; margin-bottom: 4px; }
+        .reflection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .reflection-card {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .reflection-card h4 { color: #7f1d1d; font-size: 18px; line-height: 1.15; margin-bottom: 8px; }
+        .reflection-card p { color: #4b5563; font-weight: 700; font-size: 14px; }
+        .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .resource-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 20px;
+            background: linear-gradient(180deg, #fff, #fff7ed);
+        }
+        .resource-icon {
+            width: 74px;
+            height: 62px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #fef3c7, #fee2e2);
+            color: #7f1d1d;
+            font-weight: 950;
+            font-size: 22px;
+        }
+        .resource-card h4 { font-size: 20px; font-weight: 950; margin-bottom: 8px; }
+        .resource-card p { color: #6b7280; font-size: 15px; margin-bottom: 16px; }
+        .resource-cta {
+            display: inline-flex;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 10px 16px;
+            color: white;
+            font-size: 13px;
+            font-weight: 950;
+            text-decoration: none;
+            background: linear-gradient(135deg, #7f1d1d, #dc2626);
+        }
+        .closing-section {
+            background:
+                radial-gradient(circle at 12% 12%, rgba(250,204,21,.24), transparent 26%),
+                linear-gradient(135deg, #1b1030, #7f1d1d 58%, #dc2626);
+            color: white;
+            border-radius: 24px;
+            padding: 42px 34px;
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            position: relative;
+            overflow: hidden;
+        }
+        .closing-section p { font-size: 16px; font-weight: 800; opacity: .86; margin-bottom: 12px; }
+        .closing-section .tagline { font-size: 28px; line-height: 1.08; font-weight: 950; color: #ffed4e; }
+        .calc-sticky { position: sticky; top: 90px; }
+        .card-tool {
+            background: white;
+            border-radius: 18px;
+            padding: 0 18px 12px;
+            border: 3px solid #dc2626;
+            box-shadow: 0 14px 34px rgba(15,23,42,.11);
+            max-height: calc(100vh - 132px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .card-tool::-webkit-scrollbar { width: 8px; }
+        .card-tool::-webkit-scrollbar-track { background: #fee2e2; border-radius: 999px; }
+        .card-tool::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 999px; }
+        .card-tool::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            height: 118px;
+            background:
+                radial-gradient(circle at 86% 20%, rgba(250,204,21,.26), transparent 30%),
+                linear-gradient(135deg, #1b1030, #7f1d1d 58%, #dc2626);
+            z-index: 0;
+        }
+        .tool-head, .tool-row, .result-box, .tool-note, .door-picker, .quick-row { position: relative; z-index: 1; }
+        .tool-head {
+            color: white;
+            padding: 18px 0 11px;
+            margin-bottom: 18px;
+        }
+        .card-tool h3 { font-size: 21px; color: #ffed4e; margin: 0 0 5px; line-height: 1.08; }
+        .tool-subtitle { color: rgba(255,255,255,.86); font-size: 11px; font-weight: 750; max-width: 300px; line-height: 1.28; }
+        .tool-row { margin-bottom: 7px; }
+        .tool-row label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #374151;
+            font-size: 11px;
+            font-weight: 900;
+            margin-bottom: 3px;
+        }
+        .tool-row input, .tool-row select {
+            width: 100%;
+            border: 2px solid #fecaca;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font: inherit;
+            font-weight: 850;
+            color: #201333;
+            background: #fffafa;
+            outline: none;
+        }
+        .tool-row input:focus, .tool-row select:focus { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.12); }
+        .door-picker { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 10px; }
+        .pay-door {
+            border: 2px solid #fecaca;
+            background: #fffafa;
+            border-radius: 16px;
+            padding: 12px 13px;
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 10px;
+            align-items: center;
+            color: #201333;
+            font: inherit;
+            font-weight: 950;
+            text-align: left;
+            cursor: pointer;
+        }
+        .pay-door strong {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: #fee2e2;
+            color: #7f1d1d;
+            font-size: 18px;
+        }
+        .pay-door span { display: block; color: #6b7280; font-size: 12px; font-weight: 800; line-height: 1.2; }
+        .pay-door.active { background: linear-gradient(135deg, #1b1030, #7f1d1d); color: white; border-color: #fbbf24; }
+        .pay-door.active strong { background: #facc15; color: #450a0a; }
+        .pay-door.active span { color: #fee2e2; }
+        .quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+        .quick-row button {
+            border: 0;
+            border-radius: 999px;
+            background: #fee2e2;
+            color: #7f1d1d;
+            padding: 9px 6px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 950;
+            cursor: pointer;
+        }
+        .quick-row button:hover { background: #fecaca; }
+        .result-box {
+            background:
+                radial-gradient(circle at 90% 12%, rgba(250,204,21,.24), transparent 30%),
+                linear-gradient(135deg, #fff7ed, #fef2f2);
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 9px;
+            margin: 10px 0;
+        }
+        .result-main {
+            background: linear-gradient(135deg, #1b1030, #7f1d1d);
+            color: white;
+            border-radius: 13px;
+            padding: 10px;
+            box-shadow: 0 10px 22px rgba(127,29,29,.18);
+        }
+        .result-main span { display: block; color: #ffed4e; text-transform: uppercase; font-size: 10px; letter-spacing: .6px; font-weight: 950; }
+        .result-main strong { display: block; color: white; font-size: 21px; line-height: 1.05; margin-top: 3px; }
+        .habit-status {
+            background: #fff7ed;
+            border: 2px solid #fdba74;
+            color: #7c2d12;
+            border-radius: 14px;
+            padding: 10px;
+            font-weight: 900;
+            margin-top: 9px;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+        .habit-status.good { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .mini-ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+        .mini-ledger div {
+            background: white;
+            border-radius: 11px;
+            padding: 7px 5px;
+            text-align: center;
+            color: #7f1d1d;
+            font-size: 11px;
+            font-weight: 900;
+            border: 1px solid #fed7aa;
+        }
+        .mini-ledger span { display: block; color: #6b7280; font-size: 9px; text-transform: uppercase; letter-spacing: .3px; }
+        .tool-note { color: #6b7280; font-size: 12px; margin-top: 8px; font-weight: 700; line-height: 1.35; }
+        footer { background: rgba(15,36,56,0.97); color: #d8c8ff; padding: 24px 50px; }
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .calc-sticky { position: static; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-sub { font-size: 16px; }
+            .hero-tags { flex-wrap: wrap; gap: 8px; }
+            .hero-tag { font-size: 11px; padding: 7px 10px; }
+            .hero-visual { min-height: 285px; padding: 24px 18px; }
+            .kingdom-stage { inset: 20px; }
+            .kingdom-stage::before { left: 14px; right: 14px; bottom: 40px; height: 42px; }
+            .kingdom-stage::after { width: 58px; height: 58px; font-size: 14px; top: 24px; }
+            .door-choice { width: 82px; height: 104px; bottom: 70px; padding: 18px 6px 12px; border-radius: 20px; }
+            .door-choice span { font-size: 9px; padding: 5px 7px; }
+            .door-choice strong { font-size: 18px; }
+            .door-choice small { font-size: 9px; }
+            .debit-door { left: 18px; }
+            .credit-door { right: 18px; }
+            .sub-door { width: 88px; height: 112px; bottom: 64px; }
+            .choice-path { top: 92px; left: 50%; right: auto; height: 70px; }
+            .riya-marker { top: 96px; }
+            .hero-rule { left: 24px; right: 24px; bottom: 18px; width: auto; font-size: 9px; }
+            .page-grid { padding: 28px 18px; }
+            .story-section, .journey-section, .reflection-section, .resources-section { padding: 24px; }
+            .story-lead, .comic-card, .recap-grid, .reflection-grid, .resources-grid { grid-template-columns: 1fr; }
+            .card-tool { max-height: none; }
+            .closing-section .tagline { font-size: 23px; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-08-upi-safety-hybrid.html" title="Previous week">&larr;</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-10-subscription-audit-hybrid.html" title="Next week">&rarr;</a>
+    </div>
+</nav>
+
+<header class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-copy">
+            <div class="week-badge">⚠️ Week 9 - Debit, Credit & Subscriptions</div>
+            <h1>Card Kingdom:<br><span>The Three Doors</span></h1>
+            <p class="hero-sub">Riya faces one Rs.99 offer and three payment doors: now, later, and repeat. The card is never the problem; the habit is.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">💳 Debit vs Credit Cards</span>
+                <span class="hero-tag">👑 How Credit Cards Work</span>
+                <span class="hero-tag">🔄 The Auto-Pay Trap</span>
+                <span class="hero-tag">👻 Hidden Subscription Charges</span>
+                <span class="hero-tag">🛡️ Using Cards Wisely</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Card Kingdom visual showing debit, credit, and subscription doors">
+            <div class="kingdom-stage">
+                <div class="choice-path"></div>
+                <div class="riya-marker" aria-hidden="true"></div>
+                <div class="door-choice debit-door"><span>Debit</span><strong>Now</strong><small>money leaves</small></div>
+                <div class="door-choice credit-door"><span>Credit</span><strong>Later</strong><small>full bill</small></div>
+                <div class="door-choice sub-door"><span>Trial</span><strong>Repeat</strong><small>set date</small></div>
+                <div class="hero-rule">The card is never the problem. The habit is.</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="page-grid">
+    <div class="content-col">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title" style="color:#7f1d1d;">📚 The Full Story</h2>
+            <div class="story-tour-hero">
+                <div>
+                    <h3>The Three Doors of Card Kingdom</h3>
+                    <p>Riya sees one Rs.99 offer and three payment doors. Each door opens the same show, but each one moves money differently.</p>
+                </div>
+                <div class="offer-card"><span>First-month offer</span><strong>Rs.99</strong></div>
+            </div>
+            <div class="story-content">
+                <p><strong>Riya found the offer at 9:47 p.m.</strong> Homework was done, her brain wanted a reward, and the mystery series everyone was discussing was finally on sale. First month: Rs.99.</p>
+                <p>Below the poster were three buttons: pay with debit card, pay with credit card, and start free trial. They all looked easy. That was the problem.</p>
+                <p>Didi looked over from the dining table. "That face means a money riddle." Riya nodded. "They all let me watch now, but they cannot all mean the same thing." The phone shimmered, and the room became Card Kingdom.</p>
+                <div class="story-highlight">Card rule: the card is never the problem. The habit behind the card is the problem.</div>
+
+                <div class="card-story-badge">Door 1 - Debit Now</div>
+                <p>The teal door opened first. Rs.99 left Riya's own money today. No future bill. No surprise later. Debit was honest: useful when she had the money and was ready for it to leave now.</p>
+
+                <div class="card-story-badge">Door 2 - Credit Later</div>
+                <p>The red door opened into a hall of bills. Credit could pay today, but Riya would pay later. Didi made the rule clear: credit is borrowed money. Safe habit means paying the full bill on time, not pretending borrowed money is extra money.</p>
+
+                <div class="card-story-badge">Door 3 - Trial Repeat</div>
+                <p>The purple door sang, "No payment today!" Behind it was a calendar: Day 1 free, Day 30 Rs.299, Day 60 Rs.299 again. The trial was not evil. Forgetting the renewal date was the leak.</p>
+
+                <p>The app timer shouted, "Offer ends soon." Riya remembered Vir's Scam City rule: if a screen rushes you, slow down. She put the phone on the table and wrote three questions.</p>
+                <p><strong>Before debit:</strong> do I have the money now? <strong>Before credit:</strong> can I pay the full bill on time? <strong>Before subscription:</strong> have I written the cancel or renewal date somewhere I will actually see?</p>
+                <p>Then Riya checked one more thing: Papa already had the same app in the family subscription. She did not open a new door at all. She joined the existing profile and wrote the final rule: read the door before you enter.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title" style="color:#7f1d1d;">🧭 Story Visual Recap</h2>
+            <div class="door-path">
+                <div class="door-step"><b>💳</b><strong>Debit</strong><p>Money leaves now. Check balance first.</p></div>
+                <div class="door-step"><b>🧾</b><strong>Credit</strong><p>Borrow now. Pay full bill later.</p></div>
+                <div class="door-step"><b>🔁</b><strong>Subscription</strong><p>Repeats until cancelled. Set date.</p></div>
+            </div>
+            <div class="visual-board">
+                <h3>Read The Door Before You Enter</h3>
+                <table class="door-table">
+                    <thead><tr><th>Door</th><th>Money Move</th><th>Teen Check</th></tr></thead>
+                    <tbody>
+                        <tr><td>Debit</td><td>Money leaves today</td><td>Do I have balance now?</td></tr>
+                        <tr><td>Credit</td><td>Bill arrives later</td><td>Can I pay full bill on time?</td></tr>
+                        <tr><td>Subscription</td><td>Charge repeats</td><td>Where is the cancel date?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title" style="color:#7f1d1d;">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>Small card choices can become invisible habits</h3>
+                    <p>Rs.99 feels tiny because it is one tap. But cards and subscriptions make small payments easy to repeat without noticing.</p>
+                    <p>Riya's win is not avoiding every payment. Her win is knowing whether money moves now, later, or again and again.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-bar"><span>Debit feel</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+                    <div class="lens-bar"><span>Credit delay</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+                    <div class="lens-bar"><span>Repeat leak</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today: Door Check</h2>
+                    <p>Open one app or card statement and find one payment. Label it: now, later, or repeat.</p>
+                    <div class="try-pill">Now. Later. Repeat.</div>
+                </div>
+                <div class="try-steps">
+                    <div class="try-step"><span>1. Find</span>Pick one recent app/card payment.</div>
+                    <div class="try-step"><span>2. Label</span>Debit, credit, or subscription?</div>
+                    <div class="try-step"><span>3. Decide</span>Keep, cancel, or set reminder?</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <div class="comic-card">
+                <div class="comic-preview" aria-label="Comic coming soon preview">Rs.99</div>
+                <div>
+                    <span class="story-badge comic-badge">Week 9 Comic</span>
+                    <h2>Card Kingdom: Comic Version Coming Soon</h2>
+                    <p>Coming soon: a 7-page comic recap where Riya learns the three payment doors: now, later, and repeat.</p>
+                    <div class="comic-dots" aria-label="Comic page preview dots">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title" style="color:#7f1d1d;">What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">Now</div><h4>Debit Door</h4><p>Know when money leaves today and why balance matters.</p></div>
+                <div class="learn-card"><div class="learn-icon">Bill</div><h4>Credit Door</h4><p>Understand borrowed money and the full-bill habit.</p></div>
+                <div class="learn-card"><div class="learn-icon">Loop</div><h4>Subscription Door</h4><p>Spot repeat charges before they become invisible leaks.</p></div>
+                <div class="learn-card"><div class="learn-icon">Ask</div><h4>Card Habit</h4><p>Pause before paying: now, later, or repeat?</p></div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h2 class="section-title" style="color:#7f1d1d;">📅 Your 7-Day Card Kingdom Quest</h2>
+            <div class="journey-scroll">
+                <div class="gate-grid">
+                    <div class="gate-card"><div class="gate-pin">1</div><div class="gate-label">Day 1</div><div class="gate-title">Debit vs Credit Cards</div><div class="gate-desc">See whose money is moving: yours now, or borrowed money later.</div><div class="gate-icon">💳</div></div>
+                    <div class="gate-card"><div class="gate-pin">2</div><div class="gate-label">Day 2</div><div class="gate-title">How Credit Cards Work</div><div class="gate-desc">A swipe today becomes a bill that must be paid in full.</div><div class="gate-icon">👑</div></div>
+                    <div class="gate-card"><div class="gate-pin">3</div><div class="gate-label">Day 3</div><div class="gate-title">The Auto-Pay Trap</div><div class="gate-desc">A saved card can keep paying after you stop noticing.</div><div class="gate-icon">🔄</div></div>
+                    <div class="gate-card"><div class="gate-pin">4</div><div class="gate-label">Day 4</div><div class="gate-title">Hidden Subscription Charges</div><div class="gate-desc">Small monthly charges can become invisible leaks.</div><div class="gate-icon">👻</div></div>
+                    <div class="gate-card"><div class="gate-pin">5</div><div class="gate-label">Day 5</div><div class="gate-title">Using Cards Wisely</div><div class="gate-desc">Read the door before you enter: now, later, or repeat.</div><div class="gate-icon">🛡️</div></div>
+                    <div class="gate-card"><div class="gate-pin">6</div><div class="gate-label">Day 6</div><div class="gate-title">Review Your Cards Challenge</div><div class="gate-desc">Audit one app or card choice before tapping pay.</div><div class="gate-icon">🔎</div></div>
+                    <div class="gate-card"><div class="gate-pin">7</div><div class="gate-label">Day 7</div><div class="gate-title">Weekly Review</div><div class="gate-desc">Choose the right money door for the right habit.</div><div class="gate-icon">👑</div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <h2>Week 9 Complete: Card Habit Awake</h2>
+            <div class="recap-grid">
+                <div class="recap-item"><strong>✅ Debit</strong>Money leaves now. Check balance first.</div>
+                <div class="recap-item"><strong>✅ Credit</strong>Borrow now. Pay full bill on time.</div>
+                <div class="recap-item"><strong>✅ Subscription</strong>Repeats until cancelled. Set a reminder.</div>
+                <div class="recap-item"><strong>✅ Habit</strong>The card is never the problem. The habit is.</div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title" style="color:#047857;">🌱 Money Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card"><h4>Before debit</h4><p>Ask: am I okay with this money leaving today?</p></div>
+                <div class="reflection-card"><h4>Before credit</h4><p>Ask: can I pay the full bill when it comes?</p></div>
+                <div class="reflection-card"><h4>Before trial</h4><p>Ask: where is the cancel date written?</p></div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title" style="color:#7f1d1d;">🛠️ Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">💳</div><h4>Debit Door Card</h4><p>A reminder that debit is real money leaving now.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">🧾</div><h4>Credit Bill Rule</h4><p>Practice the full-bill-on-time habit before borrowing.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">🔁</div><h4>Repeat Date Sheet</h4><p>Write the renewal date before starting a trial.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <p>💳 Week 9 Complete!</p>
+            <div class="tagline">The card is never the problem. The habit is.</div>
+        </section>
+    </div>
+
+    <aside class="calc-sticky">
+        <div class="card-tool">
+            <div class="tool-head">
+                <h3>Pick A Door</h3>
+                <div class="tool-subtitle">Tap one door and see what happens to your money.</div>
+            </div>
+            <div class="door-picker">
+                <button class="pay-door active" data-type="debit"><strong>Now</strong><div>Debit Door<span>Money leaves today.</span></div></button>
+                <button class="pay-door" data-type="credit"><strong>Later</strong><div>Credit Scroll<span>A bill waits later.</span></div></button>
+                <button class="pay-door" data-type="subscription"><strong>Loop</strong><div>Trial Door<span>Small charge repeats.</span></div></button>
+            </div>
+            <div class="tool-row">
+                <label for="amount"><span>Amount</span><span>Rs.</span></label>
+                <input id="amount" type="number" value="299" min="0">
+            </div>
+            <div class="quick-row" aria-label="Quick amount choices">
+                <button data-amount="99">Rs.99</button>
+                <button data-amount="299">Rs.299</button>
+                <button data-amount="999">Rs.999</button>
+            </div>
+            <div class="tool-row">
+                <label for="months"><span>Repeat Time</span><span>months</span></label>
+                <input id="months" type="number" value="3" min="1">
+            </div>
+            <div class="tool-row">
+                <label for="fullPay"><span>Credit Promise</span><span>full bill?</span></label>
+                <select id="fullPay">
+                    <option value="yes">Yes, full bill on time</option>
+                    <option value="no">Not sure yet</option>
+                </select>
+            </div>
+            <div class="result-box">
+                <div class="result-main"><span id="doorLabel">Debit Door</span><strong id="headline">Money leaves now</strong></div>
+                <div class="habit-status" id="habitStatus">Check your balance before paying.</div>
+                <div class="mini-ledger">
+                    <div><span>Today</span><strong id="todayCost">Rs.299</strong></div>
+                    <div><span>Future</span><strong id="futureCost">Rs.0</strong></div>
+                    <div><span>Habit</span><strong id="habitWord">Check</strong></div>
+                </div>
+            </div>
+            <p class="tool-note">Learning tool only. Real card fees, limits, interest, and renewal rules depend on the bank/app.</p>
+        </div>
+    </aside>
+</div>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+let selectedDoor = 'debit';
+const amount = document.getElementById('amount');
+const months = document.getElementById('months');
+const fullPay = document.getElementById('fullPay');
+const doorLabel = document.getElementById('doorLabel');
+const headline = document.getElementById('headline');
+const habitStatus = document.getElementById('habitStatus');
+const todayCost = document.getElementById('todayCost');
+const futureCost = document.getElementById('futureCost');
+const habitWord = document.getElementById('habitWord');
+
+function rupees(value) {
+    return 'Rs.' + Math.max(0, Math.round(value || 0)).toLocaleString('en-IN');
+}
+
+function updateDecoder() {
+    const type = selectedDoor;
+    const amt = Number(amount.value) || 0;
+    const repeat = Math.max(1, Number(months.value) || 1);
+    habitStatus.className = 'habit-status';
+
+    if (type === 'debit') {
+        doorLabel.textContent = 'Debit Door';
+        headline.textContent = 'Money leaves now';
+        habitStatus.textContent = 'Use debit when you have the money and are ready for it to leave today.';
+        habitStatus.className = 'habit-status good';
+        todayCost.textContent = rupees(amt);
+        futureCost.textContent = rupees(0);
+        habitWord.textContent = 'Balance';
+    } else if (type === 'credit') {
+        doorLabel.textContent = 'Credit Scroll';
+        headline.textContent = 'Borrow now, bill later';
+        todayCost.textContent = rupees(0);
+        futureCost.textContent = rupees(amt);
+        if (fullPay.value === 'yes') {
+            habitStatus.textContent = 'Safer credit habit: pay the full bill on time, not only the minimum.';
+            habitStatus.className = 'habit-status good';
+            habitWord.textContent = 'Full bill';
+        } else {
+            habitStatus.textContent = 'Risky credit habit: do not borrow until you know how the full bill will be paid.';
+            habitWord.textContent = 'Pause';
+        }
+    } else {
+        doorLabel.textContent = 'Repeat Gate';
+        headline.textContent = 'Small charge repeats';
+        todayCost.textContent = rupees(amt);
+        futureCost.textContent = rupees(amt * repeat);
+        habitStatus.textContent = 'Subscription habit: write the renewal or cancel date before starting.';
+        habitWord.textContent = 'Reminder';
+    }
+}
+
+document.querySelectorAll('.pay-door').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.pay-door').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        selectedDoor = button.dataset.type;
+        updateDecoder();
+    });
+});
+document.querySelectorAll('.quick-row button').forEach(button => {
+    button.addEventListener('click', () => {
+        amount.value = button.dataset.amount;
+        updateDecoder();
+    });
+});
+[amount, months, fullPay].forEach(item => item.addEventListener('input', updateDecoder));
+updateDecoder();
+</script>
+</body>
+</html>

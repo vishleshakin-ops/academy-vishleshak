@@ -1,0 +1,1372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12: Flexible Money Rules | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --warm: #7c2d12;
+            --orange: #f97316;
+            --amber: #f59e0b;
+            --gold: #facc15;
+            --green: #10b981;
+            --teal: #0f766e;
+            --violet: #7c3aed;
+            --pink: #ec4899;
+            --ink: #201333;
+            --muted: #64748b;
+            --bg: #f1f5f9;
+            --cream: #fff7ed;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31,41,55,.18);
+        }
+        .nav-logo { font-size: 28px; font-weight: 950; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .nav-right a.disabled { opacity: .55; pointer-events: none; }
+        .arrow-link { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0 !important; font-size: 20px; }
+
+        .hero-banner {
+            padding: 58px 70px 66px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 17% 14%, rgba(250,204,21,.28), transparent 25%),
+                radial-gradient(circle at 78% 10%, rgba(16,185,129,.24), transparent 24%),
+                radial-gradient(circle at 100% 90%, rgba(255,255,255,.18), transparent 33%),
+                linear-gradient(135deg, #7c2d12 0%, #f59e0b 48%, #facc15 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -70px;
+            bottom: -120px;
+            width: 560px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.13);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 560px;
+            gap: 46px;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.58);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 { font-size: 58px; line-height: 1.1; font-weight: 950; max-width: 920px; margin-bottom: 22px; }
+        .hero-banner h1 span { color: #fff7ad; }
+        .hero-sub { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.96); max-width: 900px; margin-bottom: 30px; white-space: nowrap; }
+        .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; max-width: 1040px; }
+        .hero-tag {
+            white-space: nowrap;
+            background: rgba(255,255,255,.14);
+            border: 2px solid rgba(255,255,255,.34);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 30px;
+            min-height: 390px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            display: grid;
+            place-items: center;
+        }
+        .bridge-card {
+            position: absolute;
+            inset: 20px 28px;
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(34,197,94,.24), transparent 22%),
+                radial-gradient(circle at 82% 14%, rgba(250,204,21,.28), transparent 26%),
+                linear-gradient(160deg, #34110a, #9a3412 48%, #0f766e);
+            border: 5px solid rgba(255,255,255,.84);
+            padding: 18px 24px 24px;
+            display: grid;
+            grid-template-rows: auto minmax(168px, 1fr) auto;
+            gap: 10px;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 24px 42px rgba(15,23,42,.25);
+            animation: none;
+        }
+        .bridge-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; position: relative; z-index: 9; }
+        .bridge-top span { color: #fde68a; font-size: 11px; font-weight: 950; text-transform: uppercase; letter-spacing: .9px; }
+        .bridge-top strong { color: white; font-size: 25px; line-height: .95; font-weight: 950; white-space: nowrap; }
+        .bridge-scene {
+            position: relative;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 48% 10%, rgba(254,243,199,.18), transparent 30%),
+                linear-gradient(180deg, rgba(255,255,255,.12) 0 45%, rgba(15,118,110,.16) 46% 100%);
+            border: 1px solid rgba(255,255,255,.22);
+            overflow: hidden;
+            min-height: 168px;
+        }
+        .river {
+            position: absolute;
+            left: -70px;
+            right: -70px;
+            bottom: 0;
+            height: 86px;
+            background:
+                repeating-linear-gradient(-10deg, rgba(255,255,255,.18) 0 18px, transparent 18px 54px),
+                linear-gradient(90deg, rgba(14,165,233,.9), rgba(45,212,191,.95), rgba(14,165,233,.9));
+            border-radius: 52% 52% 0 0;
+            animation: riverFlow 4.8s linear infinite;
+        }
+        .river::before,
+        .river::after {
+            content: '';
+            position: absolute;
+            left: -8%;
+            width: 116%;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.16);
+            animation: waveSlide 5.5s linear infinite;
+        }
+        .river::before { top: 12px; }
+        .river::after { top: 42px; animation-duration: 6.8s; opacity: .72; }
+        .bridge-deck {
+            position: absolute;
+            left: 72px;
+            right: 72px;
+            top: 66px;
+            height: 24px;
+            border-radius: 999px;
+            background:
+                repeating-linear-gradient(90deg, rgba(124,45,18,.28) 0 10px, transparent 10px 26px),
+                linear-gradient(180deg, #fef3c7, #facc15);
+            border: 4px solid rgba(255,255,255,.78);
+            box-shadow: 0 16px 22px rgba(0,0,0,.18);
+            z-index: 3;
+        }
+        .bridge-arc {
+            position: absolute;
+            left: 38px;
+            right: 38px;
+            top: 48px;
+            height: 116px;
+            border-radius: 150px 150px 28px 28px;
+            border: 18px solid #fef3c7;
+            border-bottom: 0;
+            box-shadow: 0 18px 24px rgba(0,0,0,.16);
+            z-index: 2;
+        }
+        .bridge-arc::after {
+            content: '';
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            top: 38px;
+            border-top: 4px dashed rgba(124,45,18,.74);
+        }
+        .bridge-pillars {
+            position: absolute;
+            left: 90px;
+            right: 90px;
+            bottom: 34px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 4;
+        }
+        .pillar { width: 28px; height: 82px; border-radius: 14px 14px 5px 5px; background: linear-gradient(180deg,#ffedd5,#fdba74); border: 4px solid rgba(255,255,255,.9); box-shadow: 0 12px 18px rgba(0,0,0,.16); }
+        .bridge-note {
+            position: absolute;
+            min-width: 120px;
+            border-radius: 18px;
+            background: white;
+            color: #7c2d12;
+            padding: 10px 12px;
+            font-weight: 950;
+            text-align: center;
+            box-shadow: 0 16px 24px rgba(0,0,0,.18);
+            z-index: 5;
+        }
+        .bridge-note small { display: block; color: #0f766e; font-size: 10px; text-transform: uppercase; }
+        .note-left { left: 22px; top: 22px; }
+        .note-right { right: 22px; top: 22px; }
+        .walker {
+            position: absolute;
+            left: 50%;
+            top: 70px;
+            width: auto;
+            height: 46px;
+            margin-left: -34px;
+            border-radius: 999px;
+            background: #facc15;
+            display: grid;
+            place-items: center;
+            color: #1b1030;
+            font-size: 13px;
+            padding: 0 16px;
+            font-weight: 950;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            box-shadow: 0 14px 24px rgba(0,0,0,.22);
+            z-index: 10;
+        }
+        .bridge-rule {
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 950;
+            overflow: hidden;
+            position: relative;
+            align-self: end;
+        }
+        .bridge-rule::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: -40%;
+            width: 36%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+            animation: none;
+        }
+        @keyframes bridgeFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes shine { 55%,100% { left: 110%; } }
+        @keyframes riverFlow { 0% { background-position: 0 0, 0 0; } 100% { background-position: 180px 0, 260px 0; } }
+        @keyframes waveSlide { 0% { transform: translateX(-8%) scaleY(1); } 100% { transform: translateX(8%) scaleY(.92); } }
+        @media (prefers-reduced-motion: reduce) {
+            .bridge-card, .bridge-rule::after { animation: none; }
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .main-column { display: grid; gap: 36px; min-width: 0; }
+        .story-section, .comic-section, .journey-section, .recap-section, .reflection-section, .resources-section, .try-section, .learn-section, .real-money-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 38px 38px;
+            box-shadow: 0 26px 55px rgba(15,23,42,.09);
+            border: 1px solid rgba(148,163,184,.22);
+        }
+        .story-section {
+            border-top: 7px solid #f59e0b;
+            border-left: 7px solid #fbbf24;
+            position: relative;
+            overflow: hidden;
+            padding: 42px 48px 46px;
+        }
+        .story-section::before {
+            content: '12';
+            position: absolute;
+            top: -40px;
+            right: 34px;
+            font-size: 170px;
+            line-height: 1;
+            font-weight: 950;
+            color: rgba(249,115,22,.055);
+            pointer-events: none;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #9a3412;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .55px;
+            margin-bottom: 14px;
+        }
+        h2 { font-size: 34px; line-height: 1.18; margin-bottom: 16px; color: #1b1030; }
+        h3 { font-size: 22px; line-height: 1.2; color: #1b1030; margin-bottom: 10px; }
+        p { font-size: 17px; color: #334155; margin-bottom: 15px; }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #7c2d12;
+            font-size: 36px;
+            line-height: 1.08;
+            font-weight: 950;
+            margin-bottom: 24px;
+        }
+        .title-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            color: white;
+            font-size: 30px;
+            background: linear-gradient(135deg, #f97316, #7c3aed);
+            box-shadow: 0 14px 28px rgba(124,45,18,.18);
+        }
+        .recap-section .section-title,
+        .comic-section .section-title {
+            color: white;
+        }
+        .recap-section .title-icon,
+        .comic-section .title-icon {
+            background: linear-gradient(135deg, #facc15, #10b981);
+            color: #1b1030;
+        }
+        .story-section h2, .story-section p, .story-section .section-label, .story-section .story-badge, .story-section .story-callout, .story-section .story-data-table, .story-open-bar { position: relative; z-index: 1; }
+        .story-section p { font-size: 17.5px; line-height: 1.86; margin-bottom: 18px; }
+        .story-open-bar {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 28px;
+            align-items: center;
+            margin: 10px 0 30px;
+            border-radius: 28px;
+            padding: 32px 38px;
+            color: white;
+            background:
+                radial-gradient(circle at 92% 14%, rgba(250,204,21,.22), transparent 24%),
+                linear-gradient(135deg, #2b174d, #7c3aed 54%, #f59e0b);
+            box-shadow: 0 22px 44px rgba(43,23,77,.18);
+            overflow: hidden;
+        }
+        .story-open-bar h3 {
+            color: #ffed4e;
+            font-size: 40px;
+            line-height: 1.08;
+            margin: 0 0 12px;
+            font-weight: 950;
+        }
+        .story-open-bar p {
+            color: rgba(255,255,255,.94);
+            font-size: 18px;
+            line-height: 1.55;
+            margin: 0;
+            font-weight: 850;
+        }
+        .story-number-card {
+            min-height: 168px;
+            border-radius: 24px;
+            border: 2px solid rgba(255,255,255,.28);
+            background: rgba(255,255,255,.16);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            text-align: center;
+            padding: 22px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+        }
+        .story-number-card span {
+            color: #ffed4e;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 12px;
+        }
+        .story-number-card strong {
+            color: white;
+            font-size: 46px;
+            line-height: 1;
+            font-weight: 950;
+        }
+        .story-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 8px 13px;
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            font-size: 12px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+        }
+        .story-callout {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: center;
+            margin: 22px 0;
+            padding: 20px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+            border: 1px solid #fed7aa;
+        }
+        .story-callout strong { display: block; font-size: 20px; color: #7c2d12; }
+        .story-callout span { color: #0f766e; font-weight: 900; }
+        .story-data-table {
+            margin: 22px 0 24px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid #fed7aa;
+            box-shadow: 0 18px 34px rgba(124,45,18,.09);
+            background: #fff7ed;
+        }
+        .story-data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .story-data-table th {
+            background: linear-gradient(135deg, #f97316, #facc15);
+            color: #1b1030;
+            font-size: 13px;
+            font-weight: 950;
+            text-align: left;
+            padding: 13px 16px;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+        }
+        .story-data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(251,191,36,.35);
+            color: #334155;
+            font-weight: 850;
+        }
+        .story-data-table tr:last-child td {
+            border-bottom: 0;
+            background: #ecfdf5;
+            color: #0f766e;
+            font-weight: 950;
+        }
+        .story-data-table td:last-child {
+            color: #7c2d12;
+            font-weight: 950;
+        }
+        .split-grid, .resource-grid, .lens-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .lens-card, .resource-card, .day-card, .try-card {
+            border-radius: 20px;
+            border: 1px solid rgba(148,163,184,.26);
+            background: #fff;
+            box-shadow: 0 16px 34px rgba(15,23,42,.07);
+        }
+        .lens-card { padding: 20px; border-top: 5px solid #f59e0b; }
+        .lens-card b { display: block; color: #9a3412; font-size: 28px; line-height: 1; margin-bottom: 8px; }
+        .lens-card strong { display: block; color: #1b1030; font-size: 16px; margin-bottom: 6px; }
+        .lens-card span { color: #64748b; font-size: 14px; font-weight: 800; }
+
+        .comic-section {
+            background:
+                radial-gradient(circle at 88% 12%, rgba(250,204,21,.2), transparent 24%),
+                linear-gradient(135deg, #101827, #1b1030 54%, #7c2d12);
+            color: white;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #f59e0b;
+        }
+        .comic-section h2, .comic-section p { color: white; }
+        .comic-section p { color: rgba(255,255,255,.8); }
+        .comic-preview {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .comic-thumb {
+            min-height: 245px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 50% 28%, rgba(250,204,21,.36), transparent 34%),
+                linear-gradient(145deg, #fff7ed, #fed7aa);
+            border: 5px solid #f59e0b;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 20px 34px rgba(245,158,11,.2);
+        }
+        .comic-thumb-card {
+            width: 170px;
+            min-height: 180px;
+            border-radius: 20px;
+            background: white;
+            border: 4px solid #7c2d12;
+            color: #7c2d12;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 8px;
+            text-align: center;
+            padding: 16px;
+        }
+        .comic-thumb-card b { font-size: 52px; line-height: 1; }
+        .comic-thumb-card strong { font-size: 18px; line-height: 1.1; color: #1b1030; }
+        .comic-thumb-card span { color: #9a3412; font-size: 12px; font-weight: 900; line-height: 1.25; }
+        .comic-panel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .comic-panel {
+            min-height: 150px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            padding: 16px;
+            display: grid;
+            align-content: end;
+            position: relative;
+            overflow: hidden;
+        }
+        .comic-panel::before {
+            content: attr(data-icon);
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            font-size: 42px;
+        }
+        .comic-panel strong { color: #fde68a; font-size: 17px; line-height: 1.15; position: relative; z-index: 2; }
+        .comic-panel span { color: rgba(255,255,255,.78); font-size: 13px; font-weight: 800; position: relative; z-index: 2; }
+
+        .journey-road {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .journey-road::before {
+            content: '';
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 45px;
+            height: 7px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f97316, #facc15, #10b981);
+            opacity: .88;
+        }
+        .day-card {
+            position: relative;
+            z-index: 2;
+            min-height: 174px;
+            padding: 14px 12px 16px;
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+        .day-card b {
+            width: 42px;
+            height: 42px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: #f97316;
+            color: white;
+            font-weight: 950;
+            box-shadow: 0 12px 20px rgba(249,115,22,.24);
+        }
+        .day-card strong { font-size: 14px; line-height: 1.18; color: #1b1030; }
+        .day-card span { font-size: 12px; color: #64748b; font-weight: 800; line-height: 1.35; }
+        .day-card:nth-child(even) { margin-top: 36px; }
+
+        .try-section {
+            background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+            border: 1px solid #fed7aa;
+            border-top: 8px solid #0f766e;
+            padding: 34px 38px;
+        }
+        .try-action {
+            display: grid;
+            grid-template-columns: 118px minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+        }
+        .try-action-icon {
+            width: 106px;
+            height: 106px;
+            border-radius: 30px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 46px;
+            background: linear-gradient(135deg, #0f766e, #10b981);
+            box-shadow: 0 18px 34px rgba(16,185,129,.24);
+        }
+        .try-action h2 {
+            color: #065f46;
+            font-size: 36px;
+            line-height: 1.08;
+            margin: 0 0 8px;
+            font-weight: 950;
+        }
+        .try-action p {
+            color: #475569;
+            font-size: 18px;
+            line-height: 1.45;
+            font-weight: 850;
+            margin: 0;
+            max-width: 820px;
+        }
+        .try-pill {
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            padding: 16px 22px;
+            font-weight: 950;
+            white-space: nowrap;
+            box-shadow: 0 16px 30px rgba(2,6,23,.16);
+        }
+
+        .recap-section {
+            color: white;
+            background:
+                radial-gradient(circle at 92% 16%, rgba(255,255,255,.18), transparent 23%),
+                linear-gradient(135deg, #7c2d12, #f97316 55%, #facc15);
+            border: 0;
+        }
+        .recap-section h2, .recap-section p { color: white; }
+        .bridge-recap {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 12px;
+            align-items: stretch;
+            margin-top: 22px;
+        }
+        .recap-tile {
+            border-radius: 20px;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 18px;
+            font-weight: 900;
+            color: white;
+            min-height: 150px;
+            display: grid;
+            align-content: center;
+            gap: 8px;
+        }
+        .recap-tile b { display: block; font-size: 30px; line-height: 1; color: #fde68a; }
+        .recap-tile strong { display: block; font-size: 18px; line-height: 1.1; }
+        .recap-tile span { color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.35; }
+        .recap-arrow {
+            display: grid;
+            place-items: center;
+            color: #fff7ad;
+            font-size: 28px;
+            font-weight: 950;
+        }
+        .real-money-section {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .real-lens {
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 88% 14%, rgba(250,204,21,.22), transparent 24%),
+                linear-gradient(135deg, #064e3b, #0f766e 48%, #7c2d12);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 26px;
+            align-items: center;
+            box-shadow: 0 26px 55px rgba(15,23,42,.12);
+            overflow: hidden;
+        }
+        .real-lens h2, .real-lens p { color: white; }
+        .real-lens h2 { margin-bottom: 12px; font-size: 31px; line-height: 1.15; }
+        .real-lens p { color: rgba(255,255,255,.88); font-weight: 800; }
+        .lens-bars { border-radius: 22px; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12); padding: 18px; display: grid; gap: 13px; min-width: 0; }
+        .lens-bar { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px; gap: 9px; align-items: center; color: white; font-weight: 950; font-size: 13px; min-width: 0; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #facc15, #10b981); }
+        .india-check {
+            grid-column: 1 / -1;
+            border-radius: 24px;
+            background: rgba(255,255,255,.94);
+            color: #1b1030;
+            padding: 22px;
+            border: 1px solid rgba(254,215,170,.8);
+            box-shadow: 0 18px 36px rgba(15,23,42,.16);
+        }
+        .india-check-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .india-check-head h3 {
+            color: #7c2d12;
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.12;
+        }
+        .india-check-head span {
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+            border: 1px solid #fed7aa;
+            color: #0f766e;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 950;
+            white-space: nowrap;
+        }
+        .india-table {
+            display: grid;
+            gap: 8px;
+        }
+        .india-row {
+            display: grid;
+            grid-template-columns: 1.4fr .8fr 1fr;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(90deg, #fff7ed, #ffffff);
+            border: 1px solid #ffedd5;
+            font-weight: 900;
+        }
+        .india-row strong { color: #334155; }
+        .india-row b { color: #9a3412; text-align: right; }
+        .india-row span { color: #0f766e; font-size: 13px; line-height: 1.25; }
+        .india-row.total {
+            background: linear-gradient(135deg, #2b174d, #7c3aed 52%, #f97316);
+            color: white;
+            border: 0;
+            margin-top: 4px;
+        }
+        .india-row.total strong, .india-row.total b, .india-row.total span { color: white; }
+        .india-row.total span { color: #fde68a; }
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .learn-card {
+            border-radius: 20px;
+            background: white;
+            border: 1px solid rgba(148,163,184,.26);
+            border-top: 5px solid #facc15;
+            border-bottom: 5px solid #f97316;
+            padding: 22px 18px;
+            text-align: center;
+            min-height: 210px;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 10px;
+            box-shadow: 0 16px 34px rgba(15,23,42,.07);
+        }
+        .learn-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #f97316, #0f766e);
+            color: white;
+            font-size: 36px;
+            margin-bottom: 4px;
+        }
+        .learn-card strong { color: #1b1030; font-size: 17px; line-height: 1.15; }
+        .learn-card span { color: #64748b; font-size: 13px; font-weight: 800; line-height: 1.35; }
+        .preset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 14px 0 14px;
+        }
+        .preset-grid button {
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 16px;
+            padding: 10px 8px;
+            background: rgba(255,255,255,.1);
+            color: white;
+            font-weight: 950;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+        }
+        .preset-grid button.active {
+            background: linear-gradient(135deg, #facc15, #10b981);
+            color: #1b1030;
+            border-color: rgba(255,255,255,.72);
+        }
+        .reflection-section { background: #ecfdf5; border-color: #bbf7d0; }
+        .reflection-prompts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .reflection-prompts div {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            border-left: 5px solid #10b981;
+            font-weight: 900;
+            color: #14532d;
+        }
+        .resource-card {
+            padding: 22px 20px;
+            text-align: center;
+            border-top: 5px solid #7c3aed;
+            border-bottom: 5px solid #f59e0b;
+        }
+        .resource-icon {
+            width: 124px;
+            height: 104px;
+            border-radius: 24px;
+            margin: 0 auto 16px;
+            display: grid;
+            place-items: center;
+            font-size: 42px;
+            background: linear-gradient(135deg, #fff7ed, #ede9fe);
+        }
+        .resource-card h4 { font-size: 18px; color: #1b1030; margin-bottom: 8px; }
+        .resource-card p { font-size: 14px; margin-bottom: 16px; }
+        .resource-cta {
+            display: inline-flex;
+            text-decoration: none;
+            color: white;
+            font-weight: 950;
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+        }
+        .closing-ribbon {
+            width: min(1264px, calc(100% - 80px));
+            margin: 0 auto 48px;
+            border-radius: 30px;
+            padding: 34px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #3b0764, #db2777 48%, #f97316);
+            box-shadow: 0 28px 60px rgba(15,23,42,.16);
+        }
+        .closing-ribbon span { display: block; color: #fde68a; font-weight: 950; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 8px; }
+        .closing-ribbon strong { display: block; font-size: 34px; line-height: 1.15; }
+
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            max-width: 390px;
+            margin-left: auto;
+            background:
+                radial-gradient(circle at 80% 6%, rgba(250,204,21,.22), transparent 26%),
+                linear-gradient(160deg, #2b174d, #7c2d12 52%, #0f766e);
+            border-radius: 34px;
+            padding: 18px;
+            border: 5px solid rgba(255,255,255,.8);
+            box-shadow: 0 30px 70px rgba(15,23,42,.2);
+            color: white;
+            overflow: hidden;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,.14); border-radius: 999px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(250,204,21,.78); border-radius: 999px; }
+        .sidebar::before {
+            content: '';
+            display: block;
+            width: 66px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.52);
+            margin: 0 auto 14px;
+        }
+        .sidebar h3 { font-size: 25px; color: #ffed4e; line-height: 1.05; margin-bottom: 8px; }
+        .sidebar p { color: rgba(255,255,255,.82); font-size: 13px; font-weight: 800; line-height: 1.35; margin-bottom: 12px; }
+        .slider-row {
+            margin: 10px 0;
+            border-radius: 18px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.16);
+            padding: 11px 12px;
+        }
+        .slider-row label { display: flex; justify-content: space-between; gap: 12px; color: white; font-weight: 950; font-size: 12px; margin-bottom: 8px; }
+        .slider-row label span { color: #fde68a; }
+        input[type="range"] { width: 100%; accent-color: #facc15; }
+        .widget-result {
+            margin-top: 14px;
+            border-radius: 24px;
+            padding: 16px;
+            background: rgba(255,255,255,.95);
+            border: 1px solid rgba(255,255,255,.6);
+            color: #1b1030;
+        }
+        .result-line { display: flex; justify-content: space-between; gap: 12px; font-weight: 950; color: #7c2d12; margin: 7px 0; font-size: 13px; }
+        .result-line strong { color: #1b1030; }
+        .result-line.status-line {
+            margin: 0 0 12px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fef3c7, #ecfdf5);
+            border: 1px solid #fed7aa;
+            padding: 12px 14px;
+            align-items: center;
+        }
+        .result-line.status-line span { color: #0f766e; text-transform: uppercase; letter-spacing: .6px; font-size: 11px; }
+        .result-line.status-line strong { color: #7c2d12; font-size: 20px; line-height: 1; }
+        .bridge-meter {
+            margin-top: 14px;
+            height: 18px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .bridge-fill {
+            height: 100%;
+            width: 70%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ef4444, #facc15, #10b981);
+        }
+        .widget-tip {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #475569;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+        footer {
+            padding: 28px 40px 38px;
+            text-align: center;
+            color: #64748b;
+            font-weight: 800;
+        }
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .hero-visual { min-height: 380px; }
+            .sidebar { position: static; max-width: none; max-height: none; overflow-y: visible; }
+            .hero-sub { white-space: normal; }
+            .journey-road, .split-grid, .resource-grid, .lens-grid { grid-template-columns: repeat(2, 1fr); }
+            .try-action { grid-template-columns: 90px minmax(0, 1fr); }
+            .try-pill { grid-column: 1 / -1; justify-self: start; }
+            .comic-preview { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 16px 18px; flex-direction: column; gap: 14px; align-items: flex-start; }
+            .hero-banner { padding: 44px 22px 52px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-content { gap: 28px; }
+            .hero-visual { min-height: 390px; }
+            .bridge-card { inset: 16px; padding: 16px; grid-template-rows: auto minmax(170px, 1fr) auto; }
+            .page-grid { padding: 28px 18px; }
+            .story-section, .comic-section, .journey-section, .recap-section, .reflection-section, .resources-section, .try-section { padding: 26px 22px; border-radius: 22px; }
+            .section-title { font-size: 29px; gap: 10px; }
+            .title-icon { width: 48px; height: 48px; border-radius: 16px; font-size: 25px; }
+            .journey-road, .split-grid, .resource-grid, .lens-grid, .reflection-prompts, .learn-grid, .real-lens, .comic-preview, .comic-panel-grid, .bridge-recap, .story-open-bar, .try-action { grid-template-columns: 1fr; }
+            .try-action { text-align: center; justify-items: center; }
+            .try-pill { justify-self: center; }
+            .india-check-head { align-items: flex-start; flex-direction: column; }
+            .india-row { grid-template-columns: 1fr; }
+            .india-row b { text-align: left; }
+            .recap-arrow { transform: rotate(90deg); }
+            .journey-road::before { display: none; }
+            .day-card:nth-child(even) { margin-top: 0; }
+            .closing-ribbon { width: calc(100% - 36px); margin: 0 auto 34px; }
+            .closing-ribbon strong { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div>
+            <div class="nav-logo">Vishleshak Academy</div>
+            <div class="nav-sub">The Money School</div>
+        </div>
+        <div class="nav-right">
+            <a class="arrow-link" href="lesson-10-first-salary-system-hybrid.html" title="Previous week">&larr;</a>
+            <a href="vishleshak-lessons-index.html">All Lessons</a>
+            <a class="arrow-link" href="lesson-13-emergency-fund-hybrid.html" title="Next week">&rarr;</a>
+        </div>
+    </nav>
+
+    <header class="hero-banner">
+        <div class="hero-content">
+            <div>
+                <div class="week-badge">&#127753; Week 12 - Flexible Money Rules</div>
+                <h1>Flexible Money Rules:<br><span>The Bending Bridge</span></h1>
+                <p class="hero-sub">When real life changes, your money plan should bend without breaking.</p>
+                <div class="hero-tags">
+                    <span class="hero-tag">&#128204; Why Rigid Rules Fail</span>
+                    <span class="hero-tag">&#127753; Bending Without Breaking</span>
+                    <span class="hero-tag">&#128197; Handling Special Months</span>
+                    <span class="hero-tag">&#127873; Guilt-Free Spending</span>
+                    <span class="hero-tag">&#9878; Balancing Fun &amp; Future</span>
+                </div>
+            </div>
+            <div class="hero-visual" aria-label="Bending bridge money visual">
+                <div class="bridge-card">
+                    <div class="bridge-top">
+                        <div><span>Money Bridge</span><strong>Bend, then balance</strong></div>
+                            <div class="walker">Rule</div>
+                    </div>
+                    <div class="bridge-scene">
+                        <div class="river"></div>
+                        <div class="bridge-deck"></div>
+                        <div class="bridge-arc"></div>
+                        <div class="bridge-pillars"><div class="pillar"></div><div class="pillar"></div><div class="pillar"></div></div>
+                        <div class="bridge-note note-left"><small>Normal month</small>Save first</div>
+                        <div class="bridge-note note-right"><small>Special month</small>Adjust smart</div>
+                    </div>
+                    <div class="bridge-rule">Rule: protect needs, future, and joy together.</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-grid">
+        <main class="main-column">
+            <section class="story-section">
+                <h2 class="section-title"><span class="title-icon">&#128214;</span>Riya's Birthday Month Bridge</h2>
+                <div class="story-open-bar">
+                    <div>
+                        <h3>Riya's Rule Starts to Bend</h3>
+                        <p>Riya's Rs.2,000 pocket money looks perfectly planned for three seconds. Then birthday dinner, photo walk, and Meera's glitter pens all ask for a share.</p>
+                    </div>
+                    <div class="story-number-card">
+                        <span>Money Bridge</span>
+                        <strong>Rs.600 &rarr; Rs.350</strong>
+                    </div>
+                </div>
+                <p>Riya opened her notes app on the first Sunday of the month and stared at the rule she had written after the First Salary lesson with Didi: save first, spend second. She was proud of it. Even though she did not earn a salary yet, she had started treating her Rs.2,000 pocket money like a tiny income. Rs.900 for regular needs, Rs.600 for future goals, Rs.400 for fun, Rs.100 for small family treats. Clean. Neat. Perfect.</p>
+                <div class="story-badge">The Rule Shakes</div>
+                <p>Then three messages arrived almost together. Her best friend Aanya's birthday dinner was on Saturday. The school photography club wanted Rs.350 for a weekend photo walk. And Meera had already whispered that she wanted Riya to buy the glitter pens they had seen near the stationery shop. Riya looked at her budget and felt the bridge shake.</p>
+                <p>"If I follow the rule, I cannot go for dinner," she muttered. "If I go for dinner, my rule is broken. So what is the point of rules?"</p>
+                <p>Maa was folding laundry at the dining table. She looked up and smiled, not the lecture smile, the I-have-seen-this-month-before smile. "Show me the problem."</p>
+                <p>Riya pushed the phone across. Maa read the neat numbers, then the new expenses. Dinner could be around Rs.450. The photo walk was Rs.350. Glitter pens were Rs.80. Riya had also planned to save Rs.600 toward a second-hand camera lens. The month suddenly looked like a narrow bridge over a fast river.</p>
+                <div class="story-badge">Strong Pillars, Flexible Path</div>
+                <p>"Your rule is good," Maa said. "But you are treating it like a glass ruler. One bend and it feels cracked. Money rules should be more like a bridge. Strong pillars, flexible path."</p>
+                <p>Riya frowned. "That sounds nice, but what does it mean in rupees?"</p>
+                <div class="story-callout">
+                    <div>
+                        <strong>Real Money Check</strong>
+                        <span>Rs.2,000 pocket money can still work in a special month if the pillars stay visible.</span>
+                    </div>
+                    <div><strong>Needs + Future + Joy</strong></div>
+                </div>
+                <p>Maa drew three boxes on a sticky note. First: cannot break. Bus pass, school lunch backup, phone recharge share. Second: should protect. Camera lens savings, even if smaller. Third: can adjust. Snacks, random shopping, extra treats.</p>
+                <p>"A rigid rule says Rs.600 savings or failure," Maa said. "A flexible rule asks, what is the minimum future money you will protect this month?"</p>
+                <p>Riya thought about the camera lens. She wanted it badly, but she also knew one birthday dinner would not destroy the goal. "Minimum Rs.350?"</p>
+                <p>"Good. Now what can bend?"</p>
+                <p>They moved the numbers like small stones on a bridge. Regular needs stayed at Rs.850 because Riya already had some stationery at home and could carry tiffin twice. Future money became Rs.350, not zero. Fun became Rs.650 for the birthday dinner and the photo walk. Family treat stayed Rs.80 for Meera's glitter pens. That still left Rs.70 as a small buffer.</p>
+                <div class="story-data-table" aria-label="Riya's special month bridge adjustment">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Money Pillar</th>
+                                <th>Normal Month</th>
+                                <th>Special Month</th>
+                                <th>Rule</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Needs</td>
+                                <td>Rs.900</td>
+                                <td>Rs.850</td>
+                                <td>Trim gently</td>
+                            </tr>
+                            <tr>
+                                <td>Future</td>
+                                <td>Rs.600</td>
+                                <td>Rs.350</td>
+                                <td>Never zero</td>
+                            </tr>
+                            <tr>
+                                <td>Joy + family</td>
+                                <td>Rs.500</td>
+                                <td>Rs.730</td>
+                                <td>Enjoy on purpose</td>
+                            </tr>
+                            <tr>
+                                <td>Buffer</td>
+                                <td>Rs.0</td>
+                                <td>Rs.70</td>
+                                <td>Bridge stays calm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Riya blinked. "So I am not quitting saving. I am saving less for one month on purpose."</p>
+                <p>"Exactly," Maa said. "The difference between flexible and careless is one sentence: I know what changed, and I chose what to protect."</p>
+                <p>That sentence stayed with Riya all week. On Monday, Vir teased her in the canteen because she skipped the Rs.120 loaded fries. "Birthday dinner fund?" he asked.</p>
+                <p>"Bridge repair," Riya said, lifting her lunch box like a trophy. "Temporary."</p>
+                <p>On Wednesday, Aanya sent the restaurant menu. The cheapest decent meal was Rs.380. Cold coffee would add Rs.140. Riya's old self would have said yes automatically and felt guilty later. This time she checked the bridge. Dinner mattered. Cold coffee did not. She messaged, "I'll come for dinner. Skipping drink because camera lens fund is watching me."</p>
+                <p>Aanya replied with laughing emojis and said, "Respect."</p>
+                <p>Saturday came. Riya enjoyed the dinner without doing mental maths every five minutes. She gave Meera the glitter pens on Sunday morning. Then she opened her money note and transferred Rs.350 into the camera lens envelope. It was smaller than her normal Rs.600, but it was not zero. The bridge had bent, not broken.</p>
+                <div class="story-badge">Return to Normal</div>
+                <p>That evening, Maa asked, "What is your rule now?"</p>
+                <p>Riya opened a fresh note called Sunday Bridge Check. She wrote three quick lines: what changed, what stayed protected, and what returns to normal. Dinner and photo walk had changed the month. Needs and the camera lens fund had stayed protected. Next Sunday, her savings rule would go back to Rs.600 unless another real reason appeared.</p>
+                <p>Then she rewrote the rule in one line: In normal months, save Rs.600. In special months, protect at least Rs.350, name the reason, and return to normal on the next weekly review.</p>
+                <p>It felt less perfect than the old rule, but much more alive. Riya realised flexible rules were not excuses. They were promises with shock absorbers. Her 10-minute action was simple: write one normal-month rule, one special-month version, the one pillar she would never break without noticing, and the Sunday date when she would review it. For the first time, her budget did not feel like a cage. It felt like a bridge she could actually cross.</p>
+            </section>
+
+            <section class="comic-section">
+                <h2 class="section-title"><span class="title-icon">&#127912;</span>Flexible Money Rules: Comic Version Coming Soon</h2>
+                <p>The comic version will turn Riya's birthday month into a visual bridge: strong money pillars, a bending path, and one smart choice that keeps the future alive.</p>
+                <div class="comic-preview">
+                    <div class="comic-thumb">
+                        <div class="comic-thumb-card">
+                            <b>&#127753;</b>
+                            <strong>The Bending Bridge</strong>
+                            <span>normal rule -> special month -> review</span>
+                        </div>
+                    </div>
+                    <div class="comic-panel-grid">
+                        <div class="comic-panel" data-icon="&#127874;"><strong>The Month Changes</strong><span>Birthday dinner, photo walk, and Meera's pens arrive together.</span></div>
+                        <div class="comic-panel" data-icon="&#127753;"><strong>The Bridge Bends</strong><span>Maa helps Riya protect needs, future, and joy.</span></div>
+                        <div class="comic-panel" data-icon="&#128247;"><strong>The Goal Survives</strong><span>Riya saves Rs.350 and returns to normal next week.</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recap-section">
+                <h2 class="section-title"><span class="title-icon">&#129517;</span>The Bending Bridge Rule</h2>
+                <p>A flexible money rule has firm pillars and an adjustable path. It changes on purpose, not by accident.</p>
+                <div class="bridge-recap">
+                    <div class="recap-tile"><b>Rs.600</b><strong>Rigid Rule</strong><span>Normal saving target. Useful, but too brittle for a surprise month.</span></div>
+                    <div class="recap-arrow">&rarr;</div>
+                    <div class="recap-tile"><b>Rs.800</b><strong>Special Month</strong><span>Birthday dinner, photo walk, Meera's pens, and one small buffer.</span></div>
+                    <div class="recap-arrow">&rarr;</div>
+                    <div class="recap-tile"><b>Rs.350</b><strong>Flexible Rule</strong><span>Future money stays alive. The rule returns to normal next review.</span></div>
+                </div>
+            </section>
+
+            <section class="real-money-section">
+                <h2 class="section-title"><span class="title-icon">&#128269;</span>Real Money Lens</h2>
+                <div class="real-lens">
+                    <div>
+                        <h2>Riya's Rs.2,000 Special-Month Split</h2>
+                        <p>The win is not that Riya saved the perfect amount. The win is that she protected needs, kept future money above zero, and enjoyed the birthday dinner without guilt.</p>
+                    </div>
+                    <div class="lens-bars">
+                        <div class="lens-bar"><span>Needs</span><div class="bar-track"><div class="bar-fill" style="width:43%"></div></div><strong>Rs.850</strong></div>
+                        <div class="lens-bar"><span>Future</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><strong>Rs.350</strong></div>
+                        <div class="lens-bar"><span>Joy</span><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><strong>Rs.730</strong></div>
+                        <div class="lens-bar"><span>Buffer</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><strong>Rs.70</strong></div>
+                    </div>
+                    <div class="india-check">
+                        <div class="india-check-head">
+                            <h3>Real Indian Month Check</h3>
+                            <span>Plan the bend before it breaks</span>
+                        </div>
+                        <div class="india-table">
+                            <div class="india-row"><strong>Friend birthday dinner</strong><b>Rs.400-600</b><span>Can bend the fun budget.</span></div>
+                            <div class="india-row"><strong>School or college event</strong><b>Rs.300-500</b><span>Needs a planned swap.</span></div>
+                            <div class="india-row"><strong>Festival gift or outing</strong><b>Rs.200-500</b><span>Common in busy Indian months.</span></div>
+                            <div class="india-row"><strong>Recharge or app add-on</strong><b>Rs.199-299</b><span>Small, but it eats buffer.</span></div>
+                            <div class="india-row total"><strong>Possible special-month bend</strong><b>Rs.1,000-1,800</b><span>Adjust on purpose, then return to normal.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="learn-section">
+                <h2 class="section-title"><span class="title-icon">&#127919;</span>Flexible Rules, Not Random Spending</h2>
+                <div class="learn-grid">
+                    <div class="learn-card"><div class="learn-icon">&#128204;</div><strong>Rigid Rules Fail</strong><span>Spot when a perfect rule becomes unrealistic.</span></div>
+                    <div class="learn-card"><div class="learn-icon">&#127753;</div><strong>Protect Pillars</strong><span>Keep needs and future money visible before bending.</span></div>
+                    <div class="learn-card"><div class="learn-icon">&#127873;</div><strong>Spend Without Guilt</strong><span>Enjoy planned joy instead of secret impulse spending.</span></div>
+                    <div class="learn-card"><div class="learn-icon">&#128197;</div><strong>Return To Normal</strong><span>Use weekly review to stop a special rule becoming habit.</span></div>
+                </div>
+            </section>
+
+            <section class="journey-section">
+                <h2 class="section-title"><span class="title-icon">&#128506;</span>Your Flexible Rules Path</h2>
+                <div class="journey-road">
+                    <div class="day-card"><b>1</b><strong>Why Rigid Rules Fail</strong><span>Spot the month where a perfect rule becomes impossible.</span></div>
+                    <div class="day-card"><b>2</b><strong>Bending Without Breaking</strong><span>Choose the pillars that must stay protected.</span></div>
+                    <div class="day-card"><b>3</b><strong>Handling Special Months</strong><span>Plan birthdays, festivals, trips, and fees before they hit.</span></div>
+                    <div class="day-card"><b>4</b><strong>Guilt-Free Spending</strong><span>Enjoy money that was planned for joy.</span></div>
+                    <div class="day-card"><b>5</b><strong>Balancing Fun &amp; Future</strong><span>Give both today-you and future-you a place on the bridge.</span></div>
+                    <div class="day-card"><b>6</b><strong>Make Your Rules Challenge</strong><span>Write a normal rule and a special-month version.</span></div>
+                    <div class="day-card"><b>7</b><strong>Weekly Review</strong><span>Check what bent, what broke, and what returns to normal.</span></div>
+                </div>
+            </section>
+
+            <section class="try-section">
+                <div class="try-action">
+                    <div class="try-action-icon">&#9889;</div>
+                    <div>
+                        <h2>Try It Today</h2>
+                        <p>Pick one money rule, write the normal-month amount, choose a special-month minimum, and add the Sunday date when it returns to normal.</p>
+                    </div>
+                    <div class="try-pill">1 rule. 2 versions.</div>
+                </div>
+            </section>
+
+            <section class="reflection-section">
+                <h2 class="section-title"><span class="title-icon">&#128173;</span>Think Before You Bend</h2>
+                <div class="reflection-prompts">
+                    <div>Which money rule in your life feels too strict right now?</div>
+                    <div>What is one special month expense you can see coming?</div>
+                    <div>What future amount will you protect even in a busy month?</div>
+                    <div>How will you know the flexible rule has become an excuse?</div>
+                </div>
+            </section>
+
+            <section class="resources-section">
+                <h2 class="section-title"><span class="title-icon">&#129520;</span>Build Your Money Bridge</h2>
+                <div class="resource-grid">
+                    <div class="resource-card"><div class="resource-icon">&#127753;</div><h4>Bridge Rule Sheet</h4><p>Write normal rules, special-month rules, and non-negotiable pillars.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                    <div class="resource-card"><div class="resource-icon">&#128197;</div><h4>Special Month Planner</h4><p>Map birthdays, festivals, travel, and school costs before they surprise you.</p><a class="resource-cta" href="#">Preview Tool</a></div>
+                    <div class="resource-card"><div class="resource-icon">&#128176;</div><h4>Guilt-Free Spend Pass</h4><p>Decide what joy money is for, then enjoy it without secret guilt.</p><a class="resource-cta" href="#">Start Review</a></div>
+                </div>
+            </section>
+</main>
+
+        <aside class="sidebar">
+            <h3>Bridge Balance Tool</h3>
+            <p>Adjust a pocket-money month. The bridge is strongest when future money stays above zero and joy is planned.</p>
+            <div class="preset-grid" aria-label="Bridge presets">
+                <button class="active" type="button" data-income="2000" data-special="800" data-minimum="350">Birthday</button>
+                <button type="button" data-income="2500" data-special="1100" data-minimum="400">Festival</button>
+                <button type="button" data-income="3000" data-special="1600" data-minimum="500">School Trip</button>
+                <button type="button" data-income="2000" data-special="400" data-minimum="600">Normal</button>
+            </div>
+            <div class="slider-row">
+                <label for="income">Monthly money <span id="incomeLabel">Rs.2,000</span></label>
+                <input id="income" type="range" min="1000" max="6000" step="100" value="2000">
+            </div>
+            <div class="slider-row">
+                <label for="special">Special expense <span id="specialLabel">Rs.800</span></label>
+                <input id="special" type="range" min="0" max="3000" step="50" value="800">
+            </div>
+            <div class="slider-row">
+                <label for="minimum">Future minimum <span id="minimumLabel">Rs.350</span></label>
+                <input id="minimum" type="range" min="0" max="2000" step="50" value="350">
+            </div>
+            <div class="widget-result">
+                <div class="result-line status-line"><span>Bridge status</span><strong id="statusOut">Tight Bridge</strong></div>
+                <div class="result-line"><span>Needs pillar</span><strong id="needsOut">Rs.850</strong></div>
+                <div class="result-line"><span>Future pillar</span><strong id="futureOut">Rs.350</strong></div>
+                <div class="result-line"><span>Joy path</span><strong id="joyOut">Rs.800</strong></div>
+                <div class="result-line"><span>Buffer</span><strong id="bufferOut">Rs.0</strong></div>
+                <div class="bridge-meter"><div class="bridge-fill" id="bridgeFill"></div></div>
+                <div class="widget-tip" id="bridgeTip">Bridge is tight but usable. Keep the next month normal.</div>
+            </div>
+        </aside>
+    </div>
+<section class="closing-ribbon">
+        <span>Week 12 Complete!</span>
+        <strong>A money rule that bends on purpose can carry you through real life.</strong>
+    </section>
+
+    <footer>Vishleshak Academy - The Money School - Week 12</footer>
+
+    <script>
+        const fmt = value => 'Rs.' + Number(value).toLocaleString('en-IN');
+        const income = document.getElementById('income');
+        const special = document.getElementById('special');
+        const minimum = document.getElementById('minimum');
+        const els = {
+            incomeLabel: document.getElementById('incomeLabel'),
+            specialLabel: document.getElementById('specialLabel'),
+            minimumLabel: document.getElementById('minimumLabel'),
+            needsOut: document.getElementById('needsOut'),
+            futureOut: document.getElementById('futureOut'),
+            joyOut: document.getElementById('joyOut'),
+            bufferOut: document.getElementById('bufferOut'),
+            statusOut: document.getElementById('statusOut'),
+            bridgeFill: document.getElementById('bridgeFill'),
+            bridgeTip: document.getElementById('bridgeTip')
+        };
+        function updateBridge() {
+            const total = Number(income.value);
+            const specialSpend = Number(special.value);
+            const futureMin = Number(minimum.value);
+            const needs = Math.round(total * 0.42 / 50) * 50;
+            const buffer = total - needs - futureMin - specialSpend;
+            const health = Math.max(6, Math.min(100, ((futureMin / Math.max(total * 0.2, 1)) * 42) + (buffer >= 0 ? 38 : 8) + (specialSpend <= total * 0.45 ? 20 : 4)));
+            els.incomeLabel.textContent = fmt(total);
+            els.specialLabel.textContent = fmt(specialSpend);
+            els.minimumLabel.textContent = fmt(futureMin);
+            els.needsOut.textContent = fmt(needs);
+            els.futureOut.textContent = fmt(futureMin);
+            els.joyOut.textContent = fmt(specialSpend);
+            els.bufferOut.textContent = fmt(buffer);
+            els.bridgeFill.style.width = health + '%';
+            if (buffer < 0) {
+                els.statusOut.textContent = 'Overloaded';
+                els.bridgeTip.textContent = 'Bridge overload. Reduce joy spending or lower the special expense.';
+            } else if (futureMin === 0) {
+                els.statusOut.textContent = 'Weak Bridge';
+                els.bridgeTip.textContent = 'Bridge is moving, but future money disappeared. Protect at least a small amount.';
+            } else if (health > 78) {
+                els.statusOut.textContent = 'Strong Bridge';
+                els.bridgeTip.textContent = 'Strong bridge. You adjusted the month without losing the future.';
+            } else {
+                els.statusOut.textContent = 'Tight Bridge';
+                els.bridgeTip.textContent = 'Bridge is tight but usable. Keep the next month normal.';
+            }
+        }
+        [income, special, minimum].forEach(input => input.addEventListener('input', updateBridge));
+        document.querySelectorAll('.preset-grid button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.preset-grid button').forEach(item => item.classList.remove('active'));
+                button.classList.add('active');
+                income.value = button.dataset.income;
+                special.value = button.dataset.special;
+                minimum.value = button.dataset.minimum;
+                updateBridge();
+            });
+        });
+        updateBridge();
+    </script>
+</body>
+</html>

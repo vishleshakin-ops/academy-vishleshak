@@ -1,0 +1,1417 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8: UPI Safety | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #020617;
+            --plum: #2b174d;
+            --blood: #991b1b;
+            --red: #dc2626;
+            --orange: #f97316;
+            --gold: #fbbf24;
+            --amber: #f59e0b;
+            --green: #10b981;
+            --ink: #201333;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31, 41, 55, .18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; color: white; letter-spacing: -0.3px; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 850;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            padding: 0 !important;
+        }
+        .hero-banner {
+            padding: 78px 70px 92px;
+            border-bottom: 8px solid #020617;
+            background:
+                radial-gradient(circle at 57% 18%, rgba(153,27,27,.7), transparent 28%),
+                radial-gradient(circle at 82% 34%, rgba(249,115,22,.34), transparent 24%),
+                radial-gradient(circle at 100% 95%, rgba(220,38,38,.4), transparent 34%),
+                linear-gradient(135deg, #020617 0%, #450a0a 48%, #dc2626 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -115px;
+            width: 520px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.11);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 470px;
+            gap: 70px;
+            align-items: center;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(2,6,23,.62);
+            color: #fed7aa;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 {
+            font-size: 68px;
+            line-height: .98;
+            max-width: 940px;
+            margin-bottom: 22px;
+            font-weight: 950;
+            letter-spacing: 0;
+        }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub {
+            font-size: 20px;
+            line-height: 1.55;
+            max-width: 850px;
+            color: rgba(255,255,255,.94);
+            margin-bottom: 30px;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            max-width: 1030px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.08);
+            border: 2px solid rgba(255,255,255,.28);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.08);
+            backdrop-filter: blur(8px);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 315px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.25);
+            padding: 28px 34px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .scam-card {
+            width: 100%;
+            max-width: 405px;
+            min-height: 260px;
+            position: relative;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 14% 16%, rgba(248,113,113,.42), transparent 20%),
+                radial-gradient(circle at 86% 12%, rgba(251,191,36,.22), transparent 18%),
+                linear-gradient(135deg, #111827 0%, #450a0a 48%, #7f1d1d 100%);
+            color: white;
+            border: 5px solid rgba(255,255,255,.82);
+            box-shadow: 0 26px 52px rgba(0,0,0,.28), inset 0 0 0 2px rgba(248,113,113,.15);
+            padding: 22px 24px 20px;
+            overflow: hidden;
+            z-index: 2;
+        }
+        .scam-card::before {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border: 2px dashed rgba(252,165,165,.25);
+            border-radius: 22px;
+        }
+        .city-title {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: 18px;
+            font-weight: 950;
+            color: #fed7aa;
+            box-shadow: 0 10px 20px rgba(0,0,0,.18);
+        }
+        .phone {
+            position: absolute;
+            left: 32px;
+            bottom: 38px;
+            z-index: 5;
+            width: 162px;
+            height: 184px;
+            border-radius: 28px;
+            background: #020617;
+            border: 5px solid rgba(255,255,255,.84);
+            box-shadow: 0 24px 44px rgba(0,0,0,.36);
+            padding: 20px 12px 14px;
+            transform: rotate(-4deg);
+        }
+        .phone::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 9px;
+            width: 46px;
+            height: 6px;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,.24);
+            border-radius: 999px;
+        }
+        .message {
+            margin-top: 16px;
+            background: #f8fafc;
+            color: #111827;
+            border-radius: 16px;
+            padding: 12px 11px;
+            font-weight: 900;
+            font-size: 12px;
+            line-height: 1.25;
+            min-height: 110px;
+        }
+        .message strong {
+            display: block;
+            color: #111827;
+            font-size: 13px;
+            line-height: 1.15;
+            margin-bottom: 7px;
+        }
+        .message em {
+            display: block;
+            color: #16a34a;
+            font-style: normal;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+        .message span { color: #dc2626; display: block; margin-top: 0; font-size: 13px; }
+        .pin-warning {
+            display: none;
+        }
+        .scam-road { display: none; }
+        @keyframes scamFlow { to { stroke-dashoffset: -36; } }
+        .shield {
+            position: absolute;
+            right: 44px;
+            top: 54px;
+            z-index: 7;
+            width: 120px;
+            height: 136px;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            clip-path: polygon(50% 0, 93% 17%, 84% 78%, 50% 100%, 16% 78%, 7% 17%);
+            border: 0;
+            display: grid;
+            place-items: start center;
+            padding-top: 38px;
+            color: #450a0a;
+            font-size: 52px;
+            font-weight: 950;
+            filter: drop-shadow(0 22px 28px rgba(0,0,0,.28));
+            animation: shieldPulse 1.9s ease-in-out infinite;
+        }
+        @keyframes shieldPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .city-block {
+            position: absolute;
+            bottom: 48px;
+            width: 28px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.14);
+            z-index: 2;
+        }
+        .city-block.b1 { right: 172px; height: 52px; opacity: .55; }
+        .city-block.b2 { right: 140px; height: 72px; opacity: .55; }
+        .city-block.b3 { display: none; }
+        .city-block.b4 { display: none; }
+        .danger-chip {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 16px;
+            z-index: 8;
+            background: #020617;
+            color: #fed7aa;
+            border: 2px solid rgba(255,255,255,.5);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 950;
+            box-shadow: 0 12px 22px rgba(0,0,0,.2);
+            white-space: nowrap;
+            text-align: center;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .scam-road path, .shield { animation: none; }
+        }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+            position: relative;
+            z-index: 3;
+        }
+        .content-col section { margin-bottom: 50px; }
+        .section-title {
+            font-size: 34px;
+            line-height: 1.08;
+            font-weight: 950;
+            margin-bottom: 24px;
+        }
+        .story-section, .days-section, .reflection-section, .resources-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.08);
+            border: 1px solid #e5e7eb;
+        }
+        .story-section { border-top: 7px solid #dc2626; border-left: 7px solid #fbbf24; }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-tour-hero {
+            background: linear-gradient(135deg, #020617, #450a0a 58%, #dc2626);
+            border-radius: 24px;
+            padding: 32px 34px;
+            color: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 26px;
+            box-shadow: 0 18px 38px rgba(15,23,42,.14);
+        }
+        .story-tour-hero h3 { color: #fed7aa; font-size: 34px; line-height: 1.05; font-weight: 950; margin-bottom: 14px; }
+        .story-tour-hero p { color: rgba(255,255,255,.9); font-size: 19px; line-height: 1.55; font-weight: 650; margin: 0; }
+        .danger-card {
+            background: rgba(255,255,255,.12);
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+        .danger-card span { color: #fed7aa; text-transform: uppercase; letter-spacing: .7px; font-size: 13px; font-weight: 950; }
+        .danger-card strong { display: block; color: white; font-size: 44px; line-height: 1; margin-top: 12px; font-weight: 950; }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            border-top: 6px solid #dc2626;
+            border-left: 6px solid #fbbf24;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content p { font-size: 17px; color: #374151; margin-bottom: 22px; line-height: 1.9; font-weight: 520; }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #991b1b; font-weight: 900; }
+        .upi-story-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            background: linear-gradient(135deg, #991b1b, #f97316);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+        }
+        .story-lead {
+            background: linear-gradient(135deg, #020617, #450a0a 58%, #dc2626);
+            border-radius: 22px;
+            padding: 28px;
+            color: white;
+            margin-bottom: 26px;
+            display: grid;
+            grid-template-columns: 1fr 230px;
+            gap: 22px;
+        }
+        .story-lead h3 { color: #fed7aa; font-size: 30px; font-weight: 950; margin-bottom: 8px; }
+        .story-lead p { font-size: 17px; color: rgba(255,255,255,.9); }
+        .upi-pop {
+            background: rgba(255,255,255,.13);
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 18px;
+        }
+        .upi-pop span { color: #fed7aa; text-transform: uppercase; letter-spacing: .7px; font-size: 12px; font-weight: 900; }
+        .upi-pop strong { color: white; font-size: 38px; line-height: 1; }
+        .story-stack { display: grid; gap: 22px; }
+        .story-card {
+            background: #fff;
+            border: 2px solid #fee2e2;
+            border-left: 7px solid #dc2626;
+            border-radius: 20px;
+            padding: 26px 28px;
+            box-shadow: 0 8px 24px rgba(15,23,42,.06);
+        }
+        .story-badge {
+            display: inline-flex;
+            border-radius: 999px;
+            padding: 8px 12px;
+            background: #fff1f2;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 12px;
+        }
+        .story-card h3 { font-size: 24px; line-height: 1.15; margin-bottom: 11px; font-weight: 950; }
+        .story-card p { font-size: 17px; color: #4b5563; margin-bottom: 13px; }
+        .quote-bubble {
+            background: #fffbeb;
+            border-left: 5px solid #fbbf24;
+            border-radius: 16px;
+            padding: 16px 18px;
+            color: #713f12;
+            font-weight: 850;
+            margin-top: 14px;
+        }
+        .money-moment {
+            background: linear-gradient(135deg, #fff7ed, #fff1f2);
+            border: 2px solid #fed7aa;
+            border-radius: 22px;
+            padding: 28px;
+        }
+        .money-moment h3 { color: #991b1b; font-size: 25px; font-weight: 950; margin-bottom: 18px; }
+        .trap-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .trap-step {
+            background: white;
+            border: 2px solid #fecaca;
+            border-radius: 16px;
+            padding: 15px;
+        }
+        .trap-step span { display: block; color: #991b1b; font-size: 12px; text-transform: uppercase; font-weight: 900; }
+        .trap-step strong { display: block; color: #1b1030; font-size: 17px; line-height: 1.15; font-weight: 950; }
+        .story-highlight {
+            background: white;
+            border-left: 5px solid #10b981;
+            border-radius: 14px;
+            padding: 16px;
+            color: #064e3b;
+            font-weight: 850;
+        }
+        .mission-box {
+            background: linear-gradient(135deg, #020617, #450a0a);
+            color: white;
+            border-radius: 22px;
+            padding: 28px;
+        }
+        .mission-box h3 { color: #fed7aa; font-size: 28px; margin-bottom: 16px; }
+        .mission-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .mission-step {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 850;
+        }
+        .visual-recap-section { border-top: 8px solid #dc2626; border-left: 6px solid #fbbf24; }
+        .story-flow { display: grid; gap: 18px; }
+        .upi-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .upi-step {
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #fecaca;
+            padding: 22px 16px;
+            text-align: center;
+            min-height: 154px;
+            display: grid;
+            align-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 24px rgba(15,23,42,.06);
+        }
+        .upi-step b { display: block; font-size: 34px; line-height: 1; }
+        .upi-step strong { color: #1b1030; font-size: 18px; line-height: 1.1; }
+        .upi-step p { color: #64748b; font-size: 13px; line-height: 1.35; font-weight: 850; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fff7ed, #fff1f2);
+            border: 2px solid #fed7aa;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+        }
+        .visual-board h3 { color: #1b1030; font-size: 25px; line-height: 1.18; }
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(15,23,42,.08);
+        }
+        .risk-table th {
+            background: linear-gradient(90deg, #991b1b, #f97316);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 950;
+        }
+        .risk-table td {
+            background: white;
+            border-bottom: 2px solid #fff1f2;
+            color: #334155;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 750;
+        }
+        .risk-table tr:last-child td { border-bottom: 0; }
+        .risk-table td:first-child { color: #991b1b; font-weight: 950; }
+        .real-money-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #020617, #450a0a 52%, #dc2626);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #fed7aa; font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 18px; font-weight: 850; margin-bottom: 12px; }
+        .lens-visual { border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); padding: 22px; display: grid; gap: 14px; }
+        .lens-bar { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 10px; }
+        .lens-bar span { font-weight: 950; color: white; font-size: 13px; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #facc15, #f97316); }
+        .try-section {
+            background: radial-gradient(circle at 96% 14%, rgba(249,115,22,.18), transparent 20%), linear-gradient(135deg, #fff7ed, #fff1f2);
+            border: 2px solid #fed7aa;
+            border-top: 8px solid #dc2626;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 24px; align-items: center; }
+        .try-icon { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg, #991b1b, #f97316); color: white; font-size: 40px; box-shadow: 0 16px 30px rgba(153,27,27,.24); }
+        .try-copy h2 { color: #991b1b; font-size: 30px; line-height: 1.1; margin-bottom: 8px; font-weight: 950; }
+        .try-copy p { color: #4b5563; font-size: 18px; font-weight: 850; line-height: 1.45; }
+        .try-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+        .try-step { border-radius: 18px; background: white; border: 2px solid #fed7aa; padding: 16px; color: #1b1030; font-weight: 950; box-shadow: 0 10px 22px rgba(15,23,42,.06); }
+        .try-step span { display: block; color: #991b1b; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 5px; }
+        .try-pill { display: inline-flex; width: fit-content; border-radius: 999px; background: #020617; color: #fed7aa; padding: 10px 16px; font-weight: 950; margin-top: 12px; }
+        .learn-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .learn-card {
+            background: white; border-radius: 20px; padding: 28px 18px; text-align: center; box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #fbbf24; border-bottom: 5px solid #dc2626; min-height: 224px; display: grid; align-content: center; justify-items: center; gap: 10px;
+        }
+        .learn-icon { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(135deg, #991b1b, #f97316); color: white; font-size: 32px; box-shadow: 0 16px 30px rgba(153,27,27,.18); }
+        .learn-card strong { font-size: 18px; line-height: 1.15; color: #1b1030; }
+        .learn-card p { color: #64748b; font-weight: 780; font-size: 13px; line-height: 1.45; }
+        .comic-section {
+            background:
+                radial-gradient(circle at 86% 8%, rgba(251,191,36,.2), transparent 24%),
+                linear-gradient(135deg, #0f172a, #020617 56%, #450a0a);
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .comic-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+        .comic-preview {
+            height: 150px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04)),
+                radial-gradient(circle at 42% 36%, rgba(220,38,38,.7), transparent 18%);
+            border: 1px solid rgba(255,255,255,.2);
+            display: grid;
+            place-items: center;
+            font-size: 42px;
+            font-weight: 950;
+            color: #fed7aa;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+        }
+        .comic-badge { background: rgba(251,191,36,.18); color: #fed7aa; }
+        .comic-section h2 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; color: #fed7aa; }
+        .comic-section p { color: rgba(255,255,255,.86); font-size: 16px; max-width: 780px; }
+        .comic-dots { display: flex; gap: 8px; margin-top: 18px; }
+        .comic-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.28); display: inline-block; }
+        .comic-dots span:first-child { background: #fed7aa; width: 32px; border-radius: 999px; }
+        .comic-beats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .comic-beat {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 14px;
+            padding: 10px;
+            color: rgba(255,255,255,.9);
+            font-size: 12px;
+            font-weight: 850;
+            line-height: 1.25;
+        }
+        .comic-beat span {
+            display: block;
+            color: #fed7aa;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 4px;
+        }
+        .days-section { padding: 30px 34px 34px; position: relative; overflow: hidden; }
+        .days-grid {
+            position: relative;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px 26px;
+            padding: 58px 0 82px;
+            overflow: hidden;
+        }
+        .scam-route {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            top: 98px;
+            width: calc(100% - 60px);
+            height: 310px;
+            z-index: 0;
+            opacity: .82;
+            pointer-events: none;
+        }
+        .route-shadow, .route-base, .route-edge, .route-dots {
+            fill: none;
+            stroke-linecap: round;
+        }
+        .route-shadow { stroke: rgba(15,23,42,.12); stroke-width: 42; }
+        .route-base { stroke: #fee2e2; stroke-width: 34; }
+        .route-edge { stroke: #fecaca; stroke-width: 3; stroke-dasharray: 18 14; }
+        .route-dots { stroke: #991b1b; stroke-width: 5; stroke-dasharray: 2 18; animation: scamFlow 2s linear infinite; }
+        .route-checkpoint { fill: #dc2626; stroke: white; stroke-width: 5; }
+        .route-checkpoint.gold { fill: #f59e0b; }
+        .route-checkpoint.green { fill: #10b981; }
+        .route-checkpoint.end { fill: #020617; }
+        .journey-lock {
+            position: absolute;
+            right: 30px;
+            bottom: 24px;
+            width: 74px;
+            height: 74px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            color: #450a0a;
+            font-size: 34px;
+            font-weight: 950;
+            box-shadow: 0 18px 32px rgba(15,23,42,.16);
+        }
+        .day-card {
+            position: relative;
+            width: auto;
+            min-height: 158px;
+            padding-top: 58px;
+            z-index: 1;
+        }
+        .day-card:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+        .day-card:nth-of-type(2) { grid-column: 1; grid-row: 2; }
+        .day-card:nth-of-type(3) { grid-column: 2; grid-row: 1; }
+        .day-card:nth-of-type(4) { grid-column: 2; grid-row: 2; }
+        .day-card:nth-of-type(5) { grid-column: 3; grid-row: 1; }
+        .day-card:nth-of-type(6) { grid-column: 3; grid-row: 2; }
+        .day-card:nth-of-type(7) { grid-column: 4; grid-row: 1; }
+        .day-card-header {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 54px;
+            height: 54px;
+            transform: translateX(-50%);
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: #020617;
+            color: #fed7aa;
+            border: 4px solid white;
+            box-shadow: 0 14px 30px rgba(15,23,42,.18);
+            font-size: 18px;
+            font-weight: 950;
+            z-index: 5;
+        }
+        .day-card-body {
+            min-height: 126px;
+            border-radius: 20px;
+            background: white;
+            border: 2px solid #fee2e2;
+            padding: 18px 15px 15px;
+            box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            text-align: center;
+        }
+        .day-label { font-size: 11px; text-transform: uppercase; color: #991b1b; font-weight: 950; letter-spacing: .5px; }
+        .day-title { font-size: 18px; font-weight: 950; line-height: 1.08; margin: 7px 0; }
+        .day-desc { font-size: 13px; color: #6b7280; font-weight: 750; line-height: 1.35; }
+        .recap-section {
+            background: linear-gradient(135deg, #020617, #450a0a 54%, #dc2626);
+            border-radius: 24px;
+            padding: 34px;
+            color: white;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+        }
+        .recap-section h2 { font-size: 32px; color: #fed7aa; margin-bottom: 20px; line-height: 1.1; }
+        .recap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .recap-item {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 16px;
+            padding: 16px;
+            font-weight: 850;
+            display: flex;
+            gap: 10px;
+        }
+        .reflection-section { background: #ecfdf5; border-color: #bbf7d0; }
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .reflection-item {
+            background: white;
+            border: 1px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 18px;
+            color: #065f46;
+            font-weight: 850;
+        }
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .resource-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-top: 4px solid #991b1b;
+            border-bottom: 4px solid #f59e0b;
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,.07);
+        }
+        .resource-icon {
+            width: 124px;
+            height: 104px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fff7ed, #fff1f2);
+            font-size: 44px;
+        }
+        .resource-card h4 { font-size: 20px; font-weight: 950; margin-bottom: 8px; }
+        .resource-card p { color: #6b7280; font-size: 15px; margin-bottom: 16px; }
+        .resource-cta {
+            display: inline-flex;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 10px 16px;
+            color: white;
+            font-size: 13px;
+            font-weight: 950;
+            text-decoration: none;
+            background: linear-gradient(135deg, #991b1b, #f97316);
+        }
+        .closing-section {
+            background:
+                radial-gradient(circle at 12% 12%, rgba(250,204,21,.26), transparent 26%),
+                radial-gradient(circle at 88% 18%, rgba(255,255,255,.17), transparent 24%),
+                linear-gradient(135deg, #020617, #7f1d1d 58%, #f97316);
+            color: white;
+            border-radius: 24px;
+            padding: 38px 34px 40px;
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(15,23,42,.12);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255,255,255,.18);
+            min-height: 210px;
+            display: grid;
+            place-items: center;
+            align-content: center;
+        }
+        .closing-section::before {
+            content: '';
+            position: absolute;
+            inset: auto -40px -90px;
+            height: 150px;
+            background: rgba(255,255,255,.13);
+            border-radius: 50%;
+        }
+        .closing-section p {
+            font-weight: 950;
+            color: rgba(255,255,255,.86);
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 10px;
+            font-size: 0;
+        }
+        .closing-section p::before {
+            content: '!';
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            color: #450a0a;
+            font-size: 31px;
+            font-weight: 950;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            clip-path: polygon(50% 0, 91% 16%, 82% 76%, 50% 100%, 18% 76%, 9% 16%);
+            filter: drop-shadow(0 14px 22px rgba(0,0,0,.22));
+        }
+        .closing-section p::after {
+            content: 'Week 8 Complete';
+            display: block;
+            color: rgba(255,255,255,.86);
+            font-size: 14px;
+            letter-spacing: .7px;
+        }
+        .tagline {
+            color: #facc15;
+            font-size: 0;
+            font-weight: 950;
+            line-height: 1.08;
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .tagline::before {
+            content: 'PIN means pay. Scammers trick your thumb.';
+            font-size: 30px;
+        }
+        .tagline::after {
+            content: 'Pause before PIN. Open the official app yourself.';
+            display: block;
+            position: relative;
+            z-index: 2;
+            margin-top: 14px;
+            color: rgba(255,255,255,.88);
+            font-size: 15px;
+            line-height: 1.35;
+            font-weight: 850;
+        }
+        .calc-sticky {
+            position: sticky;
+            top: 90px;
+        }
+        .shield-tool {
+            background: linear-gradient(180deg, #fff7ed 0%, #fff1f2 100%);
+            border: 4px solid #f97316;
+            border-radius: 26px;
+            box-shadow: 0 22px 50px rgba(15,23,42,.14);
+            padding: 28px 26px 22px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .shield-tool::-webkit-scrollbar { width: 8px; }
+        .shield-tool::-webkit-scrollbar-track { background: #fee2e2; border-radius: 999px; }
+        .shield-tool::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 999px; }
+        .shield-tool::before { content: none; }
+        .tool-head, .score-box, .tool-scroll, .tool-note, .flag-grid { position: relative; z-index: 1; }
+        .tool-head {
+            color: #7f1d1d;
+            padding: 0 0 18px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .tool-head h3 { font-size: 27px; line-height: 1.08; font-weight: 950; margin: 0 0 8px; color: #7f1d1d; text-transform: uppercase; letter-spacing: .6px; }
+        .tool-subtitle { color: #991b1b; font-size: 13px; font-weight: 850; line-height: 1.35; margin-bottom: 0; }
+        .scenario-card {
+            background:
+                radial-gradient(circle at 92% 10%, rgba(250,204,21,.2), transparent 32%),
+                linear-gradient(135deg, #fff7ed, #fee2e2);
+            color: #450a0a;
+            border: 2px solid #fed7aa;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .scenario-card span { color: #991b1b; font-size: 12px; font-weight: 950; text-transform: uppercase; letter-spacing: .6px; }
+        .scenario-card strong { display: block; margin-top: 6px; font-size: 17px; line-height: 1.25; }
+        .tool-scroll {
+            max-height: 335px;
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-right: -6px;
+        }
+        .tool-scroll::-webkit-scrollbar { width: 8px; }
+        .tool-scroll::-webkit-scrollbar-track { background: #fee2e2; border-radius: 999px; }
+        .tool-scroll::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 999px; }
+        .scan-rule {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 10px;
+            align-items: center;
+            background: #fffbeb;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            color: #7f1d1d;
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+        .scan-rule strong {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: #020617;
+            color: #fed7aa;
+            font-size: 18px;
+        }
+        .check-list { display: grid; gap: 10px; }
+        .check-item {
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            gap: 10px;
+            align-items: start;
+            border: 2px solid #fecaca;
+            border-radius: 14px;
+            padding: 12px 13px;
+            cursor: pointer;
+            background: #fffafa;
+        }
+        .check-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: #dc2626; }
+        .check-item div { color: #1f2937; font-size: 14px; font-weight: 900; line-height: 1.25; }
+        .check-item span { display: block; color: #6b7280; font-size: 12px; font-weight: 750; margin-top: 3px; line-height: 1.35; }
+        .flag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .flag-chip {
+            border: 2px solid #fed7aa;
+            background: rgba(255,255,255,.92);
+            border-radius: 16px;
+            padding: 12px 10px;
+            min-height: 94px;
+            color: #450a0a;
+            font: inherit;
+            font-weight: 950;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(15,23,42,.06);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+        .flag-chip:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(15,23,42,.09); }
+        .flag-chip strong { display: block; font-size: 23px; line-height: 1; margin-bottom: 6px; }
+        .flag-chip span { display: block; color: #6b7280; font-size: 12px; line-height: 1.2; font-weight: 800; }
+        .flag-chip.active {
+            background: linear-gradient(135deg, #020617, #991b1b);
+            border-color: #fbbf24;
+            color: #ffed4e;
+        }
+        .flag-chip.active span { color: #fee2e2; }
+        .score-box {
+            margin: 0 0 16px;
+            background:
+                radial-gradient(circle at 90% 12%, rgba(250,204,21,.24), transparent 30%),
+                linear-gradient(135deg, #fff7ed, #fef2f2);
+            border: 2px solid #fed7aa;
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .score-main {
+            background: linear-gradient(135deg, #020617, #991b1b);
+            color: white;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 14px 28px rgba(127,29,29,.2);
+        }
+        .score-main span { display: block; color: #ffed4e; text-transform: uppercase; font-size: 11px; letter-spacing: .6px; font-weight: 950; }
+        .score-main strong { display: block; color: white; font-size: 32px; line-height: 1.05; }
+        .shield-status {
+            margin-top: 12px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            padding: 12px 13px;
+            color: #064e3b;
+            font-size: 13px;
+            font-weight: 900;
+            border: 2px solid #a7f3d0;
+        }
+        .shield-status.warning {
+            background: #fff7ed;
+            color: #7f1d1d;
+            border-color: #fdba74;
+        }
+        .progress-track {
+            height: 9px;
+            background: #fee2e2;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 9px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #fbbf24, #f97316);
+            border-radius: 999px;
+            transition: width .2s ease;
+        }
+        .tool-note {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+        footer {
+            background: rgba(15,36,56,0.97);
+            color: #d8c8ff;
+            padding: 24px 50px;
+        }
+        @media (max-width: 1200px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .calc-sticky { position: static; }
+            .hero-visual { max-width: 520px; }
+            .upi-path, .learn-grid, .try-steps { grid-template-columns: repeat(2, 1fr); }
+            .real-lens { grid-template-columns: 1fr; }
+            .days-grid { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .scam-route, .journey-lock { display: none; }
+            .day-card,
+            .day-card:nth-of-type(1),
+            .day-card:nth-of-type(2),
+            .day-card:nth-of-type(3),
+            .day-card:nth-of-type(4),
+            .day-card:nth-of-type(5),
+            .day-card:nth-of-type(6),
+            .day-card:nth-of-type(7) {
+                position: relative;
+                left: auto;
+                right: auto;
+                top: auto;
+                width: auto;
+                grid-column: auto;
+                grid-row: auto;
+                transform: none;
+            }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 50px 22px 72px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-sub { font-size: 16px; }
+            .hero-tags { gap: 8px; flex-wrap: wrap; }
+            .hero-tag { white-space: normal; font-size: 11px; padding: 7px 10px; }
+            .hero-visual { padding: 20px; min-height: 300px; }
+            .scam-card { min-height: 250px; }
+            .phone { width: 126px; height: 168px; left: 20px; bottom: 36px; }
+            .message { font-size: 10px; min-height: 96px; }
+            .message strong, .message span { font-size: 10px; }
+            .shield { width: 92px; height: 108px; right: 28px; top: 56px; padding-top: 28px; font-size: 38px; }
+            .danger-chip { left: 18px; right: 18px; font-size: 10px; }
+            .page-grid { padding: 28px 18px; }
+            .closing-section { min-height: 0; padding: 30px 20px; }
+            .tagline { font-size: 23px; }
+            .story-content { padding: 28px 22px; }
+            .story-lead, .comic-card, .comic-beats, .trap-flow, .mission-list, .recap-grid, .reflection-grid, .resources-grid, .days-grid,
+            .upi-path, .learn-grid, .try-card, .try-steps, .story-tour-hero { grid-template-columns: 1fr; }
+            .story-section, .days-section, .reflection-section, .resources-section { padding: 24px; }
+            .try-card { text-align: center; justify-items: center; }
+            .story-tour-hero { padding: 26px 22px; }
+            .story-tour-hero h3 { font-size: 28px; }
+            .shield-tool { max-height: none; }
+            .tool-scroll { max-height: 320px; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-07-bank-account-basics-hybrid.html" title="Previous week">&larr;</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-09-debit-credit-subscriptions-hybrid.html" title="Next week">&rarr;</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <div class="hero-content">
+        <div>
+            <div class="week-badge">🌑 Week 8 - UPI Safety</div>
+            <h1>UPI Safety:<br><span>Scam City</span></h1>
+            <p class="hero-sub">Vir learns that scammers do not need to hack your account if they can trick your thumb.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">⚙️ How UPI Works</span>
+                <span class="hero-tag">🎣 Common UPI Scams</span>
+                <span class="hero-tag">🔐 Never Share Your PIN</span>
+                <span class="hero-tag">🧾 Fake Payment Tricks</span>
+                <span class="hero-tag">🛡️ Safe UPI Habits</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Scam City visual showing a fake UPI refund blocked by a shield">
+            <div class="scam-card">
+                <div class="city-title">Scam City</div>
+                <div class="phone">
+                    <div class="message"><strong>Refund approved</strong><em>Receive Rs.1,200 now</em><span>Enter UPI PIN</span></div>
+                </div>
+                <div class="pin-warning">PIN = PAY</div>
+                <svg class="scam-road" viewBox="0 0 260 140" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M18 118 C72 78 104 104 138 72 S204 72 238 18"></path>
+                </svg>
+                <div class="city-block b1"></div>
+                <div class="city-block b2"></div>
+                <div class="city-block b3"></div>
+                <div class="city-block b4"></div>
+                <div class="shield">!</div>
+                <div class="danger-chip">PIN means pay. Scammers trick, not hack.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-grid">
+    <div class="content-col">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title" style="color:#991b1b;">📚 The Full Story</h2>
+            <div class="story-tour-hero">
+                <div>
+                    <h3>The Shortcut Through Scam City</h3>
+                    <p>Vir gets a believable refund message during lunch. One rushed tap could turn fake money coming in into real money going out.</p>
+                </div>
+                <div class="danger-card"><span>Fake refund bait</span><strong>Rs.1,200</strong></div>
+            </div>
+            <div class="story-content">
+                <p><strong>Lunch break, school canteen.</strong> Vir's phone buzzed while he was choosing between samosa and vada pav. The message looked official: "Your sports refund of Rs.1,200 is approved. Receive now. Link valid for 10 minutes."</p>
+                <p>Below it was a blue link and a green-tick screenshot. Vir almost smiled. The cricket pads refund had been delayed for days. This felt like luck arriving at the perfect time.</p>
+                <p>Then Gulloo dropped from above the canteen fan wearing dark glasses and holding a tiny torch. "Welcome," he said, "to Scam City."</p>
+                <div class="story-highlight">UPI safety rule: scammers do not need to hack your account if they can trick your thumb.</div>
+
+                <div class="upi-story-badge">Trap 1 - Fake Link</div>
+                <p>Vir's first instinct was to tap the link. Gulloo stopped him. A real refund should be checked from the official app or website, not from a random message link.</p>
+
+                <div class="upi-story-badge">Trap 2 - PIN Means Pay</div>
+                <p>The fake page asked for UPI PIN to receive Rs.1,200. Vir paused. Riya made the rule simple: <strong>"PIN means pay. Receiving money does not need your UPI PIN."</strong></p>
+
+                <div class="upi-story-badge">Trap 3 - Collect Request</div>
+                <p>Then came a tiny collect request: Rs.2 to verify. It looked harmless. Gulloo shook his head. A collect request is someone asking you to send money. Small traps train big mistakes.</p>
+
+                <div class="upi-story-badge">Trap 4 - Fake Screenshot</div>
+                <p>The final trick was a screenshot: green tick, transaction ID, Rs.1,200 sent. Vir opened his own payment app, not the link. No credit. No refund. Screenshot fake.</p>
+
+                <p>The message screamed: "Refund expires in 1 minute." Vir wanted the money, but he wanted his real money more. He closed the link, checked the official page, blocked the number, reported spam, and sent Papa one line: "Fake refund scam. I did not enter PIN."</p>
+                <p><strong>Vir did not get Rs.1,200 that day. He kept the money he already had.</strong> That was the real win.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title" style="color:#991b1b;">🧭 Story Visual Recap</h2>
+            <div class="story-flow">
+                <div class="upi-path">
+                    <div class="upi-step"><b>🎣</b><strong>Fake Link</strong><p>Refund messages can copy official style.</p></div>
+                    <div class="upi-step"><b>🔐</b><strong>PIN Gate</strong><p>PIN approves money going out.</p></div>
+                    <div class="upi-step"><b>📲</b><strong>Collect Ask</strong><p>Approve means you may send money.</p></div>
+                    <div class="upi-step"><b>🧾</b><strong>Fake Proof</strong><p>Your own statement beats screenshots.</p></div>
+                </div>
+                <div class="visual-board">
+                    <h3>The Scam Shield Check</h3>
+                    <table class="risk-table">
+                        <thead><tr><th>Signal</th><th>What It Means</th><th>Safe Move</th></tr></thead>
+                        <tbody>
+                            <tr><td>UPI PIN</td><td>Money may go out</td><td>Never enter PIN to receive</td></tr>
+                            <tr><td>Urgent timer</td><td>Rushed decision</td><td>Pause and verify</td></tr>
+                            <tr><td>Unknown link</td><td>Fake page risk</td><td>Open official app yourself</td></tr>
+                            <tr><td>Screenshot proof</td><td>Can be edited</td><td>Check your own statement</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title" style="color:#991b1b;">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>UPI is fast. Scams are faster.</h3>
+                    <p>India makes billions of UPI transactions every month. That speed is powerful, but it also means one careless approval can move money instantly.</p>
+                    <p>The safest habit is boring: close the message, open the official app yourself, and trust your own record.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-bar"><span>UPI speed</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></div>
+                    <div class="lens-bar"><span>Scam urgency</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div></div>
+                    <div class="lens-bar"><span>Pause habit</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today: Scam Shield Drill</h2>
+                    <p>Open the widget and test the sample message. Your job is to spot the red flags before the thumb moves.</p>
+                    <div class="try-pill">Pause. Verify. Then tap.</div>
+                </div>
+                <div class="try-steps">
+                    <div class="try-step"><span>1. Pause</span>Is the message rushing you?</div>
+                    <div class="try-step"><span>2. Check</span>Does it ask for PIN, OTP, or a link tap?</div>
+                    <div class="try-step"><span>3. Verify</span>Can you confirm it in your own app?</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <div class="comic-card">
+                <div class="comic-preview" aria-label="Comic coming soon preview">🛡️</div>
+                <div>
+                    <span class="story-badge comic-badge">Week 8 Comic</span>
+                    <h2>UPI Safety: Comic Version Coming Soon</h2>
+                    <p>Coming soon: a 7-page comic recap where Vir learns why PIN means pay and how to stop a scam before one bad tap.</p>
+                    <div class="comic-beats" aria-label="Comic story beats">
+                        <div class="comic-beat"><span>Beat 1</span>Refund message arrives during lunch.</div>
+                        <div class="comic-beat"><span>Beat 2</span>Lord Phishing turns it into Scam City.</div>
+                        <div class="comic-beat"><span>Beat 3</span>PIN gate reveals the trap.</div>
+                        <div class="comic-beat"><span>Beat 4</span>Vir blocks, reports, and feels alert.</div>
+                    </div>
+                    <div class="comic-dots" aria-label="Comic page preview dots">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title" style="color:#991b1b;">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">⚙️</div><strong>How UPI Works</strong><p>Understand what happens when you approve a payment.</p></div>
+                <div class="learn-card"><div class="learn-icon">🎣</div><strong>Common Scams</strong><p>Spot refund, KYC, collect request, and urgency traps.</p></div>
+                <div class="learn-card"><div class="learn-icon">🔐</div><strong>Never Share PIN</strong><p>Remember that receiving money does not need your UPI PIN.</p></div>
+                <div class="learn-card"><div class="learn-icon">🛡️</div><strong>Safe UPI Habits</strong><p>Pause, verify, report, block, and trust your own statement.</p></div>
+            </div>
+        </section>
+
+        <section class="days-section">
+            <h2 class="section-title" style="color:#991b1b;">📅 Your 7-Day Journey</h2>
+            <div class="journey-lock" aria-hidden="true">🔒</div>
+            <div class="days-grid">
+                <svg class="scam-route" viewBox="0 0 1000 270" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="route-shadow" d="M52 74 C126 30 178 36 222 88 C268 142 326 180 386 124 C452 62 518 56 566 120 C622 196 694 204 752 148 C818 86 876 78 948 92"></path>
+                    <path class="route-base" d="M52 74 C126 30 178 36 222 88 C268 142 326 180 386 124 C452 62 518 56 566 120 C622 196 694 204 752 148 C818 86 876 78 948 92"></path>
+                    <path class="route-edge" d="M52 74 C126 30 178 36 222 88 C268 142 326 180 386 124 C452 62 518 56 566 120 C622 196 694 204 752 148 C818 86 876 78 948 92"></path>
+                    <path class="route-dots" d="M52 74 C126 30 178 36 222 88 C268 142 326 180 386 124 C452 62 518 56 566 120 C622 196 694 204 752 148 C818 86 876 78 948 92"></path>
+                    <circle class="route-checkpoint gold" cx="52" cy="74" r="11"></circle>
+                    <circle class="route-checkpoint" cx="222" cy="88" r="10"></circle>
+                    <circle class="route-checkpoint" cx="386" cy="124" r="10"></circle>
+                    <circle class="route-checkpoint" cx="566" cy="120" r="10"></circle>
+                    <circle class="route-checkpoint green" cx="752" cy="148" r="10"></circle>
+                    <circle class="route-checkpoint" cx="858" cy="86" r="10"></circle>
+                    <circle class="route-checkpoint end" cx="948" cy="92" r="11"></circle>
+                </svg>
+                <div class="day-card"><div class="day-card-header">1</div><div class="day-card-body"><div class="day-label">Day 1</div><div class="day-title">How UPI Works</div><div class="day-desc">Know what happens when you approve a payment.</div></div></div>
+                <div class="day-card"><div class="day-card-header">2</div><div class="day-card-body"><div class="day-label">Day 2</div><div class="day-title">Common UPI Scams</div><div class="day-desc">Spot refund, KYC, collect, and urgency traps.</div></div></div>
+                <div class="day-card"><div class="day-card-header">3</div><div class="day-card-body"><div class="day-label">Day 3</div><div class="day-title">Never Share Your PIN</div><div class="day-desc">Receiving money never needs your UPI PIN.</div></div></div>
+                <div class="day-card"><div class="day-card-header">4</div><div class="day-card-body"><div class="day-label">Day 4</div><div class="day-title">Fake Payment Tricks</div><div class="day-desc">Check your own app, not screenshots.</div></div></div>
+                <div class="day-card"><div class="day-card-header">5</div><div class="day-card-body"><div class="day-label">Day 5</div><div class="day-title">Safe UPI Habits</div><div class="day-desc">Pause, verify, report, and protect codes.</div></div></div>
+                <div class="day-card"><div class="day-card-header">6</div><div class="day-card-body"><div class="day-label">Day 6</div><div class="day-title">Secure Your UPI Challenge</div><div class="day-desc">Build your Scam Shield checklist.</div></div></div>
+                <div class="day-card"><div class="day-card-header">7</div><div class="day-card-body"><div class="day-label">Day 7</div><div class="day-title">Weekly Review</div><div class="day-desc">Practice the pause-before-pay habit.</div></div></div>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <h2>Week 8 Complete: Scam Shield On</h2>
+            <div class="recap-grid">
+                <div class="recap-item"><span>✅</span><span>UPI PIN approves money going out, not money coming in.</span></div>
+                <div class="recap-item"><span>✅</span><span>Collect requests, QR codes, and links must be read before tapping.</span></div>
+                <div class="recap-item"><span>✅</span><span>Screenshots are not proof. Your own app statement is proof.</span></div>
+                <div class="recap-item"><span>✅</span><span>Urgency is a scam signal. Pause, verify, then act.</span></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title" style="color:#047857;">🌱 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-item">Which scam message would tempt you most: refund, KYC, cashback, or mistake payment?</div>
+                <div class="reflection-item">What line will you remember before entering UPI PIN?</div>
+                <div class="reflection-item">Who would you tell first if money moved by mistake?</div>
+                <div class="reflection-item">What phone setting can you improve today: app lock, notifications, or spam reporting?</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title" style="color:#991b1b;">🛠️ Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">🔐</div><h4>UPI PIN Card</h4><p>A quick reminder for the one rule that stops most fake receive-money traps.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">📲</div><h4>Request Reader</h4><p>Practice reading collect requests before approving anything.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+                <div class="resource-card"><div class="resource-icon">🚨</div><h4>Report Fast Sheet</h4><p>Know what to capture, block, report, and tell if money moves.</p><a class="resource-cta" href="#">Tool Coming Soon</a></div>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <p>🛡️ Week 8 Complete!</p>
+            <div class="tagline">Scammers do not hack your account. They trick your thumb.</div>
+        </section>
+    </div>
+
+    <aside class="calc-sticky">
+        <div class="shield-tool">
+            <div class="tool-head">
+                <h3>Scam Tap Test</h3>
+                <div class="tool-subtitle">Tap the red flags you spot. If the shield screams, do not tap the message.</div>
+            </div>
+            <div class="score-box">
+                <div class="score-main"><span>Risk Signals</span><strong id="riskScore">3 / 6</strong></div>
+                <div class="shield-status warning" id="riskStatus">
+                    High risk. Close it, do not enter PIN, and verify from the official app.
+                    <div class="progress-track" aria-label="Scam risk signal progress">
+                        <div class="progress-fill" id="riskFill"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tool-scroll">
+                <div class="scenario-card">
+                    <span>Sample message</span>
+                    <strong>Refund of Rs.1,200 approved. Enter UPI PIN to receive now.</strong>
+                </div>
+                <div class="scan-rule"><strong>!</strong><div>If it asks for PIN to receive money, stop. Receiving money does not need your UPI PIN.</div></div>
+                <div class="flag-grid">
+                    <button class="flag-chip active"><strong>PIN</strong>Asks PIN<span>PIN means money may go out.</span></button>
+                    <button class="flag-chip active"><strong>10m</strong>Urgent<span>Timers rush mistakes.</span></button>
+                    <button class="flag-chip active"><strong>Link</strong>Unknown<span>Open official app yourself.</span></button>
+                    <button class="flag-chip"><strong>Pic</strong>Screenshot<span>Your statement is truth.</span></button>
+                    <button class="flag-chip"><strong>Ask</strong>Collect<span>Approve means send money.</span></button>
+                    <button class="flag-chip"><strong>OTP</strong>Private code<span>Never belongs in chat.</span></button>
+                </div>
+            </div>
+            <p class="tool-note">Learning checklist only. If money is lost, contact your bank/payment app support and cybercrime.gov.in quickly.</p>
+        </div>
+    </aside>
+</div>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+function updateRisk() {
+    const flags = Array.from(document.querySelectorAll('.flag-chip'));
+    const done = flags.filter(item => item.classList.contains('active')).length;
+    const total = flags.length;
+    const pct = Math.round(done / total * 100);
+    document.getElementById('riskScore').textContent = done + ' / ' + total;
+    document.getElementById('riskFill').style.width = pct + '%';
+    const status = document.getElementById('riskStatus');
+    if (done >= 4) {
+        status.className = 'shield-status warning';
+        status.firstChild.textContent = 'Block it. Too many danger signals. Close, report, and verify from the official app.';
+    } else if (done >= 2) {
+        status.className = 'shield-status warning';
+        status.firstChild.textContent = 'Suspicious. Pause and check the sender, wording, and your own app statement.';
+    } else if (done >= 1) {
+        status.className = 'shield-status warning';
+        status.firstChild.textContent = 'One red flag is enough to slow down. Do not enter PIN until verified.';
+    } else {
+        status.className = 'shield-status';
+        status.firstChild.textContent = 'No obvious risk signals selected, but still read carefully before tapping.';
+    }
+}
+document.querySelectorAll('.flag-chip').forEach(item => {
+    item.addEventListener('click', () => {
+        item.classList.toggle('active');
+        updateRisk();
+    });
+});
+updateRisk();
+</script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3: Budget Basics 50-30-20 | Vishleshak Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --deep: #1b1030;
+            --plum: #2b174d;
+            --teal: #0d9488;
+            --green: #16a34a;
+            --orange: #f97316;
+            --purple: #7c3aed;
+            --gold: #facc15;
+            --cream: #fff7ed;
+            --ink: #201333;
+            --muted: #64748b;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: Poppins, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        nav {
+            background: rgba(15,36,56,0.97);
+            color: white;
+            padding: 18px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; backdrop-filter:blur(10px);
+            z-index: 20;
+            box-shadow: 0 10px 28px rgba(31,41,55,.18);
+        }
+        .nav-brand { display: grid; }
+        .nav-logo { font-size: 28px; font-weight: 950; line-height: 1.1; }
+        .nav-sub { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 800; margin-top: 4px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 10px 16px;
+            border-radius: 999px;
+        }
+        .arrow-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            padding: 0 !important;
+            font-size: 20px;
+        }
+        .hero-banner {
+            padding: 58px 70px 66px;
+            border-bottom: 8px solid #1b1030;
+            background:
+                radial-gradient(circle at 24% 10%, rgba(250,204,21,.26), transparent 24%),
+                radial-gradient(circle at 84% 22%, rgba(22,163,74,.22), transparent 24%),
+                radial-gradient(circle at 100% 92%, rgba(255,255,255,.17), transparent 34%),
+                linear-gradient(135deg, #063c37 0%, #0d9488 45%, #16a34a 72%, #f59e0b 100%);
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            bottom: -120px;
+            width: 540px;
+            height: 270px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 560px;
+            gap: 38px;
+            align-items: center;
+            max-width: 1740px;
+            margin: 0 auto;
+        }
+        .week-badge {
+            display: inline-flex;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(27,16,48,.58);
+            color: #ffed4e;
+            font-size: 14px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 28px;
+        }
+        .hero-banner h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            font-weight: 950;
+            max-width: 900px;
+            margin-bottom: 22px;
+        }
+        .hero-banner h1 span { color: #facc15; }
+        .hero-sub {
+            font-size: 17px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.95);
+            max-width: none;
+            margin-bottom: 30px;
+            white-space: nowrap;
+        }
+        .hero-tags { display: flex; gap: 8px; flex-wrap: nowrap; max-width: 1040px; }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: rgba(255,255,255,.1);
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 999px;
+            padding: 7px 11px;
+            color: white;
+            font-weight: 950;
+            font-size: 11px;
+            backdrop-filter: blur(8px);
+        }
+        .hero-visual {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.26);
+            border-radius: 30px;
+            min-height: 340px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,0,0,.2);
+            padding: 26px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .bucket-hero {
+            position: absolute;
+            inset: 20px 28px;
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 86% 12%, rgba(250,204,21,.22), transparent 24%),
+                linear-gradient(160deg, #061b1c, #063c37 48%, #0f766e);
+            border: 5px solid rgba(255,255,255,.84);
+            color: white;
+            padding: 20px 24px 24px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 24px 42px rgba(15,23,42,.25);
+            animation: heroFloat 4.2s ease-in-out infinite;
+        }
+        .bucket-hero::after {
+            content: '';
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: -72px;
+            bottom: -92px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+        }
+        .bucket-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .bucket-top span {
+            color: #bbf7d0;
+            font-size: 11px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .9px;
+        }
+        .bucket-top strong {
+            color: white;
+            font-size: 28px;
+            line-height: .95;
+            font-weight: 950;
+        }
+        .bucket-split {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+        .bucket-tile {
+            border-radius: 24px;
+            padding: 16px 12px;
+            color: white;
+            display: grid;
+            align-content: space-between;
+            min-height: 132px;
+            box-shadow: 0 18px 28px rgba(0,0,0,.16);
+            animation: tileLift 3s ease-in-out infinite;
+        }
+        .bucket-tile:nth-child(2) { animation-delay: .18s; }
+        .bucket-tile:nth-child(3) { animation-delay: .36s; }
+        .needs-tile { background: linear-gradient(145deg, #15803d, #22c55e); }
+        .wants-tile { background: linear-gradient(145deg, #c2410c, #f97316); }
+        .savings-tile { background: linear-gradient(145deg, #5b21b6, #7c3aed); }
+        .bucket-tile small { font-size: 12px; font-weight: 950; text-transform: uppercase; opacity: .94; }
+        .bucket-tile strong { font-size: 30px; line-height: 1; }
+        .bucket-tile span { font-size: 12px; line-height: 1.2; font-weight: 880; }
+        .bucket-rule {
+            position: relative;
+            z-index: 2;
+            border-radius: 999px;
+            background: #020617;
+            color: #fde68a;
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 950;
+            overflow: hidden;
+            align-self: end;
+        }
+        .bucket-rule::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: -40%;
+            width: 36%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+            animation: shine 2.8s ease-in-out infinite;
+        }
+        @keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes tileLift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        @keyframes shine { 55%,100% { left: 110%; } }
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            max-width: 1600px;
+            padding: 45px 40px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .main-column { display: grid; gap: 36px; min-width: 0; }
+        .story-section, .comic-section, .journey-section, .reflection-section {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 38px 38px;
+            box-shadow: 0 26px 55px rgba(15,23,42,.09);
+            border: 1px solid rgba(148,163,184,.22);
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #0d9488;
+            font-size: 34px;
+            line-height: 1.1;
+            font-weight: 950;
+            margin-bottom: 26px;
+        }
+        .claude-story-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .story-content {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            border-top: 6px solid #0d9488;
+            border-left: 6px solid #facc15;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-content::before {
+            content: '50';
+            position: absolute;
+            top: -18px;
+            right: 34px;
+            font-size: 120px;
+            opacity: .045;
+            color: #0d9488;
+            font-weight: 950;
+        }
+        .story-content p { font-size: 17px; color: #374151; margin-bottom: 22px; line-height: 1.9; font-weight: 500; }
+        .story-content p:last-child { margin-bottom: 0; }
+        .story-content strong { color: #0d9488; font-weight: 850; }
+        .story-highlight {
+            background: linear-gradient(135deg, #ecfdf5, #fef3c7);
+            border-radius: 16px;
+            padding: 20px 24px;
+            border-left: 5px solid #10b981;
+            margin: 24px 0;
+            font-size: 17px;
+            font-weight: 750;
+            color: #065f46;
+        }
+        .bucket-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 8px 0 12px;
+            box-shadow: 0 8px 18px rgba(13,148,136,.16);
+        }
+        .badge-needs { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .badge-wants { background: linear-gradient(135deg, #f97316, #c2410c); }
+        .badge-savings { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .bucket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 28px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        }
+        .bucket-table th { background: linear-gradient(90deg,#0d9488,#059669); color: white; padding: 14px 18px; font-size: 14px; text-align: left; }
+        .bucket-table td { padding: 13px 18px; border-bottom: 2px solid #f3f4f6; color: #4b5563; font-weight: 650; }
+        .bucket-table th:not(:first-child), .bucket-table td:not(:first-child) { text-align: center; }
+        .bucket-table th:last-child, .bucket-table td:last-child { text-align: right; }
+        .bucket-table .needs { color: #16a34a; font-weight: 900; }
+        .bucket-table .wants { color: #ea580c; font-weight: 900; }
+        .bucket-table .savings { color: #7c3aed; font-weight: 900; }
+        .bucket-table .salary-row td { background: linear-gradient(90deg,#dcfce7,#d1fae5); color: #065f46; font-weight: 950; }
+        .visual-recap-section { border-top: 8px solid #0d9488; border-left: 6px solid #facc15; }
+        .story-flow { display: grid; gap: 18px; }
+        .bucket-path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .bucket-step {
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #a7f3d0;
+            padding: 22px 18px;
+            text-align: center;
+            min-height: 160px;
+            display: grid;
+            align-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 24px rgba(15,23,42,.06);
+        }
+        .bucket-step b { display: block; font-size: 40px; line-height: 1; }
+        .bucket-step strong { color: #1b1030; font-size: 20px; line-height: 1.1; }
+        .bucket-step p { color: #64748b; font-size: 13px; line-height: 1.35; font-weight: 850; }
+        .visual-board {
+            border-radius: 22px;
+            background: linear-gradient(145deg, #ecfdf5, #fffbeb);
+            border: 2px solid #a7f3d0;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+        }
+        .visual-board h3 { color: #1b1030; font-size: 25px; line-height: 1.18; }
+        .number-reveal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .number-card {
+            border-radius: 18px;
+            background: #020617;
+            border: 3px solid #facc15;
+            color: white;
+            text-align: center;
+            padding: 18px 14px;
+            min-height: 112px;
+            display: grid;
+            align-content: center;
+        }
+        .number-card strong { color: #fde68a; font-size: 30px; line-height: 1; margin-bottom: 7px; }
+        .number-card span { color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.28; font-weight: 850; }
+        .real-money-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .real-lens {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #064e3b, #0f766e 52%, #7c3aed);
+            color: white;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 34px;
+            align-items: center;
+        }
+        .real-lens h3 { color: #bbf7d0; font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+        .real-lens p { color: rgba(255,255,255,.92); font-size: 18px; font-weight: 850; margin-bottom: 12px; }
+        .lens-visual { border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); padding: 22px; display: grid; gap: 14px; }
+        .lens-bar { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; }
+        .lens-bar span { font-weight: 950; color: white; font-size: 13px; }
+        .bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #facc15); }
+        .try-section {
+            background: linear-gradient(135deg, #ecfdf5, #fffbeb);
+            border: 2px solid #a7f3d0;
+            border-top: 8px solid #0d9488;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 22px 46px rgba(15,23,42,.08);
+        }
+        .try-card { display: grid; grid-template-columns: 90px minmax(0,1fr) auto; gap: 24px; align-items: center; }
+        .try-icon {
+            width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #0d9488, #16a34a); color: white; font-size: 42px;
+            box-shadow: 0 16px 30px rgba(13,148,136,.24);
+        }
+        .try-copy h2 { color: #065f46; font-size: 30px; line-height: 1.1; margin-bottom: 8px; font-weight: 950; }
+        .try-copy p { color: #4b5563; font-size: 18px; font-weight: 850; line-height: 1.45; }
+        .try-pill { border-radius: 999px; background: #020617; color: #fde68a; padding: 14px 20px; font-weight: 950; white-space: nowrap; }
+        .comic-showcase {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 38px;
+            align-items: center;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 94% 8%, rgba(16,185,129,.18), transparent 18%),
+                radial-gradient(circle at 28% 95%, rgba(124,58,237,.28), transparent 22%),
+                #10231f;
+            color: white;
+            padding: 34px 40px;
+            overflow: hidden;
+            border: 4px solid #10b981;
+            box-shadow: 0 26px 50px rgba(15,23,42,.16);
+        }
+        .comic-label {
+            display: inline-flex; align-items: center; gap: 8px; border: 2px solid #10b981; color: #86efac;
+            border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 950; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 16px;
+        }
+        .comic-showcase h3 { color: white; font-size: 36px; line-height: 1.05; margin-bottom: 14px; }
+        .comic-showcase h3 span { color: #ffed4e; display: block; }
+        .comic-showcase p { font-size: 17px; font-weight: 800; color: rgba(255,255,255,.82); max-width: 680px; }
+        .comic-dots { display: flex; align-items: center; gap: 9px; margin: 22px 0 28px; color: rgba(255,255,255,.65); font-weight: 950; }
+        .comic-page-dot { width: 11px; height: 11px; border: 0; border-radius: 50%; background: rgba(255,255,255,.32); cursor: pointer; transition: all .2s ease; }
+        .comic-page-dot.active { width: 30px; border-radius: 999px; background: #10b981; }
+        .comic-cta {
+            display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 17px 30px;
+            color: white; background: linear-gradient(135deg, #10b981, #047857); font-size: 18px; font-weight: 950;
+            text-decoration: none; box-shadow: 0 18px 32px rgba(16,185,129,.28);
+        }
+        .comic-frame { height: 260px; overflow: hidden; border-radius: 20px; border: 5px solid #10b981; background: #fff; box-shadow: 0 20px 34px rgba(16,185,129,.18); }
+        .comic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .18s ease; }
+        .learn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .learn-card {
+            background: white; border-radius: 20px; padding: 30px 20px; text-align: center; box-shadow: 0 12px 30px rgba(15,23,42,.08);
+            border-top: 5px solid #facc15; border-bottom: 5px solid #10b981; min-height: 235px; display: grid; align-content: center; justify-items: center;
+        }
+        .learn-icon {
+            width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #0d9488, #16a34a); color: white; font-size: 42px; margin-bottom: 18px;
+            box-shadow: 0 14px 28px rgba(13,148,136,.22);
+        }
+        .learn-card strong { display: block; color: #1b1030; font-size: 18px; line-height: 1.15; margin-bottom: 10px; }
+        .learn-card p { color: #64748b; font-size: 14px; font-weight: 750; line-height: 1.45; }
+        .journey-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+        .day-card {
+            background: #fff7ed; border: 2px solid #a7f3d0; border-radius: 18px; padding: 14px 10px; min-height: 136px;
+            box-shadow: 0 16px 26px rgba(15,23,42,.05);
+        }
+        .day-num {
+            width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+            background: #020617; color: #fde68a; font-weight: 950; margin-bottom: 10px;
+        }
+        .day-card small { color: #0f766e; font-weight: 950; text-transform: uppercase; font-size: 10px; }
+        .day-card strong { display: block; font-size: 13px; line-height: 1.08; margin: 5px 0; color: #1b1030; }
+        .day-card p { color: #64748b; font-size: 11px; font-weight: 850; line-height: 1.25; }
+        .reflection-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 3px solid #6ee7b7;
+            border-top: 6px solid #10b981;
+        }
+        .reflection-section .section-title { color: #065f46; }
+        .reflection-grid, .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .reflection-card, .resource-card {
+            border-radius: 18px; background: white; padding: 24px 26px; font-weight: 750; color: #4b5563; box-shadow: 0 8px 20px rgba(16,185,129,.08);
+        }
+        .reflection-card { border-left: 5px solid #10b981; }
+        .reflection-card strong, .resource-card strong { display: block; color: #1b1030; font-size: 19px; margin-bottom: 8px; }
+        .resources-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+        .resources-section .section-title { color: #0d9488; }
+        .resource-card {
+            border-top: 6px solid #10b981; border-bottom: 5px solid #7c3aed; min-height: 255px; text-align: center;
+            display: grid; justify-items: center; align-content: center; box-shadow: 0 18px 36px rgba(15,23,42,.08);
+        }
+        .resource-icon {
+            width: 118px; height: 108px; border-radius: 24px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #dcfce7, #ede9fe); font-size: 52px; margin-bottom: 16px;
+        }
+        .resource-card a {
+            margin-top: 18px; border-radius: 999px; padding: 12px 22px; color: white;
+            background: linear-gradient(135deg, #10b981, #7c3aed); font-weight: 950; text-decoration: none;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .resource-note { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; font-weight: 800; }
+        .closing-section {
+            grid-column: auto; border-radius: 24px; padding: 44px 40px; color: white; text-align: center;
+            background: linear-gradient(135deg, #064e3b, #0d9488, #f59e0b); box-shadow: 0 26px 55px rgba(15,23,42,.13);
+        }
+        .closing-section small { display: block; color: #ffffff; font-weight: 950; margin-bottom: 12px; font-size: 18px; }
+        .closing-section .tagline { font-size: 30px; line-height: 1.15; color: #ffed4e; font-weight: 950; }
+        footer { background: rgba(15,36,56,0.97); color: rgba(255,255,255,.85); padding: 28px 64px; font-size: 15px; font-weight: 650; }
+        .calc-wrap { position: sticky; top: 90px; align-self: start; }
+        .budget-widget {
+            background: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 24px; padding: 28px 30px 16px; box-shadow: 0 20px 60px rgba(16,185,129,.3);
+            border: 4px solid #10b981; color: #064e3b;
+        }
+        .budget-widget h3 { color: #065f46; font-size: 21px; font-weight: 950; text-transform: uppercase; letter-spacing: 1px; text-align: center; margin-bottom: 7px; }
+        .widget-sub { color: #047857; font-size: 13px; font-weight: 850; text-align: center; margin-bottom: 18px; }
+        .calc-input-group { margin-bottom: 18px; }
+        .calc-input-group label { display: block; font-size: 12px; color: #047857; font-weight: 900; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .7px; }
+        .calc-input-wrapper { position: relative; }
+        .calc-input-wrapper input {
+            width: 100%; padding: 14px 68px 14px 16px; border: 2.5px solid #6ee7b7; border-radius: 14px;
+            font-size: 20px; font-family: inherit; background: white; font-weight: 850; color: #064e3b;
+        }
+        .calc-input-wrapper input::-webkit-outer-spin-button, .calc-input-wrapper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .calc-input-wrapper input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+        .calc-input-wrapper input:focus { outline: none; border-color: #10b981; }
+        .calc-suffix { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 900; color: #047857; }
+        .bucket-results { display: grid; gap: 12px; }
+        .bucket-box {
+            border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center;
+            border: 2px solid transparent; background: white; box-shadow: 0 10px 24px rgba(15,23,42,.06);
+        }
+        .bucket-emoji { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; color: white; }
+        .bucket-needs { background: #dcfce7; border-color: #22c55e; }
+        .bucket-wants { background: #ffedd5; border-color: #f97316; }
+        .bucket-savings { background: #ede9fe; border-color: #7c3aed; }
+        .bucket-needs .bucket-emoji { background: linear-gradient(135deg,#86efac,#16a34a); }
+        .bucket-wants .bucket-emoji { background: linear-gradient(135deg,#fdba74,#f97316); }
+        .bucket-savings .bucket-emoji { background: linear-gradient(135deg,#a78bfa,#7c3aed); }
+        .bucket-label { font-size: 12px; font-weight: 950; text-transform: uppercase; letter-spacing: .7px; }
+        .bucket-amount { font-size: 28px; line-height: 1; font-weight: 950; margin: 5px 0; }
+        .bucket-pct { color: #94a3b8; font-size: 12px; font-weight: 850; }
+        @media (max-width: 1180px) {
+            .hero-content, .page-grid { grid-template-columns: 1fr; }
+            .hero-sub { white-space: normal; }
+            .calc-wrap { position: static; }
+            .learn-grid { grid-template-columns: repeat(2, 1fr); }
+            .journey-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-right { gap: 7px; }
+            .nav-right a { padding: 8px 10px; font-size: 13px; }
+            .arrow-link { width: 38px; height: 38px; }
+            .hero-banner { padding: 42px 22px; }
+            .hero-banner h1 { font-size: 36px; }
+            .hero-tags { flex-wrap: wrap; }
+            .hero-visual { min-height: 390px; }
+            .bucket-hero { inset: 20px; }
+            .bucket-split { grid-template-columns: 1fr; overflow-y: auto; }
+            .bucket-tile { min-height: 100px; }
+            .page-grid { padding: 28px 18px; }
+            .story-content { padding: 28px 22px; }
+            .story-section, .comic-section, .journey-section, .reflection-section { padding: 24px; }
+            .bucket-path, .number-reveal, .comic-showcase, .learn-grid, .journey-grid, .reflection-grid, .resources-grid, .real-lens, .try-card { grid-template-columns: 1fr; }
+            .try-card { text-align: center; justify-items: center; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="vishleshak-lessons-index.html" style="font-size:22px;font-weight:800;color:#FFD700;letter-spacing:-0.5px;text-decoration:none;line-height:1.2;"><div>Vishleshak <span style="color:white;font-weight:300;">Academy</span></div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">The Money School</div></a><ul style="display:flex;gap:28px;list-style:none;align-items:center;"><li><a href="academy_v2.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Home</a></li><li><a href="vishleshak-lessons-index.html" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Modules</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Comics</a></li><li><a href="#" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:500;">Resources</a></li></ul>
+        <div class="nav-sub">The Money School</div>
+    </div>
+    <div class="nav-right">
+        <a class="arrow-link" href="lesson-02-5-money-mistakes.html">←</a>
+        <a href="vishleshak-lessons-index.html">All Lessons</a>
+        <a class="arrow-link" href="lesson-04-weekly-money-reset.html">→</a>
+    </div>
+</nav>
+
+<header class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-copy">
+            <div class="week-badge">🪣 Week 3 - Budget Basics</div>
+            <h1>Budget Basics:<br><span>The 50-30-20 Rule</span></h1>
+            <p class="hero-sub">Maa shows Riya how three buckets give every rupee a clear job.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">🟢 50% Needs</span>
+                <span class="hero-tag">🟠 30% Wants</span>
+                <span class="hero-tag">🟣 20% Savings</span>
+                <span class="hero-tag">🪣 Three Buckets</span>
+                <span class="hero-tag">✅ Guilt-Free Spending</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Animated 50-30-20 bucket split">
+            <div class="bucket-hero">
+                <div class="bucket-top">
+                    <span>Riya's Rs.1,000 plan</span>
+                    <strong>50 / 30 / 20</strong>
+                </div>
+                <div class="bucket-split">
+                    <div class="bucket-tile needs-tile"><small>Needs</small><strong>Rs.500</strong><span>food, school, transport</span></div>
+                    <div class="bucket-tile wants-tile"><small>Wants</small><strong>Rs.300</strong><span>fun, treats, joy</span></div>
+                    <div class="bucket-tile savings-tile"><small>Savings</small><strong>Rs.200</strong><span>future Riya</span></div>
+                </div>
+                <div class="bucket-rule">A budget is not a cage. It is your freedom plan.</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page-grid">
+    <div class="main-column">
+        <section class="story-section claude-story-section">
+            <h2 class="section-title">📚 The Full Story</h2>
+            <div class="story-content">
+                <p><strong>Saturday morning, Mumbai. Riya walks into the kitchen holding her pocket money - Rs.1,000 for the month.</strong> She is excited. Movies with friends. New earrings from Linking Road. Maybe that ice cream place everyone has been talking about. So many plans, so little money.</p>
+                <p>Maa is at the kitchen counter, writing in a small notebook. Riya slumps into a chair. "Maa, Rs.1,000 feels like a lot but somehow it is always over before the month ends. How do you manage the whole house budget?"</p>
+                <p>Maa smiles and closes her notebook. <strong>"Beta, I will show you the secret. It is three buckets. That is it. Three buckets change everything."</strong> She places three small containers on the counter - one green, one orange, one purple.</p>
+                <div class="story-highlight">🪣 "Every rupee has a job. If you do not give it a job, it will disappear on its own. The three buckets are your money's job description."</div>
+
+                <div class="bucket-badge badge-needs">🟢 Bucket 1 - 50% Needs</div>
+                <p>Maa points to the green bucket. "Half of everything you earn goes here. These are things you cannot manage without - food, shelter, school fees, transport, medicines. Not negotiable. Not optional." She takes Rs.500 from Riya's money and places it in the green bucket. "This money is not for fun. It is for staying steady and going to school. <strong>Needs come first. Always.</strong>"</p>
+
+                <div class="bucket-badge badge-wants">🟠 Bucket 2 - 30% Wants</div>
+                <p>Maa holds up the orange bucket. "Now here is the good news. 30% is yours, guilt-free. This is for the things that make life joyful. Movies. Ice cream. New clothes. Phone recharge. Game coins. Anything that makes you happy but is not essential." She places Rs.300 in the orange bucket. <strong>"Do not spend it all at once. Choose three wants this month that bring real joy. Not impulse, intention."</strong> Riya's eyes light up. "So I am allowed to spend on myself?" Maa nods. "Not just allowed. It is built into the plan."</p>
+
+                <div class="bucket-badge badge-savings">🟣 Bucket 3 - 20% Savings</div>
+                <p>"And this," Maa says, placing Rs.200 in the purple bucket, "is the most powerful one. 20% goes to your future self." Meera, who has been listening from the doorway, runs in. "What is future self?" Maa laughs. "Future self is you, one year from now. She needs money for emergencies, school trips, and dreams. Your future self will thank you for this bucket." <strong>Rs.200/month x 12 months = Rs.2,400 in one year. With interest, it becomes even more.</strong></p>
+
+                <table class="bucket-table">
+                    <thead><tr><th>Income</th><th>50% Needs</th><th>30% Wants</th><th>20% Savings</th></tr></thead>
+                    <tbody>
+                        <tr><td>Rs.500 pocket money</td><td class="needs">Rs.250</td><td class="wants">Rs.150</td><td class="savings">Rs.100</td></tr>
+                        <tr><td>Rs.1,000 pocket money</td><td class="needs">Rs.500</td><td class="wants">Rs.300</td><td class="savings">Rs.200</td></tr>
+                        <tr><td>Rs.5,000 first job</td><td class="needs">Rs.2,500</td><td class="wants">Rs.1,500</td><td class="savings">Rs.1,000</td></tr>
+                        <tr class="salary-row"><td>Rs.20,000 salary</td><td>Rs.10,000</td><td>Rs.6,000</td><td>Rs.4,000</td></tr>
+                    </tbody>
+                </table>
+
+                <p>"Maa, this works for any amount?" Riya asks, eyes wide. "Any amount. Pocket money, first salary, any salary. The percentages scale with your life." Gulloo appears from behind the curtain, doing a happy spin. "And the best part? Once you set it up, your money manages itself. No stress. No guilt. No running out before the month ends."</p>
+                <p>Riya picks up her Rs.1,000. She splits it right there - Rs.500 in her school bag for needs, Rs.300 in her wallet for wants, and Rs.200 in a small box under her bed labeled "Future Riya." <strong>A budget is not a cage. It is your freedom plan.</strong> Hers starts right now.</p>
+            </div>
+        </section>
+
+        <section class="story-section visual-recap-section">
+            <h2 class="section-title">🧭 Story Visual Recap</h2>
+            <div class="story-flow">
+                <div class="bucket-path">
+                    <div class="bucket-step"><b>🟢</b><strong>Needs first</strong><p>Rs.500 protects school, food, transport, and essentials.</p></div>
+                    <div class="bucket-step"><b>🟠</b><strong>Wants with joy</strong><p>Rs.300 is guilt-free, but planned before impulse wins.</p></div>
+                    <div class="bucket-step"><b>🟣</b><strong>Savings future</strong><p>Rs.200 goes to emergency, goals, and Future Riya.</p></div>
+                </div>
+                <div class="visual-board">
+                    <h3>One income, three jobs</h3>
+                    <div class="number-reveal">
+                        <div class="number-card"><strong>50%</strong><span>keeps life running</span></div>
+                        <div class="number-card"><strong>30%</strong><span>keeps life joyful</span></div>
+                        <div class="number-card"><strong>20%</strong><span>keeps future ready</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="real-money-section">
+            <h2 class="section-title">🔎 Real Money Lens</h2>
+            <div class="real-lens">
+                <div>
+                    <h3>Budgeting is a family skill</h3>
+                    <p>Indian households often manage money by mentally separating rent, food, school, festivals, and savings. The 50-30-20 rule makes that hidden system visible.</p>
+                    <p>Riya's win is not spending less. Her win is giving every rupee a job before the month starts.</p>
+                </div>
+                <div class="lens-visual">
+                    <div class="lens-bar"><span>Needs</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
+                    <div class="lens-bar"><span>Wants</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></div>
+                    <div class="lens-bar"><span>Savings</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="try-section">
+            <div class="try-card">
+                <div class="try-icon">⚡</div>
+                <div class="try-copy">
+                    <h2>Try It Today</h2>
+                    <p>Enter your pocket money in the calculator. Write the three bucket amounts before spending anything.</p>
+                </div>
+                <div class="try-pill">1 income. 3 jobs.</div>
+            </div>
+        </section>
+
+        <section class="comic-section">
+            <h2 class="section-title">🎨 This Week's Comic</h2>
+            <div class="comic-showcase">
+                <div class="comic-frame">
+                    <img id="comic-cover-img" src="../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p1.png.png" alt="Budget Basics comic page preview">
+                </div>
+                <div>
+                    <div class="comic-label">📖 Week 3 Comic</div>
+                    <h3>Budget Basics <span>Three Buckets. Balanced Life!</span></h3>
+                    <p>Same story. Same system. Maa shows Riya and Meera how needs, wants, and savings fit together in 7 illustrated pages.</p>
+                    <div class="comic-dots" aria-label="Comic pages indicator">
+                        <button class="comic-page-dot active" onclick="showComicPage(0)" aria-label="Show comic page 1"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(1)" aria-label="Show comic page 2"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(2)" aria-label="Show comic page 3"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(3)" aria-label="Show comic page 4"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(4)" aria-label="Show comic page 5"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(5)" aria-label="Show comic page 6"></button>
+                        <button class="comic-page-dot" onclick="showComicPage(6)" aria-label="Show comic page 7"></button>
+                        <span id="comic-page-label">Page 1 of 7</span>
+                    </div>
+                    <a class="comic-cta" href="../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_BudgetBasics.pdf" target="_blank">📖 Read Full Comic →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="learn-section">
+            <h2 class="section-title">🎯 What You'll Learn This Week</h2>
+            <div class="learn-grid">
+                <div class="learn-card"><div class="learn-icon">🪣</div><strong>The 3 Buckets</strong><p>Understand 50% needs, 30% wants, and 20% savings for any income.</p></div>
+                <div class="learn-card"><div class="learn-icon">🟢</div><strong>Needs First</strong><p>Know what must be protected before fun spending starts.</p></div>
+                <div class="learn-card"><div class="learn-icon">🎉</div><strong>Guilt-Free Wants</strong><p>Plan joy without turning every want into an impulse buy.</p></div>
+                <div class="learn-card"><div class="learn-icon">🚀</div><strong>Future Money</strong><p>Use the 20% bucket for emergency, goals, and dreams.</p></div>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h2 class="section-title">🗓️ 7-Day Money Challenge</h2>
+            <div class="journey-grid">
+                <div class="day-card"><div class="day-num">1</div><small>Map</small><strong>What is 50-30-20?</strong><p>Give every rupee one of three jobs.</p></div>
+                <div class="day-card"><div class="day-num">2</div><small>Needs</small><strong>Needs Bucket</strong><p>Protect essentials before everything else.</p></div>
+                <div class="day-card"><div class="day-num">3</div><small>Wants</small><strong>Wants Bucket</strong><p>Choose joy, not impulse.</p></div>
+                <div class="day-card"><div class="day-num">4</div><small>Save</small><strong>Savings Bucket</strong><p>Pay Future You first.</p></div>
+                <div class="day-card"><div class="day-num">5</div><small>Split</small><strong>Split Your Income</strong><p>Calculate the buckets for your money.</p></div>
+                <div class="day-card"><div class="day-num">6</div><small>Challenge</small><strong>Budget Challenge</strong><p>Track for one week and adjust.</p></div>
+                <div class="day-card"><div class="day-num">7</div><small>Review</small><strong>Three-Bucket Review</strong><p>Pick next month's bucket plan.</p></div>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <h2 class="section-title">💭 Reflection</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card"><strong>What are your needs?</strong>Name three things your money must protect first.</div>
+                <div class="reflection-card"><strong>Which wants matter?</strong>Pick three wants that genuinely bring joy this month.</div>
+                <div class="reflection-card"><strong>What is Future You saving for?</strong>Name one goal or emergency your 20% bucket supports.</div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <h2 class="section-title">🧰 Resources & Tools</h2>
+            <div class="resources-grid">
+                <div class="resource-card"><div class="resource-icon">🪣</div><strong>50-30-20 Planner</strong><p>Enter income and instantly see your three bucket amounts.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">📊</div><strong>Monthly Budget Tracker</strong><p>Track needs, wants, and savings for four weeks.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+                <div class="resource-card"><div class="resource-icon">🎯</div><strong>Wants Wishlist</strong><p>Choose the wants that bring real joy and skip the rest.</p><a href="#" aria-disabled="true">Preview Tool</a><span class="resource-note">Tool link pending</span></div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="calc-wrap">
+        <div class="budget-widget">
+            <h3>🪣 Budget Calculator</h3>
+            <p class="widget-sub">Enter income. See your 3 buckets.</p>
+            <div class="calc-input-group">
+                <label>My income / pocket money</label>
+                <div class="calc-input-wrapper">
+                    <input type="number" id="incomeInput" value="1000" min="1" step="100">
+                    <span class="calc-suffix">Rs.</span>
+                </div>
+            </div>
+            <div class="bucket-results">
+                <div class="bucket-box bucket-needs"><span class="bucket-emoji">🟢</span><div><div class="bucket-label">Needs (50%)</div><div class="bucket-amount" id="needsAmount">Rs.500</div><div class="bucket-pct">Food - School - Transport</div></div></div>
+                <div class="bucket-box bucket-wants"><span class="bucket-emoji">🟠</span><div><div class="bucket-label">Wants (30%)</div><div class="bucket-amount" id="wantsAmount">Rs.300</div><div class="bucket-pct">Movies - Snacks - Fun</div></div></div>
+                <div class="bucket-box bucket-savings"><span class="bucket-emoji">🟣</span><div><div class="bucket-label">Savings (20%)</div><div class="bucket-amount" id="savingsAmount">Rs.200</div><div class="bucket-pct">Emergency - Goals - Dreams</div></div></div>
+            </div>
+        </div>
+    </aside>
+
+    <section class="closing-section">
+        <small>🪣 Week 3 Complete!</small>
+        <div class="tagline">A budget is not a cage. It is your freedom plan.</div>
+    </section>
+</main>
+
+<footer>Vishleshak Academy - The Money School</footer>
+
+<script>
+    const comicPages = [
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p1.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p2.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p3.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p4.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p5.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p6.png.png',
+        '../Comics/Comic 3 Budget Basics The 50-30-20 Rule/COMIC03_p7.png.png'
+    ];
+    function showComicPage(index) {
+        const img = document.getElementById('comic-cover-img');
+        const dots = document.querySelectorAll('.comic-page-dot');
+        const label = document.getElementById('comic-page-label');
+        if (!img || !dots.length || !comicPages[index]) return;
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = comicPages[index];
+            img.style.opacity = '1';
+        }, 160);
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        if (label) label.textContent = `Page ${index + 1} of ${comicPages.length}`;
+    }
+    function calculateBudget() {
+        const income = parseFloat(document.getElementById('incomeInput').value) || 1000;
+        document.getElementById('needsAmount').textContent = 'Rs.' + Math.floor(income * .5).toLocaleString('en-IN');
+        document.getElementById('wantsAmount').textContent = 'Rs.' + Math.floor(income * .3).toLocaleString('en-IN');
+        document.getElementById('savingsAmount').textContent = 'Rs.' + Math.floor(income * .2).toLocaleString('en-IN');
+    }
+    document.getElementById('incomeInput').addEventListener('input', calculateBudget);
+    calculateBudget();
+</script>
+</body>
+</html>
